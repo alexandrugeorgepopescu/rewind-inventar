@@ -830,7 +830,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.12')
+          navigator.serviceWorker.register('sw.js?v=8.13')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -842,7 +842,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.12 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.13 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -5279,7 +5279,7 @@
         'ionela': 'ION',
         'ana': 'ANA',
         'rebeca': 'REB',
-        'alexandru': 'ALX',
+        'alexandru': 'AGP',
         'amalia': 'AMA',
         'adelina': 'ADE'
     };
@@ -5412,7 +5412,12 @@
 
                 let pillsHtml = '';
                 if (cellEntries.length === 0) {
-                    pillsHtml = editable ? `<span class="excel-empty">+</span>` : `<span class="excel-empty">—</span>`;
+                    const isClosedHoliday = day.dateStr.endsWith('-12-25') || day.dateStr.endsWith('-01-01');
+                    if (isClosedHoliday) {
+                        pillsHtml = `<div class="excel-pill" style="background:#fee2e2; color:#991b1b; font-size:8px; padding:3px 1px;">ÎNCHIS</div>`;
+                    } else {
+                        pillsHtml = editable ? `<span class="excel-empty">+</span>` : `<span class="excel-empty">—</span>`;
+                    }
                 } else {
                     const defProg = orarLocatii[locObj.code] ? orarLocatii[locObj.code][day.dayOfWeek] : null;
                     cellEntries.forEach(e => {
