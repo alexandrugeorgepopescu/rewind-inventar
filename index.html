@@ -701,6 +701,64 @@
             gap: 5px;
         }
         .quick-barista-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+
+        /* ==========================================
+           CERERI CONCEDIU / ZILE LIBERE
+           ========================================== */
+        .concediu-badge-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 10px;
+            background: #ef4444;
+            color: white;
+            font-size: 11px;
+            font-weight: 900;
+            line-height: 1;
+            box-shadow: 0 2px 5px rgba(239, 68, 68, 0.35);
+        }
+        .concediu-trigger-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.12);
+            transition: transform 0.15s;
+        }
+        .concediu-trigger-bar:active { transform: scale(0.98); }
+        .concediu-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .concediu-status-pill.in_asteptare { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .concediu-status-pill.aprobat { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .concediu-status-pill.respins { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .concediu-card {
+            background: white;
+            border-radius: 12px;
+            padding: 13px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .concediu-card.in_asteptare { border-left: 4px solid #f59e0b; }
+        .concediu-card.aprobat { border-left: 4px solid #16a34a; }
+        .concediu-card.respins { border-left: 4px solid #ef4444; }
     </style>
 
 
@@ -709,7 +767,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.9')
+          navigator.serviceWorker.register('sw.js?v=8.10')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -721,7 +779,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.9 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.10 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -946,7 +1004,8 @@
                 <div class="admin-menu-btn" onclick="switchAdminSection('salarizare', this)">Salarii</div>
                 <div class="admin-menu-btn" onclick="switchAdminSection('proceduri', this)">Ghid & Proceduri</div>
                 <div class="admin-menu-btn" onclick="switchAdminSection('notite-admin', this)">Notițe Tură</div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('dashboard-owner', this)" style="background:var(--yellow-coffee); color:var(--black-night); font-weight:bold;"> Dashboard Owner</div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('concedii', this)" style="position:relative;">🏖️ Concedii <span id="badge-admin-concedii-menu" class="concediu-badge-count hidden">0</span></div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('dashboard-owner', this)" style="grid-column: span 2; background:var(--yellow-coffee); color:var(--black-night); font-weight:bold;">⚡ Dashboard Owner (Puls)</div>
             </div>
             
 
@@ -1230,6 +1289,24 @@
                 <div id="admin-notite-list"></div>
             </div>
 
+            <!-- SECTIUNE: CONCEDII & ZILE LIBERE (ADMIN) -->
+            <div id="admin-sec-concedii" class="hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h4 style="margin:0;">🏖️ Cereri Concediu & Zile Libere</h4>
+                    <button type="button" onclick="openCerereConcediuModal()" style="width:auto; margin:0; padding:7px 12px; font-size:12px; background:var(--black-night); color:var(--yellow-coffee); border-radius:10px;">+ Cerere nouă</button>
+                </div>
+
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+                    <button type="button" class="prog-view-btn active" id="btn-concedii-filter-in_asteptare" onclick="setAdminConcediiFilter('in_asteptare')" style="flex:1; min-width:85px; background:white; border:1px solid #e2e8f0;">⏳ În așteptare</button>
+                    <button type="button" class="prog-view-btn" id="btn-concedii-filter-aprobat" onclick="setAdminConcediiFilter('aprobat')" style="flex:1; min-width:75px; background:white; border:1px solid #e2e8f0;">✅ Aprobate</button>
+                    <button type="button" class="prog-view-btn" id="btn-concedii-filter-respins" onclick="setAdminConcediiFilter('respins')" style="flex:1; min-width:75px; background:white; border:1px solid #e2e8f0;">❌ Respinse</button>
+                    <button type="button" class="prog-view-btn" id="btn-concedii-filter-toate" onclick="setAdminConcediiFilter('toate')" style="flex:1; min-width:65px; background:white; border:1px solid #e2e8f0;">Toate</button>
+                </div>
+
+                <div id="admin-concedii-loader" class="loader hidden">Se încarcă cererile...</div>
+                <div id="admin-concedii-list"></div>
+            </div>
+
             <!-- SECTIUNE: DASHBOARD OWNER (PULS REWIND v7.0) -->
             <div id="admin-sec-dashboard-owner" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid var(--cloud-dancer); padding-bottom: 8px;">
@@ -1335,6 +1412,21 @@
     <div id="screen-program" class="screen">
         <h3 class="screen-header-title" style="text-align: center;">PROGRAM</h3>
 
+        <!-- Badge Cerere Concediu / Zi Libera (pentru toti: bariste + admini) -->
+        <div class="concediu-trigger-bar" onclick="openCerereConcediuModal()">
+            <div style="display:flex; align-items:center; gap:9px;">
+                <span style="font-size:20px;">🏖️</span>
+                <div>
+                    <div style="font-weight:900; font-size:13px; color:#78350f;">Cerere Concediu / Zi Liberă</div>
+                    <div style="font-size:11px; color:#92400e;" id="prog-concediu-sub">Trimite o cerere către admini</div>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <span id="prog-concediu-my-badge" class="concediu-badge-count hidden" style="background:#7332e6;">0</span>
+                <span style="background:#212529; color:#FBE485; font-size:11px; font-weight:900; padding:6px 10px; border-radius:8px; white-space:nowrap;">+ Cere</span>
+            </div>
+        </div>
+
         <div class="prog-view-toggle">
             <button type="button" id="btn-pub-prog-excel" class="prog-view-btn active" onclick="setPublicProgramView('excel')">📊 Tabel Toate Locațiile</button>
             <button type="button" id="btn-pub-prog-loc" class="prog-view-btn" onclick="setPublicProgramView('loc')">📍 Pe locație</button>
@@ -1373,7 +1465,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px 16px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--cloud-dancer); box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
             <div style="font-weight: 900; font-size: 16px; color: var(--black-night);" id="cont-nume-display"></div>
             <div style="display: flex; gap: 8px;">
-                <button id="btn-goto-admin" class="btn" style="background: var(--yellow-coffee); color: var(--black-night); padding: 6px 14px; font-size: 13px; margin: 0; display: none; font-weight: bold;">Admin</button>
+                <button id="btn-goto-admin" class="btn" style="background: var(--yellow-coffee); color: var(--black-night); padding: 6px 14px; font-size: 13px; margin: 0; display: none; font-weight: bold; position: relative; align-items: center; gap: 6px;">Admin <span id="badge-admin-concedii-btn" class="concediu-badge-count hidden">0</span></button>
                 <button id="btn-logout" class="btn" style="background: var(--cloud-dancer); color: var(--black-night); padding: 6px 14px; font-size: 13px; margin: 0;">Ieși din cont</button>
             </div>
         </div>
@@ -1420,6 +1512,19 @@
             </details>
         </div>
         
+        <!-- Card Cereri Concediu / Zile Libere (pentru toti: bariste + admini) -->
+        <div class="admin-product" style="border: 2px solid #fde68a; background: #fffdf5; margin-bottom: 20px; border-radius: 14px; padding: 15px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <div style="font-weight:900; font-size:15px; color:var(--black-night); display:flex; align-items:center; gap:6px;">
+                    🏖️ Concedii & Zile Libere
+                </div>
+                <button type="button" onclick="openCerereConcediuModal()" style="width:auto; margin:0; padding:7px 12px; font-size:12px; background:var(--black-night); color:var(--yellow-coffee); border-radius:9px;">+ Cerere nouă</button>
+            </div>
+            <div id="cont-concedii-list">
+                <p style="font-size:12px; color:var(--gray-text); text-align:center; margin:6px 0;">Se încarcă cererile tale...</p>
+            </div>
+        </div>
+
         <div id="cont-fluturasi-container">
             <p style="text-align:center; color: var(--gray-text);">Se încarcă fluturașii...</p>
         </div>
@@ -1521,9 +1626,53 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
         <span>Raport</span>
     </div>
-    <div class="nav-item" onclick="switchScreen('cont', this)">
+    <div class="nav-item" onclick="switchScreen('cont', this)" style="position:relative;">
+        <span id="badge-nav-cont-concedii" class="concediu-badge-count hidden" style="position:absolute; top:2px; right:calc(50% - 22px); min-width:16px; height:16px; font-size:10px;">0</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         <span>Cont</span>
+    </div>
+</div>
+
+<!-- Modal Cerere Concediu / Zi Libera (Global) -->
+<div id="modal-concediu-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.55); z-index:1100;" onclick="closeCerereConcediuModal()"></div>
+<div id="modal-cerere-concediu" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,0.35); z-index:1101; width:92%; max-width:390px; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:17px; color:var(--black-night);">🏖️ Cerere Concediu / Zi Liberă</h3>
+        <button type="button" onclick="closeCerereConcediuModal()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--gray-text); margin-bottom:12px;">Cererea va apărea imediat în panoul Admin (cu notificare) pentru aprobare.</p>
+
+    <div style="margin-bottom:10px;">
+        <label style="display:block; font-size:12px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Tip cerere</label>
+        <select id="concediu-tip" style="margin:0; padding:11px; font-size:14px;">
+            <option value="Concediu de odihnă">🏖️ Concediu de odihnă</option>
+            <option value="Zi liberă">📅 Zi liberă</option>
+            <option value="Concediu medical">🏥 Concediu medical</option>
+            <option value="Eveniment / Alt motiv">📝 Eveniment / Alt motiv</option>
+        </select>
+    </div>
+
+    <div class="admin-grid" style="margin-bottom:10px;">
+        <div>
+            <label style="display:block; font-size:12px; font-weight:800; color:var(--black-night); margin-bottom:4px;">De la data</label>
+            <input type="date" id="concediu-start" onchange="updateConcediuDaysPreview()" style="margin:0; padding:10px; font-size:14px;">
+        </div>
+        <div>
+            <label style="display:block; font-size:12px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Până la data</label>
+            <input type="date" id="concediu-end" onchange="updateConcediuDaysPreview()" style="margin:0; padding:10px; font-size:14px;">
+        </div>
+    </div>
+
+    <div id="concediu-days-preview" style="font-size:12px; font-weight:800; color:#7332e6; background:#f5f3ff; border-radius:8px; padding:7px 10px; margin-bottom:10px; text-align:center;"></div>
+
+    <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:12px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Observații (opțional)</label>
+        <textarea id="concediu-motiv" rows="3" placeholder="Ex: Plecare de sărbători / Am discutat cu colega pentru schimb..." style="width:100%; border:1px solid #cbd5e1; border-radius:10px; padding:10px; font-size:13px; font-family:inherit; resize:vertical; box-sizing:border-box;"></textarea>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+        <button type="button" onclick="closeCerereConcediuModal()" style="flex:1; margin:0; padding:12px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;">Anulează</button>
+        <button type="button" id="btn-submit-concediu" onclick="trimiteCerereConcediu()" style="flex:1.4; margin:0; padding:12px; background:var(--black-night); color:var(--yellow-coffee);">Trimite cererea</button>
     </div>
 </div>
 
@@ -1702,7 +1851,7 @@
         document.getElementById('main-bottom-nav').style.display = 'flex';
         
         if (hasAdminAccess(user)) {
-            document.getElementById('btn-goto-admin').style.display = 'block';
+            document.getElementById('btn-goto-admin').style.display = 'inline-flex';
             const btnConsum = document.getElementById('btn-centralizator-consum');
             if (btnConsum) btnConsum.style.display = 'block';
         } else {
@@ -1720,6 +1869,7 @@
         }
         
         loadFluturasi();
+        loadConcediiAll();
         
         if (hasAdminAccess(currentUser)) {
             checkPushSubscription();
@@ -2138,6 +2288,10 @@
                 locSelect.value = savedLoc;
             }
             loadProgramData();
+            loadConcediiAll();
+        }
+        if (screenId === 'cont' || screenId === 'admin') {
+            loadConcediiAll();
         }
         
         if (screenId === 'centralizator') {
@@ -3417,7 +3571,7 @@
         if (loader) loader.classList.remove('hidden');
         if (list) list.innerHTML = '';
 
-        let query = supabaseClient.from('notite_tura').select('*').order('created_at', { ascending: false });
+        let query = supabaseClient.from('notite_tura').select('*').neq('locatie', 'CONCEDIU').order('created_at', { ascending: false });
 
         if (loc !== 'Toate') query = query.in('locatie', getLocatieVariants(loc));
         if (status !== 'Toate') query = query.eq('status', status);
@@ -3663,7 +3817,7 @@
         const [resProduse, resProgram, resNotite, resLogs] = await Promise.all([
             supabaseClient.from('produse').select('id, nume, unitate, prag_minim, prag_galben, locatii').eq('activ', true),
             supabaseClient.from('program_zile').select('angajat_id, locatie, ora_start, ora_sfarsit').eq('data', todayStr),
-            supabaseClient.from('notite_tura').select('id, locatie, text, autor').eq('status', 'activa'),
+            supabaseClient.from('notite_tura').select('id, locatie, text, autor').eq('status', 'activa').neq('locatie', 'CONCEDIU'),
             supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300)
         ]);
 
@@ -3930,7 +4084,7 @@
         const [resProduse, resLogs, resNotite, resProgram] = await Promise.all([
             supabaseClient.from('produse').select('id, nume, unitate, prag_minim, locatii').eq('activ', true),
             supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300),
-            supabaseClient.from('notite_tura').select('*').eq('status', 'activa'),
+            supabaseClient.from('notite_tura').select('*').eq('status', 'activa').neq('locatie', 'CONCEDIU'),
             supabaseClient.from('program_zile').select('locatie, data').gte('data', todayStr)
         ]);
 
@@ -4124,7 +4278,7 @@
         const [resProduse, resLogs, resNotite] = await Promise.all([
             supabaseClient.from('produse').select('id, nume, unitate, prag_minim, prag_galben, locatii').eq('activ', true),
             supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300),
-            supabaseClient.from('notite_tura').select('*').eq('status', 'activa')
+            supabaseClient.from('notite_tura').select('*').eq('status', 'activa').neq('locatie', 'CONCEDIU')
         ]);
 
         const produse = resProduse.data || [];
@@ -5326,6 +5480,438 @@
 
 
     // ==========================================
+    // CERERI CONCEDIU & ZILE LIBERE (BARISTE + ADMINI)
+    // ==========================================
+
+    let allConcediiCache = [];
+    let adminConcediiFilter = 'in_asteptare';
+
+    function formatShortDateRo(isoStr) {
+        if (!isoStr) return '';
+        const luni = ['Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun', 'Iul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const parts = isoStr.split('-').map(Number);
+        if (parts.length !== 3) return isoStr;
+        return `${parts[2]} ${luni[parts[1] - 1]} ${parts[0]}`;
+    }
+
+    function calcDaysInclusive(startIso, endIso) {
+        if (!startIso || !endIso) return 0;
+        const d1 = new Date(startIso + 'T00:00:00');
+        const d2 = new Date(endIso + 'T00:00:00');
+        const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+        return diff > 0 ? diff : 0;
+    }
+
+    function parseConcediuRow(row) {
+        let payload = {};
+        try { payload = JSON.parse(row.text || '{}'); } catch { payload = { motiv: row.text || '' }; }
+        const decizie = payload.decizie || (row.status === 'activa' ? 'in_asteptare' : 'aprobat');
+        const data_start = payload.data_start || '';
+        const data_sfarsit = payload.data_sfarsit || data_start;
+        return {
+            id: row.id,
+            autor: row.autor || 'Angajat',
+            angajat_id: payload.angajat_id || null,
+            tip: payload.tip || 'Concediu de odihnă',
+            data_start,
+            data_sfarsit,
+            zile: calcDaysInclusive(data_start, data_sfarsit),
+            motiv: payload.motiv || '',
+            decizie,
+            raspuns_admin: payload.raspuns_admin || '',
+            rezolvat_de: row.rezolvat_de || '',
+            rezolvat_la: row.rezolvat_la || null,
+            created_at: row.created_at
+        };
+    }
+
+    function openCerereConcediuModal() {
+        const startEl = document.getElementById('concediu-start');
+        const endEl = document.getElementById('concediu-end');
+        const motivEl = document.getElementById('concediu-motiv');
+        const tipEl = document.getElementById('concediu-tip');
+
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const defIso = toLocalIsoDate(tomorrow);
+
+        if (startEl) startEl.value = defIso;
+        if (endEl) endEl.value = defIso;
+        if (motivEl) motivEl.value = '';
+        if (tipEl) tipEl.value = 'Concediu de odihnă';
+
+        updateConcediuDaysPreview();
+
+        document.getElementById('modal-concediu-overlay').style.display = 'block';
+        document.getElementById('modal-cerere-concediu').style.display = 'block';
+    }
+
+    function closeCerereConcediuModal() {
+        document.getElementById('modal-concediu-overlay').style.display = 'none';
+        document.getElementById('modal-cerere-concediu').style.display = 'none';
+    }
+
+    function updateConcediuDaysPreview() {
+        const startVal = document.getElementById('concediu-start')?.value || '';
+        const endEl = document.getElementById('concediu-end');
+        if (startVal && endEl && (!endEl.value || endEl.value < startVal)) {
+            endEl.value = startVal;
+        }
+        const endVal = endEl?.value || '';
+        const preview = document.getElementById('concediu-days-preview');
+        if (!preview) return;
+        const days = calcDaysInclusive(startVal, endVal);
+        if (days <= 0) {
+            preview.textContent = 'Selectează un interval valid.';
+            preview.style.color = '#b91c1c';
+        } else {
+            preview.style.color = '#7332e6';
+            preview.textContent = days === 1
+                ? `📅 1 zi (${formatShortDateRo(startVal)})`
+                : `📅 ${days} zile (${formatShortDateRo(startVal)} – ${formatShortDateRo(endVal)})`;
+        }
+    }
+
+    async function trimiteCerereConcediu() {
+        if (!currentUser) return alert('Trebuie să fii logat(ă)!');
+        const tip = document.getElementById('concediu-tip')?.value || 'Concediu de odihnă';
+        const dataStart = document.getElementById('concediu-start')?.value || '';
+        const dataEnd = document.getElementById('concediu-end')?.value || '';
+        const motiv = (document.getElementById('concediu-motiv')?.value || '').trim();
+
+        if (!dataStart || !dataEnd || dataEnd < dataStart) {
+            return alert('Te rog selectează o perioadă validă (data de sfârșit trebuie să fie după data de început).');
+        }
+
+        const btn = document.getElementById('btn-submit-concediu');
+        if (btn) { btn.disabled = true; btn.textContent = 'Se trimite...'; }
+
+        const payload = {
+            angajat_id: currentUser.id,
+            tip,
+            data_start: dataStart,
+            data_sfarsit: dataEnd,
+            motiv,
+            decizie: 'in_asteptare',
+            raspuns_admin: ''
+        };
+
+        const { error } = await supabaseClient.from('notite_tura').insert([{
+            locatie: 'CONCEDIU',
+            autor: currentUser.nume,
+            text: JSON.stringify(payload),
+            status: 'activa'
+        }]);
+
+        if (btn) { btn.disabled = false; btn.textContent = 'Trimite cererea'; }
+
+        if (error) {
+            return alert('Eroare la trimiterea cererii: ' + error.message);
+        }
+
+        // Trimite notificare push către admini
+        const zile = calcDaysInclusive(dataStart, dataEnd);
+        const perioadaStr = dataStart === dataEnd
+            ? formatShortDateRo(dataStart)
+            : `${formatShortDateRo(dataStart)} – ${formatShortDateRo(dataEnd)}`;
+        supabaseClient.functions.invoke('send-notification', {
+            body: {
+                title: `🏖️ Cerere concediu: ${currentUser.nume}`,
+                body: `${tip} (${perioadaStr} · ${zile} ${zile === 1 ? 'zi' : 'zile'})${motiv ? ' — ' + motiv : ''}`
+            }
+        }).catch(e => console.warn('Push concediu info:', e));
+
+        closeCerereConcediuModal();
+        await loadConcediiAll();
+        alert('✓ Cererea a fost trimisă către admini!');
+    }
+
+    async function loadConcediiAll() {
+        if (!currentUser) return;
+
+        const { data, error } = await supabaseClient
+            .from('notite_tura')
+            .select('*')
+            .eq('locatie', 'CONCEDIU')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('Eroare încărcare concedii:', error);
+            return;
+        }
+
+        allConcediiCache = (data || [])
+            .map(parseConcediuRow)
+            .filter(c => c.decizie !== 'anulat');
+
+        const pendingAll = allConcediiCache.filter(c => c.decizie === 'in_asteptare');
+        const myRequests = allConcediiCache.filter(c =>
+            (c.angajat_id && c.angajat_id === currentUser.id) ||
+            (c.autor && c.autor.toLowerCase() === currentUser.nume.toLowerCase())
+        );
+        const myPending = myRequests.filter(c => c.decizie === 'in_asteptare');
+
+        // 1. Actualizare badge-uri ADMIN (pentru Alexandru, Alina, Ionela)
+        const isAdm = hasAdminAccess(currentUser);
+        ['badge-admin-concedii-btn', 'badge-admin-concedii-menu', 'badge-nav-cont-concedii'].forEach(elId => {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            if (isAdm && pendingAll.length > 0) {
+                el.textContent = pendingAll.length;
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        });
+
+        // 2. Actualizare badge in tab-ul PROGRAM (pentru toți utilizatorii)
+        const progBadge = document.getElementById('prog-concediu-my-badge');
+        const progSub = document.getElementById('prog-concediu-sub');
+        if (progBadge) {
+            if (myPending.length > 0) {
+                progBadge.textContent = myPending.length;
+                progBadge.classList.remove('hidden');
+            } else {
+                progBadge.classList.add('hidden');
+            }
+        }
+        if (progSub) {
+            if (myPending.length > 0) {
+                progSub.textContent = `Ai ${myPending.length} ${myPending.length === 1 ? 'cerere în așteptare' : 'cereri în așteptare'}`;
+            } else {
+                progSub.textContent = 'Trimite o cerere de concediu / zi liberă către admini';
+            }
+        }
+
+        // 3. Randare "Cererile mele" în Cont
+        renderMyConcediiList(myRequests);
+
+        // 4. Randare lista Admin Concedii
+        if (isAdm) {
+            renderAdminConcediiList();
+        }
+    }
+
+    function renderMyConcediiList(myRequests) {
+        const container = document.getElementById('cont-concedii-list');
+        if (!container) return;
+
+        if (myRequests.length === 0) {
+            container.innerHTML = `<p style="font-size:12px; color:var(--gray-text); text-align:center; margin:6px 0;">Nu ai trimis nicio cerere de concediu sau zi liberă încă.</p>`;
+            return;
+        }
+
+        const statusLabels = {
+            'in_asteptare': '⏳ În așteptare',
+            'aprobat': '✅ Aprobat',
+            'respins': '❌ Respins'
+        };
+
+        container.innerHTML = myRequests.slice(0, 10).map(c => {
+            const perioada = c.data_start === c.data_sfarsit
+                ? formatShortDateRo(c.data_start)
+                : `${formatShortDateRo(c.data_start)} – ${formatShortDateRo(c.data_sfarsit)}`;
+            const decInfo = (c.decizie !== 'in_asteptare' && c.rezolvat_de)
+                ? `<div style="font-size:11px; color:var(--gray-text); margin-top:4px;">Decizie: <b>${escapeHtml(c.rezolvat_de)}</b>${c.raspuns_admin ? ` — „${escapeHtml(c.raspuns_admin)}”` : ''}</div>`
+                : '';
+            const cancelBtn = c.decizie === 'in_asteptare'
+                ? `<button type="button" onclick="anuleazaCerereConcediu('${c.id}')" style="width:auto; margin:6px 0 0 0; padding:4px 10px; font-size:11px; background:#f1f5f9; color:#475569; border-radius:7px; box-shadow:none;">Anulează cererea</button>`
+                : '';
+
+            return `<div class="concediu-card ${c.decizie}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div>
+                        <div style="font-weight:900; font-size:13px; color:var(--black-night);">${escapeHtml(perioada)} <span style="font-weight:700; color:#7332e6;">(${c.zile} ${c.zile === 1 ? 'zi' : 'zile'})</span></div>
+                        <div style="font-size:11px; color:var(--gray-text); margin-top:2px;">${escapeHtml(c.tip)}</div>
+                    </div>
+                    <span class="concediu-status-pill ${c.decizie}">${statusLabels[c.decizie] || c.decizie}</span>
+                </div>
+                ${c.motiv ? `<div style="font-size:12px; color:#334155; margin-top:6px; background:#f8fafc; padding:6px 8px; border-radius:7px;">${escapeHtml(c.motiv)}</div>` : ''}
+                ${decInfo}
+                ${cancelBtn}
+            </div>`;
+        }).join('');
+    }
+
+    function setAdminConcediiFilter(filterVal) {
+        adminConcediiFilter = filterVal;
+        ['in_asteptare', 'aprobat', 'respins', 'toate'].forEach(f => {
+            const btn = document.getElementById('btn-concedii-filter-' + f);
+            if (btn) btn.classList.toggle('active', f === filterVal);
+        });
+        renderAdminConcediiList();
+    }
+
+    function renderAdminConcediiList() {
+        const container = document.getElementById('admin-concedii-list');
+        if (!container) return;
+
+        const filtered = adminConcediiFilter === 'toate'
+            ? allConcediiCache
+            : allConcediiCache.filter(c => c.decizie === adminConcediiFilter);
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="text-align:center; padding:24px 12px; color:var(--gray-text); font-size:13px; background:white; border-radius:12px; border:1px dashed #cbd5e1;">
+                Nicio cerere în această categorie.
+            </div>`;
+            return;
+        }
+
+        const statusLabels = {
+            'in_asteptare': '⏳ În așteptare',
+            'aprobat': '✅ Aprobat',
+            'respins': '❌ Respins'
+        };
+
+        container.innerHTML = filtered.map(c => {
+            const st = getBaristaColor(c.autor);
+            const perioada = c.data_start === c.data_sfarsit
+                ? formatShortDateRo(c.data_start)
+                : `${formatShortDateRo(c.data_start)} – ${formatShortDateRo(c.data_sfarsit)}`;
+            const trimisLa = c.created_at
+                ? new Date(c.created_at).toLocaleString('ro-RO', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+                : '';
+
+            let actionsHtml = '';
+            if (c.decizie === 'in_asteptare') {
+                actionsHtml = `
+                    <input type="text" id="concediu-note-${c.id}" placeholder="Notă / mesaj opțional (ex: OK, trecut în program)" style="margin:8px 0 8px 0; padding:8px 10px; font-size:12px; border-radius:8px;">
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" onclick="decizieCerereConcediu('${c.id}', 'aprobat')" style="flex:1; margin:0; padding:9px; font-size:12px; background:#16a34a; color:white; border-radius:9px;">✅ Aprobă</button>
+                        <button type="button" onclick="decizieCerereConcediu('${c.id}', 'respins')" style="flex:1; margin:0; padding:9px; font-size:12px; background:#ef4444; color:white; border-radius:9px;">❌ Respinge</button>
+                    </div>
+                `;
+            } else {
+                const decDate = c.rezolvat_la ? new Date(c.rezolvat_la).toLocaleDateString('ro-RO', { day: '2-digit', month: '2-digit' }) : '';
+                actionsHtml = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:8px; border-top:1px dashed #e2e8f0; font-size:11px; color:var(--gray-text);">
+                        <span>${c.decizie === 'aprobat' ? 'Aprobat' : 'Respins'} de <b>${escapeHtml(c.rezolvat_de || 'Admin')}</b>${decDate ? ' · ' + decDate : ''}${c.raspuns_admin ? ` — „${escapeHtml(c.raspuns_admin)}”` : ''}</span>
+                        <button type="button" onclick="reopenCerereConcediu('${c.id}')" style="width:auto; margin:0; padding:4px 8px; font-size:10px; background:#f1f5f9; color:#475569; border-radius:6px; box-shadow:none;">↩️ Modifică</button>
+                    </div>
+                `;
+            }
+
+            return `<div class="concediu-card ${c.decizie}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                    <div style="display:flex; align-items:center; gap:7px;">
+                        <span class="prog-legend-dot" style="background:${st.dot}; width:10px; height:10px;"></span>
+                        <div>
+                            <strong style="font-size:15px; color:var(--black-night);">${escapeHtml(c.autor)}</strong>
+                            <div style="font-size:10px; color:var(--gray-text);">Trimis: ${trimisLa}</div>
+                        </div>
+                    </div>
+                    <span class="concediu-status-pill ${c.decizie}">${statusLabels[c.decizie] || c.decizie}</span>
+                </div>
+
+                <div style="background:#f8fafc; border-radius:9px; padding:8px 10px; margin-bottom:6px;">
+                    <div style="font-weight:900; font-size:13px; color:var(--black-night);">📅 ${escapeHtml(perioada)} <span style="color:#7332e6;">(${c.zile} ${c.zile === 1 ? 'zi' : 'zile'})</span></div>
+                    <div style="font-size:11px; color:#475569; margin-top:2px;">${escapeHtml(c.tip)}</div>
+                    ${c.motiv ? `<div style="font-size:12px; color:var(--black-night); margin-top:5px; padding-top:5px; border-top:1px dashed #e2e8f0;">💬 ${escapeHtml(c.motiv)}</div>` : ''}
+                </div>
+
+                ${actionsHtml}
+            </div>`;
+        }).join('');
+    }
+
+    async function decizieCerereConcediu(id, decizie) {
+        const item = allConcediiCache.find(c => c.id === id);
+        if (!item) return;
+
+        const noteInput = document.getElementById('concediu-note-' + id);
+        const raspuns = noteInput ? noteInput.value.trim() : '';
+
+        const updatedPayload = {
+            angajat_id: item.angajat_id,
+            tip: item.tip,
+            data_start: item.data_start,
+            data_sfarsit: item.data_sfarsit,
+            motiv: item.motiv,
+            decizie,
+            raspuns_admin: raspuns
+        };
+
+        const { error } = await supabaseClient
+            .from('notite_tura')
+            .update({
+                text: JSON.stringify(updatedPayload),
+                status: 'rezolvata',
+                rezolvat_de: currentUser ? currentUser.nume : 'Admin',
+                rezolvat_la: new Date().toISOString()
+            })
+            .eq('id', id);
+
+        if (error) return alert('Eroare la actualizarea cererii: ' + error.message);
+        await loadConcediiAll();
+    }
+
+    async function reopenCerereConcediu(id) {
+        const item = allConcediiCache.find(c => c.id === id);
+        if (!item) return;
+        if (!confirm('Readuci această cerere în „În așteptare” pentru a schimba decizia?')) return;
+
+        const updatedPayload = {
+            angajat_id: item.angajat_id,
+            tip: item.tip,
+            data_start: item.data_start,
+            data_sfarsit: item.data_sfarsit,
+            motiv: item.motiv,
+            decizie: 'in_asteptare',
+            raspuns_admin: ''
+        };
+
+        const { error } = await supabaseClient
+            .from('notite_tura')
+            .update({
+                text: JSON.stringify(updatedPayload),
+                status: 'activa',
+                rezolvat_de: null,
+                rezolvat_la: null
+            })
+            .eq('id', id);
+
+        if (error) return alert('Eroare: ' + error.message);
+        await loadConcediiAll();
+    }
+
+    async function anuleazaCerereConcediu(id) {
+        const item = allConcediiCache.find(c => c.id === id);
+        if (!item) return;
+        if (!confirm('Sigur vrei să anulezi această cerere de concediu?')) return;
+
+        const updatedPayload = {
+            angajat_id: item.angajat_id,
+            tip: item.tip,
+            data_start: item.data_start,
+            data_sfarsit: item.data_sfarsit,
+            motiv: item.motiv,
+            decizie: 'anulat',
+            raspuns_admin: ''
+        };
+
+        const { error } = await supabaseClient
+            .from('notite_tura')
+            .update({
+                text: JSON.stringify(updatedPayload),
+                status: 'rezolvata',
+                rezolvat_de: currentUser ? currentUser.nume : 'Anulat',
+                rezolvat_la: new Date().toISOString()
+            })
+            .eq('id', id);
+
+        if (error) return alert('Eroare la anulare: ' + error.message);
+        await loadConcediiAll();
+    }
+
+    function getApprovedLeavesForDate(dateStr) {
+        return allConcediiCache.filter(c =>
+            c.decizie === 'aprobat' &&
+            c.data_start && c.data_sfarsit &&
+            dateStr >= c.data_start && dateStr <= c.data_sfarsit
+        );
+    }
+
+    // ==========================================
     // ECRAN ADMIN - PROGRAM & SALARIZARE
     // ==========================================
 
@@ -5338,6 +5924,7 @@
             'admin-sec-salarizare',
             'admin-sec-proceduri',
             'admin-sec-notite-admin',
+            'admin-sec-concedii',
             'admin-sec-dashboard-owner'
         ];
         sections.forEach(id => {
@@ -5355,6 +5942,7 @@
         if (sectionId === 'salarizare') initAdminSalarizare();
         if (sectionId === 'proceduri') initAdminProceduri();
         if (sectionId === 'notite-admin') loadAdminNotiteTura();
+        if (sectionId === 'concedii') loadConcediiAll();
         if (sectionId === 'dashboard-owner') loadOwnerDashboard();
     }
 
@@ -5894,14 +6482,26 @@
 
         renderModalExistingEntries();
 
+        // Verificare concedii aprobate în această zi (avertisment vizual în modal)
+        const leavesToday = getApprovedLeavesForDate(dateStr);
+        const leaveNamesSet = new Set(leavesToday.map(l => l.autor.toLowerCase()));
+        const existingEl = document.getElementById('modal-prog-existing');
+        if (existingEl && leavesToday.length > 0) {
+            const leaveNames = [...new Set(leavesToday.map(l => l.autor))].join(', ');
+            existingEl.innerHTML += `<div style="margin-top:6px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; border-radius:9px; padding:7px 10px; font-size:11.5px; font-weight:800;">
+                🏖️ Concediu aprobat azi: ${escapeHtml(leaveNames)}
+            </div>`;
+        }
+
         // Populare butoane 1-tap pentru asignare rapida
         const quickGrid = document.getElementById('modal-prog-quick-grid');
         if (quickGrid) {
             const activeStaff = angajatiList.filter(a => a.activ);
             quickGrid.innerHTML = activeStaff.map(a => {
                 const st = getBaristaColor(a.nume);
-                return `<button type="button" class="quick-barista-btn" style="background:${st.bg}; color:${st.text};" onclick="asigneazaRapidCelula('${a.id}')">
-                    <span class="prog-legend-dot" style="background:${st.dot};"></span>${escapeHtml(a.nume)}
+                const isOnLeave = leaveNamesSet.has(a.nume.toLowerCase());
+                return `<button type="button" class="quick-barista-btn" style="background:${st.bg}; color:${st.text}; ${isOnLeave ? 'opacity:0.55; border:1.5px dashed #f59e0b;' : ''}" onclick="asigneazaRapidCelula('${a.id}')">
+                    <span class="prog-legend-dot" style="background:${st.dot};"></span>${escapeHtml(a.nume)}${isOnLeave ? ' 🏖️' : ''}
                 </button>`;
             }).join('');
         }
