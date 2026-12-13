@@ -830,7 +830,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.14')
+          navigator.serviceWorker.register('sw.js?v=8.15')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -842,7 +842,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.14 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.15 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -1130,9 +1130,12 @@
 
             <!-- SECTIUNE: PROGRAM -->
             <div id="admin-sec-program" class="hidden">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <h4 style="margin: 0;">Editor Program</h4>
-                    <span style="font-size:11px; color:var(--gray-text); font-weight:700;" id="admin-prog-hint">Atinge orice celulă pentru editare</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                    <div>
+                        <h4 style="margin: 0;">Editor Program</h4>
+                        <span style="font-size:11px; color:var(--gray-text); font-weight:700;" id="admin-prog-hint">Atinge orice celulă pentru editare</span>
+                    </div>
+                    <button type="button" onclick="deschideAutoGeneratorProgram()" style="width:auto; margin:0; padding:8px 12px; font-size:12px; font-weight:900; background:linear-gradient(135deg, #7332e6 0%, #5b21b6 100%); color:white; border-radius:10px; box-shadow:0 3px 10px rgba(115,50,230,0.25);">⚡ Generează Automat</button>
                 </div>
 
                 <!-- Toggle Vizualizare: Tabel Excel vs Lista pe locatie -->
@@ -1221,6 +1224,57 @@
                 </div>
                 <!-- Overlay pentru modal -->
                 <div id="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999;" onclick="inchideModalProgram()"></div>
+
+                <!-- Modal Auto-Generator Program Lunar -->
+                <div id="modal-autogen-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1050;" onclick="inchideAutoGeneratorProgram()"></div>
+                <div id="modal-autogen-program" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:18px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1051; width:95%; max-width:520px; max-height:90vh; overflow-y:auto;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+                        <div>
+                            <h3 style="margin:0; font-size:17px; color:var(--black-night);">⚡ Generator Automat de Ture</h3>
+                            <div id="autogen-subtitle" style="font-size:11.5px; color:#64748b; margin-top:2px; font-weight:700;">Continuă automat ritmul din turele anterioare (1-1-2-2 / 5+2)</div>
+                        </div>
+                        <button type="button" onclick="inchideAutoGeneratorProgram()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+                    </div>
+
+                    <div id="autogen-history-note" style="background:#f5f3ff; border:1px solid #ddd6fe; color:#5b21b6; border-radius:10px; padding:8px 10px; font-size:11.5px; font-weight:700; margin-bottom:12px;">
+                        Se analizează istoricul din săptămânile anterioare...
+                    </div>
+
+                    <!-- Interval -->
+                    <div class="admin-grid" style="margin-bottom:10px;">
+                        <div>
+                            <label style="display:block; font-size:11px; font-weight:800; color:var(--black-night); margin-bottom:3px;">De la data</label>
+                            <input type="date" id="autogen-start" style="margin:0; padding:8px; font-size:13px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:11px; font-weight:800; color:var(--black-night); margin-bottom:3px;">Până la data</label>
+                            <input type="date" id="autogen-end" style="margin:0; padding:8px; font-size:13px;">
+                        </div>
+                    </div>
+
+                    <!-- Reguli pe fiecare locatie -->
+                    <div id="autogen-locations-config" style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;"></div>
+
+                    <!-- Optiuni protectie -->
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px; font-size:12px;">
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; color:var(--black-night); margin-bottom:6px;">
+                            <input type="checkbox" id="autogen-keep-existing" checked style="width:17px; height:17px; margin:0;">
+                            🛡️ Păstrează turele deja salvate (completează doar zilele goale)
+                        </label>
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; color:var(--black-night);">
+                            <input type="checkbox" id="autogen-skip-holidays" checked style="width:17px; height:17px; margin:0;">
+                            🎄 Lasă liber automat pe 25 Decembrie și 1 Ianuarie (ÎNCHIS)
+                        </label>
+                    </div>
+
+                    <div style="display:flex; gap:8px; margin-bottom:12px;">
+                        <button type="button" onclick="previzualizeazaAutoProgram()" style="flex:1; margin:0; padding:11px; font-size:13px; background:var(--yellow-coffee); color:var(--black-night);">👁️ Previzualizează</button>
+                        <button type="button" id="btn-autogen-apply" onclick="aplicaAutoProgram()" disabled style="flex:1.2; margin:0; padding:11px; font-size:13px; background:var(--black-night); color:white; opacity:0.45;">✅ Aplică în Program</button>
+                    </div>
+
+                    <!-- Previzualizare rezultat -->
+                    <div id="autogen-preview-container"></div>
+                </div>
 
             </div>
 
@@ -6843,6 +6897,519 @@
         await loadAdminProgramGrid();
         if (fromModal) {
             renderModalExistingEntries();
+        }
+    }
+
+    // ------------------------------------------
+    // AUTO-GENERATOR DE TURE (CONTINUITATE + 1-1-2-2 / 5+2)
+    // ------------------------------------------
+
+    let autogenHistoryData = [];
+    let autogenPreviewPayload = [];
+    let autogenOverwriteRange = null;
+
+    function inchideAutoGeneratorProgram() {
+        document.getElementById('modal-autogen-overlay').style.display = 'none';
+        document.getElementById('modal-autogen-program').style.display = 'none';
+    }
+
+    function onAutogenPatternChange(locCode) {
+        const pattern = document.getElementById(`autogen-pat-${locCode}`)?.value || '1122';
+        const lbl1 = document.getElementById(`autogen-lbl1-${locCode}`);
+        const lbl2 = document.getElementById(`autogen-lbl2-${locCode}`);
+        const fieldsWrap = document.getElementById(`autogen-fields-${locCode}`);
+        if (fieldsWrap) fieldsWrap.style.display = pattern === 'skip' ? 'none' : 'grid';
+        if (lbl1 && lbl2) {
+            if (pattern === '52') {
+                lbl1.textContent = 'Titular L–V (5 zile)';
+                lbl2.textContent = 'Acoperire S–D (Weekend)';
+            } else if (pattern === '22') {
+                lbl1.textContent = 'Barista A (2 zile)';
+                lbl2.textContent = 'Barista B (2 zile)';
+            } else {
+                lbl1.textContent = 'Barista A (1-1-2-2)';
+                lbl2.textContent = 'Barista B (1-1-2-2)';
+            }
+        }
+    }
+
+    async function deschideAutoGeneratorProgram() {
+        await fetchAngajati();
+        await loadConcediiAll();
+
+        const lunaStr = document.getElementById('admin-prog-luna')?.value;
+        const today = new Date();
+        let targetYear = today.getFullYear();
+        let targetMonth = today.getMonth() + 1;
+
+        if (lunaStr && lunaStr.includes('-')) {
+            const parts = lunaStr.split('-').map(Number);
+            targetYear = parts[0];
+            targetMonth = parts[1];
+        }
+
+        const startDate = `${targetYear}-${String(targetMonth).padStart(2, '0')}-01`;
+        const lastDay = new Date(targetYear, targetMonth, 0).getDate();
+        const endDate = `${targetYear}-${String(targetMonth).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+
+        document.getElementById('autogen-start').value = startDate;
+        document.getElementById('autogen-end').value = endDate;
+        document.getElementById('autogen-preview-container').innerHTML = '';
+        autogenPreviewPayload = [];
+        const btnApply = document.getElementById('btn-autogen-apply');
+        if (btnApply) { btnApply.disabled = true; btnApply.style.opacity = '0.45'; }
+
+        document.getElementById('modal-autogen-overlay').style.display = 'block';
+        document.getElementById('modal-autogen-program').style.display = 'block';
+
+        const noteEl = document.getElementById('autogen-history-note');
+        if (noteEl) noteEl.textContent = '⏳ Se analizează ultimele 28 de zile de program pentru continuitate...';
+
+        // Citim ultimele 28 de zile înainte de startDate (pentru a detecta perechile + faza exactă de rotație)
+        const histStartObj = new Date(startDate + 'T00:00:00');
+        histStartObj.setDate(histStartObj.getDate() - 28);
+        const histStartIso = toLocalIsoDate(histStartObj);
+        const histEndObj = new Date(startDate + 'T00:00:00');
+        histEndObj.setDate(histEndObj.getDate() - 1);
+        const histEndIso = toLocalIsoDate(histEndObj);
+
+        const { data: histData } = await supabaseClient
+            .from('program_zile')
+            .select('data, locatie, angajat_id, angajati(nume)')
+            .gte('data', histStartIso)
+            .lte('data', histEndIso)
+            .order('data', { ascending: true });
+
+        autogenHistoryData = histData || [];
+
+        const activeStaff = angajatiList.filter(a => a.activ);
+        const byNameId = (nameLower) => {
+            const found = activeStaff.find(a => a.nume.toLowerCase() === nameLower);
+            return found ? found.id : '';
+        };
+
+        // Determinăm inteligent valorile implicite per locație din istoric + regulile Rewind
+        const defaultConfigs = {
+            'Pacurari':  { pat: '1122', p1: byNameId('ana'),     p2: byNameId('rebeca'),    bak: byNameId('ionela') },
+            'Miroslava': { pat: '1122', p1: byNameId('florina'), p2: byNameId('alina'),     bak: byNameId('ionela') },
+            'Alexandru': { pat: '52',   p1: byNameId('carina'),  p2: byNameId('ana'),       bak: byNameId('rebeca') },
+            'Tudor':     { pat: '52',   p1: byNameId('rebeca'),  p2: byNameId('alexandru'), bak: byNameId('ionela') }
+        };
+
+        // Rafinăm din istoricul real al ultimelor 28 de zile dacă există date suficiente
+        EXCEL_LOCATII.forEach(locObj => {
+            const locHist = autogenHistoryData.filter(h => normalizeLocatieCode(h.locatie) === locObj.code);
+            if (locHist.length < 4) return;
+            const wkCounts = {};
+            const weCounts = {};
+            const totCounts = {};
+            locHist.forEach(h => {
+                if (!activeStaff.some(a => a.id === h.angajat_id)) return;
+                const dow = new Date(h.data + 'T00:00:00').getDay();
+                totCounts[h.angajat_id] = (totCounts[h.angajat_id] || 0) + 1;
+                if (dow === 0 || dow === 6) weCounts[h.angajat_id] = (weCounts[h.angajat_id] || 0) + 1;
+                else wkCounts[h.angajat_id] = (wkCounts[h.angajat_id] || 0) + 1;
+            });
+            const topTot = Object.entries(totCounts).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+            const topWk = Object.entries(wkCounts).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+            const topWe = Object.entries(weCounts).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+
+            const cfg = defaultConfigs[locObj.code];
+            if (cfg.pat === '52') {
+                if (topWk[0]) cfg.p1 = topWk[0];
+                if (topWe[0] && topWe[0] !== cfg.p1) cfg.p2 = topWe[0];
+                const third = topTot.find(id => id !== cfg.p1 && id !== cfg.p2);
+                if (third) cfg.bak = third;
+            } else {
+                if (topTot[0]) cfg.p1 = topTot[0];
+                if (topTot[1]) cfg.p2 = topTot[1];
+                if (topTot[2]) cfg.bak = topTot[2];
+            }
+        });
+
+        const staffOpts = `<option value="">— Fără —</option>` + activeStaff.map(a => `<option value="${a.id}">${escapeHtml(a.nume)}</option>`).join('');
+
+        const cfgContainer = document.getElementById('autogen-locations-config');
+        cfgContainer.innerHTML = EXCEL_LOCATII.map(locObj => {
+            const cfg = defaultConfigs[locObj.code];
+            return `<div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid ${locObj.color}; border-radius:11px; padding:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <strong style="font-size:13px; color:var(--black-night);">${locObj.fullLabel}</strong>
+                    <select id="autogen-pat-${locObj.code}" onchange="onAutogenPatternChange('${locObj.code}')" style="width:auto; margin:0; padding:5px 8px; font-size:11.5px; font-weight:800; border-radius:8px;">
+                        <option value="1122" ${cfg.pat === '1122' ? 'selected' : ''}>🔄 1-1-2-2 (alternativ)</option>
+                        <option value="52" ${cfg.pat === '52' ? 'selected' : ''}>📅 5+2 (L–V + Weekend)</option>
+                        <option value="22" ${cfg.pat === '22' ? 'selected' : ''}>🔁 2 cu 2 continuu</option>
+                        <option value="skip">⏭️ Sari locația</option>
+                    </select>
+                </div>
+                <div id="autogen-fields-${locObj.code}" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+                    <div>
+                        <label id="autogen-lbl1-${locObj.code}" style="display:block; font-size:10px; font-weight:800; color:#475569; margin-bottom:2px;">${cfg.pat === '52' ? 'Titular L–V (5 zile)' : 'Barista A (1-1-2-2)'}</label>
+                        <select id="autogen-p1-${locObj.code}" style="margin:0; padding:6px; font-size:12px; border-radius:7px;">${staffOpts}</select>
+                    </div>
+                    <div>
+                        <label id="autogen-lbl2-${locObj.code}" style="display:block; font-size:10px; font-weight:800; color:#475569; margin-bottom:2px;">${cfg.pat === '52' ? 'Acoperire S–D (Weekend)' : 'Barista B (1-1-2-2)'}</label>
+                        <select id="autogen-p2-${locObj.code}" style="margin:0; padding:6px; font-size:12px; border-radius:7px;">${staffOpts}</select>
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:10px; font-weight:800; color:#475569; margin-bottom:2px;">Rezervă (concediu/conflict)</label>
+                        <select id="autogen-bak-${locObj.code}" style="margin:0; padding:6px; font-size:12px; border-radius:7px;">${staffOpts}</select>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+
+        // Setăm valorile pre-selectate
+        EXCEL_LOCATII.forEach(locObj => {
+            const cfg = defaultConfigs[locObj.code];
+            const s1 = document.getElementById(`autogen-p1-${locObj.code}`);
+            const s2 = document.getElementById(`autogen-p2-${locObj.code}`);
+            const sb = document.getElementById(`autogen-bak-${locObj.code}`);
+            if (s1 && cfg.p1) s1.value = cfg.p1;
+            if (s2 && cfg.p2) s2.value = cfg.p2;
+            if (sb && cfg.bak) sb.value = cfg.bak;
+        });
+
+        if (noteEl) {
+            noteEl.textContent = autogenHistoryData.length > 0
+                ? `✓ Am analizat ${autogenHistoryData.length} ture din ultimele 28 zile (${formatShortDateRo(histStartIso)} – ${formatShortDateRo(histEndIso)}). Continuitatea weekendurilor și concediile aprobate sunt aplicate automat!`
+                : `ℹ️ Niciun istoric găsit imediat înainte de ${formatShortDateRo(startDate)} — poți ajusta persoanele mai jos și da Previzualizează.`;
+        }
+    }
+
+    async function previzualizeazaAutoProgram() {
+        const startDate = document.getElementById('autogen-start')?.value;
+        const endDate = document.getElementById('autogen-end')?.value;
+        if (!startDate || !endDate || endDate < startDate) {
+            return alert('Selectează un interval valid (De la – Până la)!');
+        }
+
+        const keepExisting = document.getElementById('autogen-keep-existing')?.checked ?? true;
+        const skipHolidays = document.getElementById('autogen-skip-holidays')?.checked ?? true;
+        const previewEl = document.getElementById('autogen-preview-container');
+        previewEl.innerHTML = '<div class="loader">Se calculează programul optim...</div>';
+
+        // Reîncărcăm istoricul (14 zile înainte de startDate) + turele deja existente în interval
+        const histStartObj = new Date(startDate + 'T00:00:00');
+        histStartObj.setDate(histStartObj.getDate() - 14);
+        const histStartIso = toLocalIsoDate(histStartObj);
+
+        const { data: rangeAndHist, error } = await supabaseClient
+            .from('program_zile')
+            .select('id, data, locatie, angajat_id, ora_start, ora_sfarsit, angajati(nume)')
+            .gte('data', histStartIso)
+            .lte('data', endDate)
+            .order('data', { ascending: true });
+
+        if (error) {
+            previewEl.innerHTML = `<p style="color:red; text-align:center;">Eroare: ${error.message}</p>`;
+            return;
+        }
+
+        const allDbRows = rangeAndHist || [];
+        const histRows = allDbRows.filter(r => r.data < startDate);
+        const existingInRange = keepExisting ? allDbRows.filter(r => r.data >= startDate && r.data <= endDate) : [];
+
+        // Hartă angajați
+        const empById = {};
+        angajatiList.forEach(a => { empById[a.id] = a; });
+
+        // Hartă ocupare existentă (evităm dublarea aceluiași om în 2 locații în aceeași zi!)
+        const busyByDate = {};
+        const filledCell = {};
+        existingInRange.forEach(r => {
+            const loc = normalizeLocatieCode(r.locatie);
+            filledCell[`${r.data}_${loc}`] = true;
+            if (!busyByDate[r.data]) busyByDate[r.data] = new Set();
+            busyByDate[r.data].add(r.angajat_id);
+        });
+
+        // Colectăm configurarea pe locații — procesăm întâi 1-1-2-2 / 2-2, apoi 5+2 (astfel încât acoperirea de weekend de la Alexandru/Tudor să știe cine e liber!)
+        const locConfigs = EXCEL_LOCATII.map(locObj => ({
+            loc: locObj.code,
+            label: locObj.fullLabel,
+            pat: document.getElementById(`autogen-pat-${locObj.code}`)?.value || 'skip',
+            p1: document.getElementById(`autogen-p1-${locObj.code}`)?.value || '',
+            p2: document.getElementById(`autogen-p2-${locObj.code}`)?.value || '',
+            bak: document.getElementById(`autogen-bak-${locObj.code}`)?.value || ''
+        })).filter(c => c.pat !== 'skip');
+
+        const orderedConfigs = [
+            ...locConfigs.filter(c => c.pat === '1122' || c.pat === '22'),
+            ...locConfigs.filter(c => c.pat === '52')
+        ];
+
+        // Determinăm faza inițială din istoric pentru fiecare locație 1-1-2-2 și 2-2
+        const weekMondayStart = getMonday(new Date(startDate + 'T00:00:00'));
+        const getWeekOffset = (dateStr) => {
+            const mon = getMonday(new Date(dateStr + 'T00:00:00'));
+            return Math.round((mon.getTime() - weekMondayStart.getTime()) / (7 * 24 * 3600 * 1000));
+        };
+
+        const phaseByLoc = {};
+        const twoByTwoOffsetByLoc = {};
+
+        orderedConfigs.forEach(cfg => {
+            const locHist = histRows.filter(h => normalizeLocatieCode(h.locatie) === cfg.loc);
+            if (cfg.pat === '1122') {
+                // Căutăm ultimul weekend (Sâmbătă/Duminică) lucrat înainte de startDate
+                let startPhase = 0; // 0 => Săptămâna 0: A,B,A,B,B,A,A (A ia weekendul)
+                const lastWe = [...locHist].reverse().find(h => {
+                    const dw = new Date(h.data + 'T00:00:00').getDay();
+                    return (dw === 0 || dw === 6) && (h.angajat_id === cfg.p1 || h.angajat_id === cfg.p2);
+                });
+                if (lastWe) {
+                    const lastWeWeekOffset = getWeekOffset(lastWe.data);
+                    const lastWeWasP1 = (lastWe.angajat_id === cfg.p1);
+                    // Dacă lastWe a fost în săptămâna -1 și a lucrat p1 => în săptămâna 0 trebuie să ia weekendul p2 (phase = 1)
+                    const parityDiff = Math.abs(lastWeWeekOffset) % 2;
+                    if (parityDiff === 1) {
+                        startPhase = lastWeWasP1 ? 1 : 0;
+                    } else {
+                        // Dacă startDate e chiar în mijlocul aceleiași săptămâni cu lastWe
+                        startPhase = lastWeWasP1 ? 0 : 1;
+                    }
+                }
+                phaseByLoc[cfg.loc] = startPhase;
+            } else if (cfg.pat === '22') {
+                // Continuăm blocul de 2 zile din ultimele 2 zile ale istoricului
+                let offset = 0; // index 0,1 = p1; 2,3 = p2
+                const last1 = locHist[locHist.length - 1];
+                const last2 = locHist[locHist.length - 2];
+                if (last1 && (last1.angajat_id === cfg.p1 || last1.angajat_id === cfg.p2)) {
+                    const isP1 = last1.angajat_id === cfg.p1;
+                    const same2 = last2 && last2.angajat_id === last1.angajat_id;
+                    if (isP1) offset = same2 ? 2 : 1;
+                    else offset = same2 ? 0 : 3;
+                }
+                twoByTwoOffsetByLoc[cfg.loc] = offset;
+            }
+        });
+
+        // Generăm lista tuturor zilelor din interval
+        const dateList = [];
+        const cur = new Date(startDate + 'T00:00:00');
+        const endD = new Date(endDate + 'T00:00:00');
+        while (cur <= endD) {
+            dateList.push({
+                dateStr: toLocalIsoDate(cur),
+                dayNum: cur.getDate(),
+                dayOfWeek: cur.getDay(), // 0=D, 1=L..6=S
+                inMonth: true
+            });
+            cur.setDate(cur.getDate() + 1);
+        }
+
+        // Pattern 1-1-2-2 indexat pe [L, M, M, J, V, S, D] (monIdx 0..6)
+        const PAT_A = [0, 1, 0, 1, 1, 0, 0]; // 1 cu 1, apoi 2 cu 2 (A ia weekendul)
+        const PAT_B = [1, 0, 1, 0, 0, 1, 1]; // invers (B ia weekendul)
+
+        const generatedRows = [];
+        const notices = [];
+
+        // Helper verificare disponibilitate (nu e în concediu aprobat și nu lucrează deja în altă locație în ziua respectivă)
+        const isFree = (empId, dateStr) => {
+            if (!empId || !empById[empId]) return false;
+            if (busyByDate[dateStr] && busyByDate[dateStr].has(empId)) return false;
+            const leaves = getApprovedLeavesForDate(dateStr);
+            const empName = empById[empId].nume.toLowerCase();
+            if (leaves.some(l => l.angajat_id === empId || l.autor.toLowerCase() === empName)) return false;
+            return true;
+        };
+
+        const isOnLeave = (empId, dateStr) => {
+            if (!empId || !empById[empId]) return false;
+            const leaves = getApprovedLeavesForDate(dateStr);
+            const empName = empById[empId].nume.toLowerCase();
+            return leaves.some(l => l.angajat_id === empId || l.autor.toLowerCase() === empName);
+        };
+
+        // Generăm locație cu locație (în ordinea optimă)
+        orderedConfigs.forEach(cfg => {
+            dateList.forEach((day, dayIdx) => {
+                const { dateStr, dayOfWeek } = day;
+
+                // Sărbători închise automat
+                if (skipHolidays && (dateStr.endsWith('-12-25') || dateStr.endsWith('-01-01'))) {
+                    return;
+                }
+
+                // Dacă deja există tură și păstrăm turele existente
+                if (keepExisting && filledCell[`${dateStr}_${cfg.loc}`]) {
+                    return;
+                }
+
+                const monIdx = dayOfWeek === 0 ? 6 : dayOfWeek - 1; // 0=L .. 6=D
+                let primary = '';
+                let secondary = '';
+
+                if (cfg.pat === '1122') {
+                    const wOff = getWeekOffset(dateStr);
+                    const phase = (phaseByLoc[cfg.loc] + wOff) % 2;
+                    const pick = (phase === 0 ? PAT_A : PAT_B)[monIdx];
+                    primary = pick === 0 ? cfg.p1 : cfg.p2;
+                    secondary = pick === 0 ? cfg.p2 : cfg.p1;
+                } else if (cfg.pat === '22') {
+                    const step = (twoByTwoOffsetByLoc[cfg.loc] + dayIdx) % 4;
+                    primary = step < 2 ? cfg.p1 : cfg.p2;
+                    secondary = step < 2 ? cfg.p2 : cfg.p1;
+                } else if (cfg.pat === '52') {
+                    const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+                    primary = isWeekend ? cfg.p2 : cfg.p1;
+                    secondary = isWeekend ? cfg.bak : cfg.bak;
+                }
+
+                // Alege candidatul disponibil în ordine: primary -> backup/secondary -> celălalt
+                const candidates = [primary, cfg.bak, secondary].filter((v, i, a) => v && a.indexOf(v) === i);
+                let chosen = candidates.find(id => isFree(id, dateStr)) || '';
+
+                if (!chosen) {
+                    const reason = isOnLeave(primary, dateStr) ? 'concediu aprobat' : 'conflict/indisponibil';
+                    notices.push(`⚠️ ${formatShortDateRo(dateStr)} (${cfg.loc}): lăsat liber (${reason})`);
+                    return;
+                }
+
+                if (chosen !== primary && primary && empById[primary]) {
+                    const reason = isOnLeave(primary, dateStr) ? 'concediu 🏖️' : 'ocupat în altă locație';
+                    notices.push(`🔄 ${formatShortDateRo(dateStr)} (${cfg.loc}): ${empById[chosen].nume} în locul lui ${empById[primary].nume} (${reason})`);
+                }
+
+                if (!busyByDate[dateStr]) busyByDate[dateStr] = new Set();
+                busyByDate[dateStr].add(chosen);
+                filledCell[`${dateStr}_${cfg.loc}`] = true;
+
+                const defProg = (orarLocatii[cfg.loc] && orarLocatii[cfg.loc][dayOfWeek])
+                    ? orarLocatii[cfg.loc][dayOfWeek]
+                    : { s: '08:00', e: '17:00' };
+
+                generatedRows.push({
+                    angajat_id: chosen,
+                    locatie: cfg.loc,
+                    data: dateStr,
+                    ora_start: defProg.s + ':00',
+                    ora_sfarsit: defProg.e + ':00',
+                    ore_suplimentare: 0,
+                    angajati: { nume: empById[chosen].nume }
+                });
+            });
+        });
+
+        autogenPreviewPayload = generatedRows;
+        autogenOverwriteRange = keepExisting ? null : { startDate, endDate, locs: orderedConfigs.map(c => c.loc) };
+
+        // Combinăm cu turele existente pentru previzualizarea vizuală
+        const combinedForPreview = [...existingInRange, ...generatedRows];
+
+        // Sumar pe angajat
+        const stats = {};
+        combinedForPreview.forEach(e => {
+            const nm = (e.angajati && e.angajati.nume) ? e.angajati.nume : '?';
+            if (!stats[nm]) stats[nm] = { days: 0, hours: 0 };
+            stats[nm].days += 1;
+            stats[nm].hours += calcProgramEntryHours(e, true);
+        });
+
+        let html = `<div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:11px; padding:10px; margin-bottom:10px;">
+            <div style="font-weight:900; font-size:13px; color:#166534;">
+                ✅ Pregătit: ${generatedRows.length} ture noi de salvat (${formatShortDateRo(startDate)} – ${formatShortDateRo(endDate)})
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;">
+                ${Object.entries(stats).sort((a, b) => b[1].hours - a[1].hours).map(([nm, st]) => {
+                    const c = getBaristaColor(nm);
+                    const hrs = st.hours % 1 === 0 ? st.hours : st.hours.toFixed(1).replace('.0', '').replace('.', ',');
+                    return `<span style="background:${c.bg}; color:${c.text}; padding:3px 8px; border-radius:12px; font-size:11px; font-weight:800;">${escapeHtml(nm)}: ${st.days}z · ${hrs}h</span>`;
+                }).join('')}
+            </div>
+        </div>`;
+
+        if (notices.length > 0) {
+            html += `<details style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:8px 10px; margin-bottom:10px; font-size:11px; color:#92400e;">
+                <summary style="cursor:pointer; font-weight:800;">⚡ ${notices.length} ajustări automate (concedii / evitări conflicte)</summary>
+                <div style="margin-top:6px; line-height:1.5;">${notices.slice(0, 20).map(n => `<div>${escapeHtml(n)}</div>`).join('')}${notices.length > 20 ? `<div>... +${notices.length - 20} altele</div>` : ''}</div>
+            </details>`;
+        }
+
+        // Mini previzualizare Excel pe săptămâni
+        const weeks = [];
+        let cursor = getMonday(new Date(startDate + 'T00:00:00'));
+        const endDateObj = new Date(endDate + 'T00:00:00');
+        while (cursor <= endDateObj) {
+            const w = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(cursor);
+                d.setDate(cursor.getDate() + i);
+                const iso = toLocalIsoDate(d);
+                w.push({
+                    dateStr: iso,
+                    dayNum: d.getDate(),
+                    dayOfWeek: d.getDay(),
+                    inMonth: (iso >= startDate && iso <= endDate)
+                });
+            }
+            weeks.push(w);
+            cursor.setDate(cursor.getDate() + 7);
+        }
+
+        weeks.forEach((w, idx) => {
+            html += buildExcelWeekCardHTML(w, combinedForPreview, {
+                weekLabel: `Previzualizare Săpt. ${idx + 1}`,
+                editable: false
+            });
+        });
+
+        previewEl.innerHTML = html;
+
+        const btnApply = document.getElementById('btn-autogen-apply');
+        if (btnApply) {
+            btnApply.disabled = generatedRows.length === 0;
+            btnApply.style.opacity = generatedRows.length > 0 ? '1' : '0.45';
+        }
+    }
+
+    async function aplicaAutoProgram() {
+        if (!autogenPreviewPayload || autogenPreviewPayload.length === 0) {
+            return alert('Nu există ture noi de salvat. Apasă mai întâi Previzualizează!');
+        }
+
+        const msg = autogenOverwriteRange
+            ? `ATENȚIE: Vei șterge turele vechi din intervalul ${autogenOverwriteRange.startDate} – ${autogenOverwriteRange.endDate} și vei salva ${autogenPreviewPayload.length} ture noi. Continui?`
+            : `Salvezi cele ${autogenPreviewPayload.length} ture generate în program? (Le poți modifica oricând individual din tabel!)`;
+
+        if (!confirm(msg)) return;
+
+        const btnApply = document.getElementById('btn-autogen-apply');
+        if (btnApply) { btnApply.disabled = true; btnApply.textContent = 'Se salvează...'; }
+
+        try {
+            if (autogenOverwriteRange) {
+                const { error: delErr } = await supabaseClient
+                    .from('program_zile')
+                    .delete()
+                    .gte('data', autogenOverwriteRange.startDate)
+                    .lte('data', autogenOverwriteRange.endDate)
+                    .in('locatie', autogenOverwriteRange.locs);
+                if (delErr) throw delErr;
+            }
+
+            const dbRows = autogenPreviewPayload.map(r => ({
+                angajat_id: r.angajat_id,
+                locatie: r.locatie,
+                data: r.data,
+                ora_start: r.ora_start,
+                ora_sfarsit: r.ora_sfarsit,
+                ore_suplimentare: r.ore_suplimentare
+            }));
+
+            const { error: insErr } = await supabaseClient.from('program_zile').insert(dbRows);
+            if (insErr) throw insErr;
+
+            inchideAutoGeneratorProgram();
+            await loadAdminProgramGrid();
+            alert(`✅ Gata! S-au adăugat ${dbRows.length} ture în program. Poți da click pe orice celulă ca să ajustezi punctual!`);
+        } catch (err) {
+            alert('Eroare la salvare program: ' + (err.message || err));
+        } finally {
+            if (btnApply) { btnApply.disabled = false; btnApply.textContent = '✅ Aplică în Program'; }
         }
     }
 
