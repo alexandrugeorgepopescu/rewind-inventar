@@ -709,7 +709,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.8')
+          navigator.serviceWorker.register('sw.js?v=8.9')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -721,7 +721,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.8 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.9 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -1668,6 +1668,13 @@
         });
     }
 
+    function hasAdminAccess(user) {
+        if (!user) return false;
+        const tip = String(user.tip || '').toLowerCase();
+        const nume = String(user.nume || '').toLowerCase();
+        return tip === 'owner' || tip === 'admin' || nume === 'alina' || nume === 'ionela';
+    }
+
     function loginSuccess(user) {
         currentUser = user;
         localStorage.setItem('rewind_user_id', user.id);
@@ -1694,7 +1701,7 @@
         // Show nav and switch to inventar
         document.getElementById('main-bottom-nav').style.display = 'flex';
         
-        if (user.tip === 'owner' || user.nume.toLowerCase() === 'alina') {
+        if (hasAdminAccess(user)) {
             document.getElementById('btn-goto-admin').style.display = 'block';
             const btnConsum = document.getElementById('btn-centralizator-consum');
             if (btnConsum) btnConsum.style.display = 'block';
@@ -1714,7 +1721,7 @@
         
         loadFluturasi();
         
-        if (currentUser.nume.toLowerCase() === 'alina' || currentUser.tip === 'owner') {
+        if (hasAdminAccess(currentUser)) {
             checkPushSubscription();
         }
     }
@@ -2004,8 +2011,8 @@
         const container = document.getElementById('monor-stoc-list');
         const loader = document.getElementById('monor-loader');
         
-        // Hide if not admin or Alina
-        if (!currentUser || (currentUser.tip !== 'owner' && currentUser.nume.toLowerCase() !== 'alina')) {
+        // Hide if not admin
+        if (!hasAdminAccess(currentUser)) {
             document.getElementById('centralizator-monor-container').style.display = 'none';
             return;
         } else {
@@ -2754,8 +2761,8 @@
     });
 
     document.getElementById('btn-centralizator-consum').addEventListener('click', () => {
-        if (!currentUser || (currentUser.tip !== 'owner' && currentUser.nume.toLowerCase() !== 'alina')) {
-            return alert("Această secțiune este accesibilă doar administratorilor (Alexandru și Alina).");
+        if (!hasAdminAccess(currentUser)) {
+            return alert("Această secțiune este accesibilă doar administratorilor.");
         }
         selectCentralizatorSub('btn-centralizator-consum');
         document.getElementById('raport-content').classList.add('hidden');
