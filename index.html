@@ -532,15 +532,14 @@
             border: 1px solid rgba(251, 228, 133, 0.35);
         }
         .excel-week-wrap {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
         }
         .excel-prog-table {
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            min-width: 540px;
-            font-size: 11px;
+            min-width: 0;
+            font-size: 10px;
         }
         .excel-prog-table th,
         .excel-prog-table td {
@@ -551,44 +550,41 @@
         .excel-prog-table thead tr.excel-row-dates th {
             background: #f8fafc;
             color: var(--black-night);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 900;
-            padding: 5px 2px 2px 2px;
+            padding: 5px 1px 1px 1px;
             border-bottom: none;
         }
         .excel-prog-table thead tr.excel-row-days th {
             background: #f8fafc;
             color: #64748b;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 800;
-            padding: 0 2px 5px 2px;
-            letter-spacing: 0.5px;
+            padding: 0 1px 5px 1px;
+            letter-spacing: 0.3px;
             border-top: none;
         }
         .excel-prog-table th.excel-col-loc,
         .excel-prog-table td.excel-loc-cell {
-            position: sticky;
-            left: 0;
-            z-index: 2;
-            width: 96px;
-            min-width: 96px;
-            max-width: 96px;
-            text-align: left;
-            padding: 7px 8px;
+            width: 44px;
+            min-width: 44px;
+            max-width: 44px;
+            text-align: center;
+            padding: 5px 2px;
             font-weight: 900;
-            font-size: 10.5px;
-            letter-spacing: 0.3px;
-            background: #f1f5f9;
+            font-size: 9.5px;
+            letter-spacing: 0.2px;
+            background: #f8fafc;
             color: var(--black-night);
             border-right: 2px solid #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
         }
         .excel-prog-table th.excel-col-loc {
-            z-index: 3;
             background: #e2e8f0;
             color: #334155;
-            font-size: 10px;
+            font-size: 8.5px;
             text-transform: uppercase;
-            text-align: center;
             vertical-align: middle;
         }
         .excel-prog-table th.is-weekend {
@@ -610,8 +606,8 @@
             opacity: 0.45;
         }
         .excel-cell {
-            padding: 4px 3px;
-            height: 44px;
+            padding: 3px 2px;
+            height: 40px;
             transition: background 0.15s;
         }
         .excel-cell.editable {
@@ -621,7 +617,7 @@
             background: #f1f5f9;
         }
         .excel-cell.is-dimmed .excel-pill {
-            opacity: 0.18;
+            opacity: 0.16;
         }
         .excel-cell.has-conflict {
             background: #fef2f2 !important;
@@ -632,24 +628,91 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 3px 4px;
-            border-radius: 6px;
+            padding: 4px 1px;
+            border-radius: 5px;
             font-weight: 900;
-            font-size: 10.5px;
-            line-height: 1.15;
+            font-size: 9.5px;
+            line-height: 1.1;
             text-transform: uppercase;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.15px;
             margin-bottom: 2px;
-            word-break: break-word;
+            white-space: nowrap;
+            overflow: hidden;
             border: 1px solid rgba(0,0,0,0.06);
         }
         .excel-pill:last-child { margin-bottom: 0; }
         .excel-pill-sub {
-            font-size: 8.5px;
-            font-weight: 700;
-            opacity: 0.8;
+            font-size: 7.5px;
+            font-weight: 800;
+            opacity: 0.85;
             text-transform: none;
             margin-top: 1px;
+            white-space: nowrap;
+        }
+        .excel-name-full, .excel-loc-full { display: none; }
+        .excel-name-short, .excel-loc-short { display: inline; }
+
+        @media (min-width: 580px) {
+            .excel-prog-table th.excel-col-loc,
+            .excel-prog-table td.excel-loc-cell {
+                width: 106px;
+                min-width: 106px;
+                max-width: 106px;
+                text-align: left;
+                padding: 7px 8px;
+                font-size: 10.5px;
+            }
+            .excel-prog-table th.excel-col-loc {
+                text-align: center;
+                font-size: 10px;
+            }
+            .excel-cell { padding: 4px 3px; height: 44px; }
+            .excel-pill { font-size: 10.5px; padding: 4px 4px; }
+            .excel-pill-sub { font-size: 8.5px; }
+            .excel-name-full, .excel-loc-full { display: inline; }
+            .excel-name-short, .excel-loc-short { display: none; }
+        }
+        .excel-legend-box {
+            background: white;
+            border-radius: 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(0,0,0,0.07);
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .excel-loc-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #e2e8f0;
+            font-size: 10.5px;
+            color: #475569;
+            font-weight: 700;
+        }
+        .excel-loc-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .excel-loc-swatch {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+        .my-hours-card {
+            background: linear-gradient(135deg, #1e2024 0%, #2d3138 100%);
+            color: white;
+            border-radius: 14px;
+            padding: 13px 16px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
         }
         .excel-empty {
             color: #cbd5e1;
@@ -767,7 +830,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.11')
+          navigator.serviceWorker.register('sw.js?v=8.12')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -779,7 +842,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.11 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.12 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -5203,11 +5266,39 @@
     // ==========================================
 
     const EXCEL_LOCATII = [
-        { code: 'Pacurari', shortLabel: 'PĂCURARI', fullLabel: 'Kaufland Păcurari' },
-        { code: 'Miroslava', shortLabel: 'MIROSLAVA', fullLabel: 'Miroslava' },
-        { code: 'Alexandru', shortLabel: 'K. ALEXANDRU', fullLabel: 'Kaufland Alexandru' },
-        { code: 'Tudor', shortLabel: 'K. TUDOR', fullLabel: 'Kaufland Tudor' }
+        { code: 'Pacurari',  code3: 'PĂC', shortLabel: 'PĂCURARI',     fullLabel: 'Kaufland Păcurari',  color: '#7332e6' },
+        { code: 'Miroslava', code3: 'MIR', shortLabel: 'MIROSLAVA',    fullLabel: 'Miroslava',          color: '#10b981' },
+        { code: 'Alexandru', code3: 'ALX', shortLabel: 'K. ALEXANDRU', fullLabel: 'Kaufland Alexandru', color: '#f59e0b' },
+        { code: 'Tudor',     code3: 'TUD', shortLabel: 'K. TUDOR',     fullLabel: 'Kaufland Tudor',     color: '#0ea5e9' }
     ];
+
+    const BARISTA_SHORT_NAMES = {
+        'alina': 'ALI',
+        'florina': 'FLO',
+        'carina': 'CAR',
+        'ionela': 'ION',
+        'ana': 'ANA',
+        'rebeca': 'REB',
+        'alexandru': 'ALX',
+        'amalia': 'AMA',
+        'adelina': 'ADE'
+    };
+
+    function getBaristaShortName(name) {
+        const clean = String(name || '').trim();
+        const key = clean.toLowerCase();
+        if (BARISTA_SHORT_NAMES[key]) return BARISTA_SHORT_NAMES[key];
+        return clean.substring(0, 3).toUpperCase();
+    }
+
+    function buildLocationLegendHTML() {
+        return `<div class="excel-loc-legend">
+            ${EXCEL_LOCATII.map(l => `<span class="excel-loc-legend-item">
+                <span class="excel-loc-swatch" style="background:${l.color};"></span>
+                <b>${l.code3}</b> = ${l.shortLabel}
+            </span>`).join('')}
+        </div>`;
+    }
 
     const BARISTA_PALETTE = {
         'alina':     { bg: '#f3e8ff', text: '#6b21a8', dot: '#9333ea' },
@@ -5291,7 +5382,7 @@
             });
         });
 
-        let datesRow = `<th rowspan="2" class="excel-col-loc">LOCAȚIE</th>`;
+        let datesRow = `<th rowspan="2" class="excel-col-loc"><span class="excel-loc-short">LOC</span><span class="excel-loc-full">LOCAȚIE</span></th>`;
         let daysRow = '';
         weekDays.forEach(day => {
             const isWeekend = (day.dayOfWeek === 0 || day.dayOfWeek === 6);
@@ -5307,7 +5398,7 @@
 
         let bodyRows = '';
         EXCEL_LOCATII.forEach(locObj => {
-            bodyRows += `<tr><td class="excel-loc-cell">${locObj.shortLabel}</td>`;
+            bodyRows += `<tr><td class="excel-loc-cell" style="border-left: 3.5px solid ${locObj.color};" title="${locObj.fullLabel}"><span class="excel-loc-short">${locObj.code3}</span><span class="excel-loc-full">${locObj.shortLabel}</span></td>`;
             weekDays.forEach(day => {
                 const isWeekend = (day.dayOfWeek === 0 || day.dayOfWeek === 6);
                 const isToday = day.dateStr === todayIso;
@@ -5341,9 +5432,11 @@
                         if (extraH > 0) subParts.push(`+${extraH}h`);
                         if (conflictMap[`${e.data}_${empKey}`]) subParts.push('⚠️');
 
+                        const shortName = getBaristaShortName(empName);
                         const extraBorder = isMine ? `box-shadow: 0 0 0 2px #7332e6;` : '';
-                        pillsHtml += `<div class="excel-pill" style="background:${style.bg}; color:${style.text}; ${extraBorder}">
-                            <span>${escapeHtml(empName)}</span>
+                        pillsHtml += `<div class="excel-pill" style="background:${style.bg}; color:${style.text}; ${extraBorder}" title="${escapeHtml(empName)} (${s}-${sf})">
+                            <span class="excel-name-short">${escapeHtml(shortName)}</span>
+                            <span class="excel-name-full">${escapeHtml(empName)}</span>
                             ${subParts.length > 0 ? `<span class="excel-pill-sub">${subParts.join(' ')}</span>` : ''}
                         </div>`;
                     });
@@ -5388,9 +5481,16 @@
     }
 
     let publicProgramView = 'excel';
+    let publicProgramFilterBarista = '';
+    let publicProgramLastData = [];
     let programCurrentWeekStart = getMonday(new Date());
     const programLocatieSelect = document.getElementById('program-locatie');
     
+    function setPublicProgBaristaFilter(name) {
+        publicProgramFilterBarista = (publicProgramFilterBarista === name) ? '' : name;
+        renderPublicProgramExcel(publicProgramLastData);
+    }
+
     function setPublicProgramView(mode) {
         publicProgramView = mode;
         const btnExcel = document.getElementById('btn-pub-prog-excel');
@@ -5464,34 +5564,50 @@
         
         document.getElementById('program-list').innerHTML = `<div class="loader">Se încarcă programul...</div>`;
         
-        // Criteriu confidențialitate: SELECT STRICT de elemente publice
-        let query = supabaseClient
+        // Criteriu confidențialitate: SELECT STRICT de elemente publice (luăm toate locațiile pe săptămână ca să calculăm corect și orele proprii)
+        const { data: allWeekData, error: progErr } = await supabaseClient
             .from('program_zile')
             .select(`
-                id, data, locatie, ora_start, ora_sfarsit,
+                id, data, locatie, ora_start, ora_sfarsit, ore_suplimentare,
                 angajati!inner(nume)
             `)
             .gte('data', startIso)
             .lte('data', endIso)
             .order('data', { ascending: true })
             .order('ora_start', { ascending: true });
-
-        if (publicProgramView === 'loc') {
-            query = query.eq('locatie', loc);
-        }
-
-        const { data: progData, error: progErr } = await query;
             
         if (progErr) {
             document.getElementById('program-list').innerHTML = `<p style="color:var(--error);text-align:center;">Eroare la încărcare program.</p>`;
             return;
         }
-        
+
+        const safeData = allWeekData || [];
+        publicProgramLastData = safeData;
+
         if (publicProgramView === 'excel') {
-            renderPublicProgramExcel(progData || []);
+            renderPublicProgramExcel(safeData);
         } else {
-            renderProgramWeek(progData || []);
+            const locData = safeData.filter(e => normalizeLocatieCode(e.locatie) === normalizeLocatieCode(loc));
+            renderProgramWeek(locData, safeData);
         }
+    }
+
+    function buildMyWeeklyHoursCardHTML(allWeekEntries) {
+        if (!currentUser) return '';
+        const myName = currentUser.nume || '';
+        const myEntries = allWeekEntries.filter(e => e.angajati && e.angajati.nume.toLowerCase() === myName.toLowerCase());
+        let myHours = 0;
+        myEntries.forEach(e => { myHours += calcProgramEntryHours(e, true); });
+        const fmtH = myHours % 1 === 0 ? myHours : myHours.toFixed(1).replace('.0', '').replace('.', ',');
+        return `<div class="my-hours-card">
+            <div>
+                <div style="font-size:11px; color:#cbd5e1; font-weight:700; text-transform:uppercase; letter-spacing:0.6px;">⏱️ Orele tale în această săptămână</div>
+                <div style="font-size:13px; color:white; font-weight:800; margin-top:2px;">${escapeHtml(myName)} · ${myEntries.length} ${myEntries.length === 1 ? 'tură' : 'ture'}</div>
+            </div>
+            <div style="background:var(--yellow-coffee); color:var(--black-night); padding:7px 14px; border-radius:20px; font-weight:900; font-size:16px; white-space:nowrap;">
+                ${fmtH}h
+            </div>
+        </div>`;
     }
 
     function renderPublicProgramExcel(progData) {
@@ -5510,14 +5626,38 @@
         }
 
         const myName = currentUser ? currentUser.nume : '';
-        listEl.innerHTML = buildExcelWeekCardHTML(weekDays, progData, {
+        let html = buildExcelWeekCardHTML(weekDays, progData, {
             weekLabel: 'Program Săptămânal — Toate Locațiile',
             editable: false,
+            filterBarista: publicProgramFilterBarista,
             highlightUserName: myName
         });
+
+        // Legendă culori Bariste (doar persoanele care apar în săptămâna afișată) + Legendă Locații
+        const namesInWeek = [...new Set(progData.map(e => e.angajati && e.angajati.nume).filter(Boolean))].sort();
+        let legendChips = `<span class="prog-legend-chip ${!publicProgramFilterBarista ? 'active' : ''}" onclick="setPublicProgBaristaFilter('')" style="font-size:10.5px; padding:4px 8px;">Toți</span>`;
+        namesInWeek.forEach(name => {
+            const st = getBaristaColor(name);
+            const code = getBaristaShortName(name);
+            const isAct = publicProgramFilterBarista.toLowerCase() === name.toLowerCase();
+            legendChips += `<span class="prog-legend-chip ${isAct ? 'active' : ''}" onclick="setPublicProgBaristaFilter('${escapeHtml(name)}')" style="font-size:10.5px; padding:4px 8px; background:${st.bg}; color:${st.text};">
+                <span class="prog-legend-dot" style="background:${st.dot};"></span><b>${escapeHtml(code)}</b> ${escapeHtml(name)}
+            </span>`;
+        });
+
+        html += `<div class="excel-legend-box">
+            <div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">Legendă culori (atinge un nume ca să-l evidențiezi)</div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">${legendChips}</div>
+            ${buildLocationLegendHTML()}
+        </div>`;
+
+        // Card privat: doar orele utilizatorului curent pe săptămâna respectivă
+        html += buildMyWeeklyHoursCardHTML(progData);
+
+        listEl.innerHTML = html;
     }
     
-    function renderProgramWeek(progData) {
+    function renderProgramWeek(progData, allWeekData = null) {
         const listEl = document.getElementById('program-list');
         listEl.innerHTML = '';
         
@@ -5525,12 +5665,12 @@
         
         // Corectare timezone pentru a obține data locală curentă reală
         const today = new Date();
-        const todayIso = new Date(today.getTime() - (today.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+        const todayIso = toLocalIsoDate(today);
         
         for (let i = 0; i < 7; i++) {
             const currentDay = new Date(programCurrentWeekStart);
             currentDay.setDate(currentDay.getDate() + i);
-            const dateStr = new Date(currentDay.getTime() - (currentDay.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
+            const dateStr = toLocalIsoDate(currentDay);
             const isToday = dateStr === todayIso;
             
             const dayEntries = progData.filter(p => p.data === dateStr);
@@ -5568,6 +5708,11 @@
             dayDiv.innerHTML = html;
             listEl.appendChild(dayDiv);
         }
+
+        // Adăugăm și aici cardul privat cu orele proprii pe săptămâna respectivă
+        const myCardWrap = document.createElement('div');
+        myCardWrap.innerHTML = buildMyWeeklyHoursCardHTML(allWeekData || progData);
+        listEl.appendChild(myCardWrap);
     }
 
 
@@ -6216,17 +6361,22 @@
         const luniScurt = ['Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun', 'Iul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const numeLuna = luniRo[parseInt(month) - 1];
 
-        // 1. Legenda & Filtru Barista
+        // 1. Legenda & Filtru Barista + Legenda Locatii
         if (legendEl) {
             const activeBaristas = angajatiList.filter(a => a.activ);
-            let legHtml = `<span class="prog-legend-chip ${!adminProgramFilterBarista ? 'active' : ''}" onclick="setAdminProgBaristaFilter('')">Toți</span>`;
+            let legHtml = `<div class="excel-legend-box" style="width:100%; margin-bottom:2px;">
+                <div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">Legendă culori & Filtru rapid</div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                    <span class="prog-legend-chip ${!adminProgramFilterBarista ? 'active' : ''}" onclick="setAdminProgBaristaFilter('')" style="font-size:10.5px; padding:4px 8px;">Toți</span>`;
             activeBaristas.forEach(b => {
                 const st = getBaristaColor(b.nume);
+                const code = getBaristaShortName(b.nume);
                 const isActive = adminProgramFilterBarista.toLowerCase() === b.nume.toLowerCase();
-                legHtml += `<span class="prog-legend-chip ${isActive ? 'active' : ''}" style="background:${isActive ? st.bg : 'white'}; color:${isActive ? st.text : 'var(--black-night)'};" onclick="setAdminProgBaristaFilter('${escapeHtml(b.nume)}')">
-                    <span class="prog-legend-dot" style="background:${st.dot};"></span>${escapeHtml(b.nume)}
+                legHtml += `<span class="prog-legend-chip ${isActive ? 'active' : ''}" style="font-size:10.5px; padding:4px 8px; background:${st.bg}; color:${st.text};" onclick="setAdminProgBaristaFilter('${escapeHtml(b.nume)}')">
+                    <span class="prog-legend-dot" style="background:${st.dot};"></span><b>${escapeHtml(code)}</b> ${escapeHtml(b.nume)}
                 </span>`;
             });
+            legHtml += `</div>${buildLocationLegendHTML()}</div>`;
             legendEl.innerHTML = legHtml;
         }
 
