@@ -830,7 +830,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.13')
+          navigator.serviceWorker.register('sw.js?v=8.14')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -842,7 +842,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.13 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.14 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -1819,7 +1819,7 @@
     function checkAuth() {
         const savedId = localStorage.getItem('rewind_user_id');
         if (savedId) {
-            const found = allAngajati.find(a => a.id === savedId);
+            const found = allAngajati.find(a => a.id === savedId && a.activ);
             if (found) {
                 loginSuccess(found);
                 return;
@@ -1855,7 +1855,7 @@
 
             if (!id || !pin) return;
 
-            const found = allAngajati.find(a => a.id === id && a.pin === pin);
+            const found = allAngajati.find(a => a.id === id && a.pin === pin && a.activ);
             if (found) {
                 loginSuccess(found);
             } else {
@@ -3989,7 +3989,7 @@
             });
         }
 
-        const sortedEmp = angajatiList.map(a => {
+        const sortedEmp = angajatiList.filter(a => a.activ || (oreMap[a.id] || 0) > 0).map(a => {
             return {
                 nume: a.nume,
                 totalOre: Math.round(oreMap[a.id] || 0)
@@ -6859,7 +6859,7 @@
         
         const bonusSelect = document.getElementById('admin-bonus-angajat');
         if (bonusSelect.options.length === 0) {
-            angajatiList.forEach(a => {
+            angajatiList.filter(a => a.activ).forEach(a => {
                 const opt = document.createElement('option');
                 opt.value = a.id;
                 opt.textContent = a.nume;
