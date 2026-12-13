@@ -709,7 +709,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.7')
+          navigator.serviceWorker.register('sw.js?v=8.8')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -721,7 +721,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.7 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.8 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -1398,20 +1398,26 @@
             <div id="app-share-feedback" style="font-size: 12px; font-weight: bold; color: var(--yellow-coffee); margin-top: 10px; text-align: center; display: none;"></div>
         </div>
 
-        <div id="push-settings-card" class="admin-product hidden" style="border: 2px solid #fee2e2; background: #fff5f5; margin-bottom: 20px; text-align: center; border-radius: 12px; padding: 15px; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.05);">
-            <h4 style="margin-bottom: 8px; color: #b91c1c; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                ⚠️ Notificările sunt oprite
+        <div id="push-settings-card" class="admin-product hidden" style="border: 2px solid #cbd5e1; background: #ffffff; margin-bottom: 20px; text-align: center; border-radius: 12px; padding: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);">
+            <h4 id="push-card-title" style="margin-bottom: 6px; color: var(--black-night); font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                🔔 Notificări Push
             </h4>
-            <p id="push-status-text" style="font-size: 13px; color: #7f1d1d; margin-bottom: 12px; line-height: 1.4;">Apasă butonul de mai jos pentru a le reactiva, altfel nu vei mai primi alerte de stoc sau program.</p>
-            <button id="btn-enable-push" class="btn" style="background: #b91c1c; color: white; margin: 0 auto; padding: 10px 20px; font-weight: bold; border-radius: 8px; box-shadow: 0 2px 6px rgba(185, 28, 28, 0.2); display: none;">Activează notificările</button>
+            <p id="push-status-text" style="font-size: 13px; color: var(--gray-text); margin-bottom: 12px; line-height: 1.4;">Se verifică statusul notificărilor pe acest dispozitiv...</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                <button id="btn-enable-push" type="button" class="btn" onclick="requestPushPermission(true)" style="flex: 1; min-width: 150px; background: var(--black-night); color: var(--yellow-coffee); margin: 0; padding: 11px 14px; font-weight: 800; font-size: 13px; border-radius: 10px;">🔔 Activează notificările</button>
+                <button id="btn-test-push" type="button" class="btn" onclick="sendTestPushFromUI()" style="flex: 1; min-width: 150px; background: #7332e6; color: white; margin: 0; padding: 11px 14px; font-weight: 800; font-size: 13px; border-radius: 10px; display: none;">✉️ Trimite notificare test</button>
+            </div>
             <div id="push-error-text" style="color: #b91c1c; font-size: 12px; margin-top: 10px; font-weight: bold;"></div>
             
-            <div style="font-size:11px; color:#991b1b; text-align:left; margin-top:15px; border-top:1px dashed #fca5a5; padding-top:10px; line-height:1.4; opacity: 0.9;">
-                <strong>💡 Ghid depanare notificări (Android/iOS):</strong><br>
-                • Asigură-te că permisiunile de notificare sunt active în Android/iOS pentru browserul tău (Chrome, Safari, etc.) și pentru aplicația REWIND adăugată pe ecran (Settings -> Apps -> REWIND -> Notifications -> Allow).<br>
-                • Dezactivează „Battery Saver” sau optimizarea bateriei pentru aplicația REWIND, altfel sistemul blochează notificările în fundal.<br>
-                • Dacă tot nu funcționează, șterge aplicația REWIND de pe ecran, curăță cache-ul din browser și adaugă din nou PWA pe ecran (Add to Home Screen).
-            </div>
+            <details style="font-size:11px; color:#64748b; text-align:left; margin-top:12px; border-top:1px dashed #e2e8f0; padding-top:8px; line-height:1.45;">
+                <summary style="cursor:pointer; font-weight:800; color:#475569; user-select:none;">💡 Ghid depanare notificări (Android / iOS)</summary>
+                <div style="margin-top:6px;">
+                    • Asigură-te că permisiunile de notificare sunt active în telefon pentru browser (Chrome/Safari) și pentru aplicația REWIND (Settings → Apps → REWIND → Notifications → Allow).<br>
+                    • Dezactivează „Battery Saver” sau optimizarea bateriei pentru REWIND, altfel sistemul blochează notificările în fundal.<br>
+                    • Pe iPhone, aplicația trebuie adăugată pe Ecranul Principal (Share → Add to Home Screen) și deschisă de acolo.<br>
+                    • Dacă nu mai primești notificări, apasă <b>Reactivează notificările</b> de mai sus pentru a genera o conexiune nouă.
+                </div>
+            </details>
         </div>
         
         <div id="cont-fluturasi-container">
@@ -1708,7 +1714,7 @@
         
         loadFluturasi();
         
-        if (currentUser.nume.toLowerCase() === 'alina') {
+        if (currentUser.nume.toLowerCase() === 'alina' || currentUser.tip === 'owner') {
             checkPushSubscription();
         }
     }
@@ -1716,104 +1722,183 @@
     // --- PUSH NOTIFICATIONS ---
     const VAPID_PUBLIC_KEY = 'BPrIpJE6ECtF7l4yopjOlIVMAo1aXwUVrZOCcsnbN7SGckJEi0Pcks0CByOP9jfYT0rz0fjz2FcT0vXM-IIRg00';
 
+    function setPushCardUI(state, statusMsg, feedbackMsg = '', isError = false) {
+        const card = document.getElementById('push-settings-card');
+        const titleEl = document.getElementById('push-card-title');
+        const statusEl = document.getElementById('push-status-text');
+        const btnEnable = document.getElementById('btn-enable-push');
+        const btnTest = document.getElementById('btn-test-push');
+        const errText = document.getElementById('push-error-text');
+        if (!card) return;
+
+        card.classList.remove('hidden');
+        if (errText) {
+            errText.textContent = feedbackMsg;
+            errText.style.color = isError ? '#b91c1c' : '#15803d';
+        }
+
+        if (state === 'active') {
+            card.style.border = '2px solid #bbf7d0';
+            card.style.background = '#f0fdf4';
+            if (titleEl) { titleEl.textContent = '🔔 Notificări Push: Active'; titleEl.style.color = '#15803d'; }
+            if (statusEl) { statusEl.textContent = statusMsg || 'Primești alerte de stoc și facturi pe acest dispozitiv.'; statusEl.style.color = '#166534'; }
+            if (btnEnable) {
+                btnEnable.style.display = 'inline-block';
+                btnEnable.style.background = 'var(--black-night)';
+                btnEnable.style.color = 'var(--yellow-coffee)';
+                btnEnable.textContent = '🔄 Reactivează notificările';
+                btnEnable.disabled = false;
+            }
+            if (btnTest) btnTest.style.display = 'inline-block';
+        } else if (state === 'unsupported') {
+            card.style.border = '2px solid #fde68a';
+            card.style.background = '#fffbeb';
+            if (titleEl) { titleEl.textContent = '🔔 Notificări Push indisponibile aici'; titleEl.style.color = '#92400e'; }
+            if (statusEl) { statusEl.textContent = statusMsg || 'Pe iPhone, adaugă aplicația pe Ecranul Principal (Share → Add to Home Screen) și deschide-o de acolo pentru a activa notificările.'; statusEl.style.color = '#78350f'; }
+            if (btnEnable) btnEnable.style.display = 'none';
+            if (btnTest) btnTest.style.display = 'none';
+        } else {
+            card.style.border = '2px solid #fecaca';
+            card.style.background = '#fff5f5';
+            if (titleEl) { titleEl.textContent = '⚠️ Notificările sunt oprite'; titleEl.style.color = '#b91c1c'; }
+            if (statusEl) { statusEl.textContent = statusMsg || 'Apasă butonul de mai jos pentru a le activa pe acest dispozitiv.'; statusEl.style.color = '#7f1d1d'; }
+            if (btnEnable) {
+                btnEnable.style.display = 'inline-block';
+                btnEnable.style.background = '#b91c1c';
+                btnEnable.style.color = 'white';
+                btnEnable.textContent = '🔔 Activează notificările';
+                btnEnable.disabled = false;
+            }
+            if (btnTest) btnTest.style.display = 'none';
+        }
+    }
+
     async function checkPushSubscription() {
         const card = document.getElementById('push-settings-card');
-        const btnEnable = document.getElementById('btn-enable-push');
-        const errText = document.getElementById('push-error-text');
-        
         if (!card) return;
-        card.classList.add('hidden'); // Ascuns implicit
 
         if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+            setPushCardUI('unsupported');
             return;
         }
-        
+
         try {
             const registration = await navigator.serviceWorker.ready;
             let subscription = await registration.pushManager.getSubscription();
-            
+
             if (!subscription) {
                 if (Notification.permission === 'granted') {
-                    // Reînnoire automată silențioasă în fundal
                     try {
-                        const sub = await registration.pushManager.subscribe({
+                        subscription = await registration.pushManager.subscribe({
                             userVisibleOnly: true,
                             applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY)
                         });
-                        await saveSubscription(sub);
+                        await saveSubscription(subscription);
+                        setPushCardUI('active');
                     } catch (err) {
                         console.error("Eroare abonare automată fundal:", err);
-                        card.classList.remove('hidden'); // Afișăm cardul de avarie
-                        if (errText) errText.textContent = "Abonarea automată a eșuat. Apasă pentru a activa manual.";
-                        if (btnEnable) {
-                            btnEnable.style.display = 'block';
-                            btnEnable.onclick = requestPushPermission;
-                        }
+                        setPushCardUI('off', 'Abonarea automată a eșuat. Apasă butonul de mai jos pentru activare manuală.', err.message || '', true);
                     }
+                } else if (Notification.permission === 'denied') {
+                    setPushCardUI('off', 'Notificările sunt blocate din setările telefonului/browserului. Activează permisiunea din Setări → Aplicații → Notificări, apoi apasă din nou.');
                 } else {
-                    // Permisiunea lipsește sau e refuzată -> arătăm cardul de avarie
-                    card.classList.remove('hidden');
-                    if (btnEnable) {
-                        btnEnable.style.display = 'block';
-                        btnEnable.onclick = requestPushPermission;
-                    }
+                    setPushCardUI('off', 'Apasă butonul de mai jos pentru a activa notificările pe acest dispozitiv.');
                 }
             } else {
-                // Reînnoire silențioasă
                 try {
                     await saveSubscription(subscription);
+                    setPushCardUI('active');
                 } catch (err) {
                     console.error("Eroare salvare abonament fundal:", err);
-                    card.classList.remove('hidden'); // Afișăm cardul de avarie
-                    if (errText) errText.textContent = "Salvarea notificărilor a eșuat.";
-                    if (btnEnable) {
-                        btnEnable.style.display = 'block';
-                        btnEnable.onclick = requestPushPermission;
-                    }
+                    setPushCardUI('off', 'Conexiunea de notificări necesită reactivare.', 'Eroare salvare: ' + (err.message || ''), true);
                 }
             }
         } catch (err) {
             console.error("Eroare la verificare push:", err);
-            card.classList.remove('hidden');
-            if (errText) errText.textContent = "Eroare la citirea notificărilor.";
+            setPushCardUI('off', 'Nu am putut verifica starea notificărilor. Încearcă activarea manuală.', err.message || '', true);
         }
     }
 
-    async function requestPushPermission() {
-        const card = document.getElementById('push-settings-card');
+    async function requestPushPermission(forceRenew = false) {
         const btnEnable = document.getElementById('btn-enable-push');
         const errText = document.getElementById('push-error-text');
         if (errText) errText.textContent = '';
-        
+
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+            setPushCardUI('unsupported');
+            return;
+        }
+
         try {
             if (btnEnable) {
                 btnEnable.textContent = 'Se activează...';
                 btnEnable.disabled = true;
             }
-            
+
             const permission = await Notification.requestPermission();
             if (permission === 'granted') {
                 const registration = await navigator.serviceWorker.ready;
+
+                // Dacă reactivăm, ștergem mai întâi abonamentul vechi/expirat și creăm unul proaspăt
+                const existingSub = await registration.pushManager.getSubscription();
+                if (existingSub && forceRenew) {
+                    try {
+                        const oldJson = JSON.parse(JSON.stringify(existingSub));
+                        await existingSub.unsubscribe();
+                        if (oldJson && oldJson.endpoint) {
+                            await supabaseClient.from('push_abonamente').delete().eq('endpoint', oldJson.endpoint);
+                        }
+                    } catch (unsubErr) {
+                        console.warn('Avertisment dezabonare veche:', unsubErr);
+                    }
+                }
+
                 const subscription = await registration.pushManager.subscribe({
                     userVisibleOnly: true,
                     applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY)
                 });
                 await saveSubscription(subscription);
-                
-                if (card) card.classList.add('hidden'); // Ascundem cardul după activare cu succes
+
+                setPushCardUI('active', 'Primești alerte de stoc și facturi pe acest dispozitiv.', '✓ Notificările au fost activate și sincronizate cu succes!', false);
             } else {
-                if (errText) errText.textContent = 'Permisiune refuzată de utilizator.';
-                if (btnEnable) {
-                    btnEnable.textContent = 'Activează notificările';
-                    btnEnable.disabled = false;
-                }
+                setPushCardUI('off', 'Permisiunea pentru notificări a fost refuzată. Activeaz-o din setările browserului/telefonului.', 'Permisiune refuzată.', true);
             }
         } catch (err) {
             console.error("Eroare la activare push:", err);
-            if (errText) errText.textContent = 'Eroare tehnică la activare.';
-            if (btnEnable) {
-                btnEnable.textContent = 'Activează notificările';
-                btnEnable.disabled = false;
+            setPushCardUI('off', 'Eroare tehnică la activare. Încearcă din nou.', err.message || 'Eroare tehnică.', true);
+        }
+    }
+
+    async function sendTestPushFromUI() {
+        const btnTest = document.getElementById('btn-test-push');
+        const errText = document.getElementById('push-error-text');
+        if (btnTest) {
+            btnTest.disabled = true;
+            btnTest.textContent = 'Se trimite...';
+        }
+        try {
+            const { data, error } = await supabaseClient.functions.invoke('send-notification', {
+                body: {
+                    isTest: true,
+                    title: '🔔 Test Notificare REWIND',
+                    body: 'Notificările push funcționează perfect pe acest dispozitiv!'
+                }
+            });
+            if (error) throw error;
+            if (errText) {
+                errText.style.color = '#15803d';
+                errText.textContent = `✓ Notificare de test trimisă! (${data && data.sentCount ? data.sentCount + ' dispozitive' : 'OK'})`;
+            }
+        } catch (e) {
+            console.error("Eroare la trimiterea testului push:", e);
+            if (errText) {
+                errText.style.color = '#b91c1c';
+                errText.textContent = 'Eroare la trimitere test: ' + (e.message || 'verifică conexiunea');
+            }
+        } finally {
+            if (btnTest) {
+                btnTest.disabled = false;
+                btnTest.textContent = '✉️ Trimite notificare test';
             }
         }
     }
@@ -1890,8 +1975,9 @@
 
     async function saveSubscription(subscription) {
         const sub = JSON.parse(JSON.stringify(subscription));
+        const userName = (currentUser && currentUser.nume) ? currentUser.nume : 'Alina';
         const { error } = await supabaseClient.from('push_abonamente').upsert({
-            nume: 'Alina',
+            nume: userName,
             endpoint: sub.endpoint,
             p256dh: sub.keys.p256dh,
             auth: sub.keys.auth
@@ -1899,8 +1985,7 @@
         
         if (error) {
             console.error("Eroare la salvarea abonamentului push:", error);
-            const errText = document.getElementById('push-error-text');
-            if (errText) errText.textContent = 'Eroare salvare DB: ' + error.message;
+            throw error;
         }
     }
 
