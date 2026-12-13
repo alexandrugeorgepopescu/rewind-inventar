@@ -767,7 +767,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.10')
+          navigator.serviceWorker.register('sw.js?v=8.11')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -779,7 +779,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.10 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.11 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -1451,11 +1451,6 @@
 
         <div id="program-list" style="margin-bottom: 20px;">
             <p style="text-align:center; color: var(--gray-text); font-size: 14px;">Selectează locația pentru a vedea programul.</p>
-        </div>
-
-        <h4 style="margin-bottom: 10px; border-bottom: 2px solid var(--cloud-dancer); padding-bottom: 5px;">Total Ore Săptămână</h4>
-        <div id="program-totals-list">
-            <p style="text-align:center; color: var(--gray-text); font-size: 14px;">Selectează locația...</p>
         </div>
     </div>
 
@@ -2226,42 +2221,200 @@
     async function loadFluturasi() {
         if (!currentUser) return;
         const container = document.getElementById('cont-fluturasi-container');
+        if (!container) return;
         container.innerHTML = '<p style="text-align:center; color: var(--gray-text);">Se încarcă fluturașii...</p>';
-        
-        const { data, error } = await supabaseClient
-            .from('fluturasi')
-            .select('*')
-            .eq('angajat_id', currentUser.id)
-            .order('created_at', { ascending: false });
-            
-        if (error) {
-            container.innerHTML = '<p style="text-align:center; color:red;">Eroare la încărcare.</p>';
+
+        const luniRo = ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie', 'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'];
+
+        const [resStatic, resProg, resPerioade, resBonusuri] = await Promise.all([
+            supabaseClient.from('fluturasi').select('*').eq('angajat_id', currentUser.id).order('created_at', { ascending: false }),
+            supabaseClient.from('program_zile').select('data, locatie, ora_start, ora_sfarsit, ore_suplimentare').eq('angajat_id', currentUser.id).order('data', { ascending: false }).limit(2000),
+            supabaseClient.from('perioade_salarizare').select('*').order('data_start', { ascending: false }),
+            supabaseClient.from('bonusuri').select('*').eq('angajat_id', currentUser.id)
+        ]);
+
+        if (resProg.error && resStatic.error) {
+            container.innerHTML = '<p style="text-align:center; color:red;">Eroare la încărcarea fluturașilor.</p>';
             return;
         }
-        
-        if (!data || data.length === 0) {
-            container.innerHTML = '<p style="text-align:center; color: var(--gray-text); padding: 20px;">Nu ai niciun fluturaș generat încă.</p>';
-            return;
-        }
-        
-        let html = '';
-        data.forEach(f => {
-            html += `
-            <div class="report-item" style="margin-bottom: 15px; border-left: 4px solid var(--black-night);">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
-                    <strong>Perioada: ${f.nume_perioada}</strong>
-                    <span style="font-weight:bold; color:var(--black-night); font-size: 16px;">${parseFloat(f.salariu_net).toFixed(0)} lei</span>
-                </div>
-                <div style="font-size: 13px; color: var(--gray-text); display:grid; grid-template-columns: 1fr 1fr; gap: 5px;">
-                    <div>Ore lucrate: <strong>${parseFloat(f.ore_lucrate).toFixed(1).replace('.0','')}h</strong></div>
-                    <div style="text-align:right;">Bonusuri: <strong>${parseFloat(f.bonusuri_total).toFixed(0)} lei</strong></div>
-                    <div style="grid-column: span 2; margin-top: 5px; color: var(--success); font-weight: 500;">
-                        ️ Data plății: ${f.data_platii || '15 a lunii următoare'}
-                    </div>
-                </div>
-            </div>`;
+
+        const staticFluturasi = resStatic.data || [];
+        const allProg = resProg.data || [];
+        const perioade = resPerioade.data || [];
+        const bonusuri = resBonusuri.data || [];
+
+        const today = new Date();
+        const todayIso = toLocalIsoDate(today);
+        const currentYM = todayIso.substring(0, 7); // YYYY-MM
+
+        // Mapare perioade după YYYY-MM (din data_start) și după id
+        const perioadaByYM = {};
+        const perioadaById = {};
+        perioade.forEach(p => {
+            perioadaById[p.id] = p;
+            if (p.data_start && p.data_start.length >= 7) {
+                const ym = p.data_start.substring(0, 7);
+                if (!perioadaByYM[ym]) perioadaByYM[ym] = p;
+            }
         });
-        
+
+        // Mapare fluturași statici după perioada_id (dacă există în DB)
+        const staticByPerioadaId = {};
+        staticFluturasi.forEach(f => {
+            if (f.perioada_id) staticByPerioadaId[f.perioada_id] = f;
+        });
+
+        // Colectăm toate lunile (YYYY-MM) în care angajata are program sau bonusuri
+        const monthsMap = {};
+        allProg.forEach(entry => {
+            if (!entry.data || entry.data.length < 7) return;
+            const ym = entry.data.substring(0, 7);
+            if (!monthsMap[ym]) monthsMap[ym] = { shifts: [], bonuses: [] };
+            monthsMap[ym].shifts.push(entry);
+        });
+
+        bonusuri.forEach(b => {
+            if (!b.perioada_id || b.recurent) return;
+            const per = perioadaById[b.perioada_id];
+            if (per && per.data_start && per.data_start.length >= 7) {
+                const ym = per.data_start.substring(0, 7);
+                if (!monthsMap[ym]) monthsMap[ym] = { shifts: [], bonuses: [] };
+                monthsMap[ym].bonuses.push(b);
+            }
+        });
+
+        // Adăugăm și eventualii fluturași statici care nu au program în luni corespunzătoare
+        staticFluturasi.forEach(f => {
+            const per = f.perioada_id ? perioadaById[f.perioada_id] : null;
+            if (per && per.data_start && per.data_start.length >= 7) {
+                const ym = per.data_start.substring(0, 7);
+                if (!monthsMap[ym]) monthsMap[ym] = { shifts: [], bonuses: [] };
+            }
+        });
+
+        // Păstrăm doar lunile din trecut + luna curentă (fără luni viitoare)
+        const sortedYMs = Object.keys(monthsMap)
+            .filter(ym => ym <= currentYM)
+            .sort((a, b) => b.localeCompare(a));
+
+        if (sortedYMs.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color: var(--gray-text); padding: 20px;">Nu există încă niciun fluturaș sau program înregistrat.</p>';
+            return;
+        }
+
+        const tarifOrar = parseFloat(currentUser.tarif_orar || 17);
+        const isSalariuFix = !!currentUser.salariu_fix;
+        const salariuFixSuma = parseFloat(currentUser.salariu_fix_suma || 0);
+
+        let html = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:2px solid var(--cloud-dancer); padding-bottom:6px;">
+                <h4 style="margin:0; font-size:15px; color:var(--black-night);">💰 Fluturași de Salariu</h4>
+                <span style="font-size:10px; font-weight:800; color:var(--gray-text);">${sortedYMs.length} ${sortedYMs.length === 1 ? 'lună' : 'luni'}</span>
+            </div>
+        `;
+
+        sortedYMs.forEach(ym => {
+            const [yNum, mNum] = ym.split('-').map(Number);
+            const numeLuna = `${luniRo[mNum - 1]} ${yNum}`;
+            const nextMonthIdx = mNum === 12 ? 0 : mNum;
+            const nextYear = mNum === 12 ? yNum + 1 : yNum;
+            const defaultDataPlatii = `15 ${luniRo[nextMonthIdx]} ${nextYear}`;
+
+            const per = perioadaByYM[ym] || null;
+            const staticSlip = per && staticByPerioadaId[per.id] ? staticByPerioadaId[per.id] : null;
+            const dataPlatii = (staticSlip && staticSlip.data_platii) || (per && per.data_platii) || defaultDataPlatii;
+
+            const isCurrentMonth = ym === currentYM;
+            const mData = monthsMap[ym];
+
+            const sumBonus = mData.bonuses.reduce((acc, b) => acc + parseFloat(b.suma || 0), 0);
+            const bonusMotive = mData.bonuses.map(b => b.motiv).filter(Boolean);
+
+            let oreTotale = 0;
+            let orePanaAzi = 0;
+            let zileTotale = mData.shifts.length;
+            let zilePanaAzi = 0;
+
+            mData.shifts.forEach(entry => {
+                const h = calcProgramEntryHours(entry, true);
+                oreTotale += h;
+                if (entry.data <= todayIso) {
+                    orePanaAzi += h;
+                    zilePanaAzi += 1;
+                }
+            });
+
+            let oreDisplay = oreTotale;
+            let bonusDisplay = sumBonus;
+            let netDisplay = isSalariuFix ? (salariuFixSuma + sumBonus) : (oreTotale * tarifOrar + sumBonus);
+
+            if (staticSlip) {
+                oreDisplay = parseFloat(staticSlip.ore_lucrate || 0);
+                bonusDisplay = parseFloat(staticSlip.bonusuri_total || 0);
+                netDisplay = parseFloat(staticSlip.salariu_net || 0);
+            }
+
+            const fmtHours = (val) => val % 1 === 0 ? `${val}` : val.toFixed(1).replace('.0', '').replace('.', ',');
+            const fmtLei = (val) => Math.round(val).toLocaleString('ro-RO');
+
+            if (isCurrentMonth && !staticSlip) {
+                const netPanaAzi = isSalariuFix ? (salariuFixSuma + sumBonus) : (orePanaAzi * tarifOrar + sumBonus);
+                html += `
+                <div class="report-item" style="margin-bottom: 14px; border: 1.5px dashed #7332e6; background: #faf8ff; border-radius: 12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom: 8px;">
+                        <div>
+                            <strong style="font-size:15px; color:var(--black-night);">${numeLuna}</strong>
+                            <div style="margin-top:3px;">
+                                <span style="display:inline-block; font-size:10px; font-weight:800; padding:2px 8px; border-radius:10px; background:#ede9fe; color:#6d28d9;">⏳ Lună în curs</span>
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:900; color:#7332e6; font-size: 18px;">${fmtLei(netPanaAzi)} lei</div>
+                            <div style="font-size:10px; color:var(--gray-text);">acumulat până azi</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 12.5px; color: #334155; display:grid; grid-template-columns: 1fr 1fr; gap: 6px; background:white; padding:9px 10px; border-radius:9px; border:1px solid #e9d5ff;">
+                        <div>Până azi: <strong>${fmtHours(orePanaAzi)}h</strong> (${zilePanaAzi} ${zilePanaAzi === 1 ? 'tură' : 'ture'})</div>
+                        <div style="text-align:right;">Bonusuri: <strong>${fmtLei(bonusDisplay)} lei</strong></div>
+                        ${oreTotale > orePanaAzi ? `<div style="grid-column:span 2; color:#475569; border-top:1px dashed #e2e8f0; padding-top:5px;">Estimat toată luna (${fmtHours(oreTotale)}h · ${zileTotale} ture): <strong>~${fmtLei(netDisplay)} lei</strong></div>` : ''}
+                    </div>
+                    <div style="margin-top: 8px; font-size: 11px; color: #6b21a8; font-weight: 700;">
+                        📅 Se închide automat la finalul lunii → plata pe ${dataPlatii}
+                    </div>
+                </div>`;
+            } else {
+                // Lună trecută încheiată automat (sau închisă manual)
+                const isPaidLikely = todayIso >= `${nextYear}-${String(nextMonthIdx + 1).padStart(2, '0')}-15`;
+                const badgeText = staticSlip ? '✅ Închis oficial' : (isPaidLikely ? '✅ Închis · Plătit' : '✅ Închis automat');
+                const badgeBg = isPaidLikely ? '#dcfce7' : '#fef3c7';
+                const badgeColor = isPaidLikely ? '#166534' : '#92400e';
+
+                html += `
+                <div class="report-item" style="margin-bottom: 14px; border-left: 4px solid var(--black-night); background: white; border-radius: 12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom: 9px;">
+                        <div>
+                            <strong style="font-size:15px; color:var(--black-night);">${numeLuna}</strong>
+                            <div style="margin-top:3px;">
+                                <span style="display:inline-block; font-size:10px; font-weight:800; padding:2px 8px; border-radius:10px; background:${badgeBg}; color:${badgeColor};">${badgeText}</span>
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:900; color:var(--black-night); font-size: 18px;">${fmtLei(netDisplay)} lei</div>
+                            <div style="font-size:10px; color:var(--gray-text);">${isSalariuFix ? 'salariu fix' : `${tarifOrar} lei/oră`}</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 12.5px; color: #334155; display:grid; grid-template-columns: 1fr 1fr; gap: 6px; background:#f8fafc; padding:9px 10px; border-radius:9px;">
+                        <div>Ore lucrate: <strong>${fmtHours(oreDisplay)}h</strong>${zileTotale > 0 ? ` <span style="color:var(--gray-text); font-size:11px;">(${zileTotale} ture)</span>` : ''}</div>
+                        <div style="text-align:right;">Bonusuri: <strong>${fmtLei(bonusDisplay)} lei</strong></div>
+                        ${bonusMotive.length > 0 ? `<div style="grid-column:span 2; font-size:11px; color:#64748b; border-top:1px dashed #e2e8f0; padding-top:4px;">🎁 ${escapeHtml(bonusMotive.join(', '))}</div>` : ''}
+                    </div>
+                    <div style="margin-top: 8px; font-size: 12px; color: var(--success); font-weight: 700;">
+                        📅 Data plății: ${dataPlatii}
+                    </div>
+                </div>`;
+            }
+        });
+
         container.innerHTML = html;
     }
 
@@ -2292,6 +2445,9 @@
         }
         if (screenId === 'cont' || screenId === 'admin') {
             loadConcediiAll();
+        }
+        if (screenId === 'cont') {
+            loadFluturasi();
         }
         
         if (screenId === 'centralizator') {
@@ -5277,7 +5433,6 @@
         const loc = programLocatieSelect ? programLocatieSelect.value : '';
         if (publicProgramView === 'loc' && !loc) {
             document.getElementById('program-list').innerHTML = `<p style="text-align:center; color: var(--gray-text); font-size: 14px;">Selectează locația pentru a vedea programul.</p>`;
-            document.getElementById('program-totals-list').innerHTML = `<p style="text-align:center; color: var(--gray-text); font-size: 14px;">Selectează locația...</p>`;
             return;
         }
         
@@ -5308,7 +5463,6 @@
         const endIso = toLocalIsoDate(weekEnd);
         
         document.getElementById('program-list').innerHTML = `<div class="loader">Se încarcă programul...</div>`;
-        document.getElementById('program-totals-list').innerHTML = `<div class="loader">Se calculează...</div>`;
         
         // Criteriu confidențialitate: SELECT STRICT de elemente publice
         let query = supabaseClient
@@ -5330,7 +5484,6 @@
             
         if (progErr) {
             document.getElementById('program-list').innerHTML = `<p style="color:var(--error);text-align:center;">Eroare la încărcare program.</p>`;
-            document.getElementById('program-totals-list').innerHTML = '';
             return;
         }
         
@@ -5343,7 +5496,6 @@
 
     function renderPublicProgramExcel(progData) {
         const listEl = document.getElementById('program-list');
-        const totalsEl = document.getElementById('program-totals-list');
 
         const weekDays = [];
         for (let i = 0; i < 7; i++) {
@@ -5363,48 +5515,13 @@
             editable: false,
             highlightUserName: myName
         });
-
-        // Total ore pe saptamana (toate locatiile combinate)
-        const totals = {};
-        const shifts = {};
-        progData.forEach(entry => {
-            const name = entry.angajati ? entry.angajati.nume : '?';
-            const hrs = calcProgramEntryHours(entry, true);
-            totals[name] = (totals[name] || 0) + hrs;
-            shifts[name] = (shifts[name] || 0) + 1;
-        });
-
-        if (Object.keys(totals).length === 0) {
-            totalsEl.innerHTML = `<p style="text-align:center; color:var(--gray-text);">Nicio oră pontată în această săptămână.</p>`;
-        } else {
-            const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-            let tHtml = '';
-            sorted.forEach(([name, hours]) => {
-                const style = getBaristaColor(name);
-                const formattedHours = hours % 1 === 0 ? hours : hours.toFixed(1).replace('.', ',');
-                const isMe = myName && name.toLowerCase() === myName.toLowerCase();
-                tHtml += `<div class="report-item" style="display:flex; justify-content:space-between; align-items:center; ${isMe ? 'border: 2px solid #7332e6;' : ''}">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <span class="prog-legend-dot" style="background:${style.dot}; width:10px; height:10px;"></span>
-                        <div>
-                            <strong style="font-size:15px;">${escapeHtml(name)}</strong>
-                            <div style="font-size:11px; color:var(--gray-text);">${shifts[name]} ${shifts[name] === 1 ? 'tură' : 'ture'}</div>
-                        </div>
-                    </div>
-                    <span style="background:var(--black-night); color:var(--yellow-coffee); padding:6px 14px; border-radius:20px; font-weight:900;">${formattedHours}h</span>
-                </div>`;
-            });
-            totalsEl.innerHTML = tHtml;
-        }
     }
     
     function renderProgramWeek(progData) {
         const listEl = document.getElementById('program-list');
-        const totalsEl = document.getElementById('program-totals-list');
         listEl.innerHTML = '';
         
         const days = ['Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă', 'Duminică'];
-        const totals = {};
         
         // Corectare timezone pentru a obține data locală curentă reală
         const today = new Date();
@@ -5445,36 +5562,11 @@
                         <span style="${nameStyle}">${entry.angajati.nume}</span>
                         <span style="background:var(--cloud-dancer); padding:3px 8px; border-radius:5px; font-family:monospace;">${start} - ${end}</span>
                     </div>`;
-                    
-                    // Calcul ore suportand jumătăți
-                    const h1 = parseInt(start.split(':')[0]);
-                    const m1 = parseInt(start.split(':')[1]);
-                    const h2 = parseInt(end.split(':')[0]);
-                    const m2 = parseInt(end.split(':')[1]);
-                    let diff = (h2 + m2/60) - (h1 + m1/60);
-                    if (diff < 0) diff += 24;
-                    
-                    totals[entry.angajati.nume] = (totals[entry.angajati.nume] || 0) + diff;
                 });
             }
             
             dayDiv.innerHTML = html;
             listEl.appendChild(dayDiv);
-        }
-        
-        if (Object.keys(totals).length === 0) {
-            totalsEl.innerHTML = `<p style="text-align:center; color:var(--gray-text);">Nicio oră pontată.</p>`;
-        } else {
-            let tHtml = '';
-            for (const [name, hours] of Object.entries(totals)) {
-                // Formatting to keep ".5" if fractional, e.g. 50.5
-                const formattedHours = hours % 1 === 0 ? hours : hours.toFixed(1).replace('.', ',');
-                tHtml += `<div class="report-item" style="display:flex; justify-content:space-between; align-items:center;">
-                    <strong style="font-size:16px;">${name}</strong>
-                    <span style="background:var(--black-night); color:var(--yellow-coffee); padding:6px 14px; border-radius:20px; font-weight:900;">${formattedHours}h</span>
-                </div>`;
-            }
-            totalsEl.innerHTML = tHtml;
         }
     }
 
