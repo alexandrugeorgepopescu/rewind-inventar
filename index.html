@@ -410,6 +410,297 @@
             50% { opacity: 1; }
             100% { opacity: 0.6; }
         }
+
+        /* ==========================================
+           EXCEL SCHEDULE TABLE (ADMIN & PROGRAM)
+           ========================================== */
+        .prog-view-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: white;
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.06);
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .prog-view-btn {
+            margin: 0;
+            padding: 10px 8px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            background: transparent;
+            color: var(--gray-text);
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .prog-view-btn:hover { transform: none; box-shadow: none; background: rgba(0,0,0,0.03); }
+        .prog-view-btn.active {
+            background: var(--black-night);
+            color: var(--yellow-coffee);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .prog-month-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .prog-month-nav button {
+            width: 42px;
+            min-width: 42px;
+            height: 44px;
+            padding: 0;
+            margin: 0;
+            background: white;
+            color: var(--black-night);
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 10px;
+            font-size: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .prog-month-nav input[type="month"] {
+            margin: 0;
+            padding: 10px 12px;
+            height: 44px;
+            font-weight: 800;
+            text-align: center;
+        }
+        .prog-legend-bar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .prog-legend-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            background: white;
+            color: var(--black-night);
+            transition: all 0.15s;
+            user-select: none;
+        }
+        .prog-legend-chip.active {
+            border-color: var(--black-night);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            transform: scale(1.03);
+        }
+        .prog-legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .excel-week-card {
+            background: #ffffff;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .excel-week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 12px;
+            background: linear-gradient(135deg, #1e2024 0%, #2d3138 100%);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .excel-week-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 12px;
+            background: rgba(251, 228, 133, 0.18);
+            color: var(--yellow-coffee);
+            border: 1px solid rgba(251, 228, 133, 0.35);
+        }
+        .excel-week-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .excel-prog-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            min-width: 540px;
+            font-size: 11px;
+        }
+        .excel-prog-table th,
+        .excel-prog-table td {
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .excel-prog-table thead tr.excel-row-dates th {
+            background: #f8fafc;
+            color: var(--black-night);
+            font-size: 12px;
+            font-weight: 900;
+            padding: 5px 2px 2px 2px;
+            border-bottom: none;
+        }
+        .excel-prog-table thead tr.excel-row-days th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 0 2px 5px 2px;
+            letter-spacing: 0.5px;
+            border-top: none;
+        }
+        .excel-prog-table th.excel-col-loc,
+        .excel-prog-table td.excel-loc-cell {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            width: 96px;
+            min-width: 96px;
+            max-width: 96px;
+            text-align: left;
+            padding: 7px 8px;
+            font-weight: 900;
+            font-size: 10.5px;
+            letter-spacing: 0.3px;
+            background: #f1f5f9;
+            color: var(--black-night);
+            border-right: 2px solid #cbd5e1;
+        }
+        .excel-prog-table th.excel-col-loc {
+            z-index: 3;
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 10px;
+            text-transform: uppercase;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .excel-prog-table th.is-weekend {
+            background: #fefce8 !important;
+        }
+        .excel-prog-table td.is-weekend {
+            background: #fffef7;
+        }
+        .excel-prog-table th.is-today {
+            background: var(--ultraviolet) !important;
+            color: #ffffff !important;
+        }
+        .excel-prog-table td.is-today {
+            background: rgba(115, 50, 230, 0.05);
+            box-shadow: inset 0 0 0 1.5px rgba(115, 50, 230, 0.35);
+        }
+        .excel-prog-table th.is-other-month,
+        .excel-prog-table td.is-other-month {
+            opacity: 0.45;
+        }
+        .excel-cell {
+            padding: 4px 3px;
+            height: 44px;
+            transition: background 0.15s;
+        }
+        .excel-cell.editable {
+            cursor: pointer;
+        }
+        .excel-cell.editable:hover {
+            background: #f1f5f9;
+        }
+        .excel-cell.is-dimmed .excel-pill {
+            opacity: 0.18;
+        }
+        .excel-cell.has-conflict {
+            background: #fef2f2 !important;
+            box-shadow: inset 0 0 0 2px #ef4444;
+        }
+        .excel-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 4px;
+            border-radius: 6px;
+            font-weight: 900;
+            font-size: 10.5px;
+            line-height: 1.15;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            margin-bottom: 2px;
+            word-break: break-word;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+        .excel-pill:last-child { margin-bottom: 0; }
+        .excel-pill-sub {
+            font-size: 8.5px;
+            font-weight: 700;
+            opacity: 0.8;
+            text-transform: none;
+            margin-top: 1px;
+        }
+        .excel-empty {
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .excel-summary-card {
+            background: white;
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid rgba(0,0,0,0.07);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            margin-top: 14px;
+        }
+        .excel-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .excel-summary-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+        }
+        .quick-barista-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+        .quick-barista-btn {
+            margin: 0;
+            padding: 9px 8px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1.5px solid rgba(0,0,0,0.08);
+            box-shadow: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .quick-barista-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
     </style>
 
 
@@ -418,7 +709,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.6')
+          navigator.serviceWorker.register('sw.js?v=8.7')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -430,7 +721,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.6 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.7 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -499,6 +790,7 @@
                 <option value="Miroslava">Miroslava</option>
                 <option value="Pacurari">Kaufland Păcurari</option>
                 <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
             </select>
             <input type="text" id="input-operator" placeholder="Numele tău (Operator)">
             <input type="text" id="search-inventar" placeholder="Caută produs (ex: Portocale)...">
@@ -574,6 +866,7 @@
                 <option value="Miroslava">Kaufland Miroslava</option>
                 <option value="Pacurari">Kaufland Păcurari</option>
                 <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
             </select>
             <input type="number" step="0.01" id="factura-valoare" placeholder="Valoare totală factură (lei, opțional)..." style="margin-bottom: 15px;">
             
@@ -602,6 +895,7 @@
                     <option value="Miroslava">Miroslava</option>
                     <option value="Pacurari">Kaufland Păcurari</option>
                     <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
                 </select>
                 <select id="consum-categorie" style="flex: 1; min-width: 130px; margin:0;">
                     <option value="Toate">Toate categoriile</option>
@@ -681,6 +975,7 @@
                     <label><input type="checkbox" class="new-loc" value="Miroslava" checked> Miroslava</label>
                     <label><input type="checkbox" class="new-loc" value="Pacurari" checked> Păcurari</label>
                     <label><input type="checkbox" class="new-loc" value="Alexandru" checked> Alexandru</label>
+                    <label><input type="checkbox" class="new-loc" value="Tudor" checked> Tudor</label>
                 </div>
                 <button onclick="saveNewProduct()">Salvează Produs</button>
                 <button class="btn-secondary" onclick="document.getElementById('admin-add-form').classList.add('hidden')">Anulează</button>
@@ -704,6 +999,7 @@
                         <option value="Miroslava">Miroslava</option>
                         <option value="Pacurari">Kaufland Păcurari</option>
                         <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
                     </select>
                 </div>
                 <div id="admin-product-list"></div>
@@ -712,54 +1008,97 @@
 
             <!-- SECTIUNE: PROGRAM -->
             <div id="admin-sec-program" class="hidden">
-                <h4 style="margin-bottom: 15px;">Editor Program</h4>
-                <div class="admin-grid" style="margin-bottom: 15px;">
-                    <select id="admin-prog-locatie">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h4 style="margin: 0;">Editor Program</h4>
+                    <span style="font-size:11px; color:var(--gray-text); font-weight:700;" id="admin-prog-hint">Atinge orice celulă pentru editare</span>
+                </div>
+
+                <!-- Toggle Vizualizare: Tabel Excel vs Lista pe locatie -->
+                <div class="prog-view-toggle">
+                    <button type="button" id="btn-admin-prog-excel" class="prog-view-btn active" onclick="setAdminProgramView('excel')">📊 Tabel (Excel)</button>
+                    <button type="button" id="btn-admin-prog-list" class="prog-view-btn" onclick="setAdminProgramView('list')">📋 Listă pe locație</button>
+                </div>
+
+                <!-- Navigare Luna -->
+                <div class="prog-month-nav">
+                    <button type="button" onclick="schimbaLunaAdminProgram(-1)" title="Luna anterioară">◀</button>
+                    <input type="month" id="admin-prog-luna">
+                    <button type="button" onclick="schimbaLunaAdminProgram(1)" title="Luna următoare">▶</button>
+                </div>
+
+                <!-- Selector Locatie (vizibil doar in modul Lista pe locatie) -->
+                <div id="admin-prog-loc-wrap" class="hidden" style="margin-bottom: 12px;">
+                    <select id="admin-prog-locatie" style="margin:0;">
                         <option value="" disabled selected>Alege locația...</option>
                         <option value="Miroslava">Miroslava</option>
                         <option value="Pacurari">Kaufland Păcurari</option>
                         <option value="Alexandru">Kaufland Alexandru</option>
+                        <option value="Tudor">Kaufland Tudor</option>
                     </select>
-                    <input type="month" id="admin-prog-luna">
                 </div>
 
-                <div id="admin-prog-loader" class="loader hidden">Se încarcă...</div>
+                <!-- Filtru / Legenda Barista (vizibil in modul Tabel Excel) -->
+                <div id="admin-prog-legend" class="prog-legend-bar"></div>
+
+                <div id="admin-prog-loader" class="loader hidden">Se încarcă programul...</div>
                 <div id="admin-prog-zile"></div>
 
-                <!-- Modal Adaugare Program -->
-                <div id="modal-add-program" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.3); z-index:1000; width:90%; max-width:350px;">
-                    <h3 style="margin-top:0; margin-bottom:15px; color:var(--black-night);">Adaugă Tură</h3>
-                    <div style="margin-bottom:10px;">
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Angajat</label>
-                        <select id="modal-prog-angajat" style="width:100%;"></select>
-                    </div>
-                    <div class="admin-grid" style="margin-bottom:10px;">
+                <!-- Modal Editare Celula / Adaugare Program -->
+                <div id="modal-add-program" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:18px; border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,0.32); z-index:1000; width:92%; max-width:380px; max-height:88vh; overflow-y:auto;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
                         <div>
-                            <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Ora Start</label>
-                            <select id="modal-prog-start" style="width:100%;" onchange="actualizeazaDropdownSfarsit()"></select>
+                            <h3 id="modal-prog-title" style="margin:0; font-size:17px; color:var(--black-night);">Adaugă Tură</h3>
+                            <div id="modal-prog-subtitle" style="font-size:12px; color:var(--gray-text); margin-top:2px; font-weight:700;"></div>
                         </div>
-                        <div>
-                            <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Ora Sfârșit</label>
-                            <select id="modal-prog-end" style="width:100%;"></select>
+                        <button type="button" onclick="inchideModalProgram()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+                    </div>
+
+                    <!-- Ture existente in celula curenta -->
+                    <div id="modal-prog-existing" style="margin-bottom:12px;"></div>
+
+                    <!-- Asignare rapida 1-tap cu orar standard -->
+                    <div id="modal-prog-quick-wrap" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed #e2e8f0;">
+                        <div style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+                            ⚡ Asignare rapidă (<span id="modal-prog-default-hours">program standard</span>)
                         </div>
+                        <div id="modal-prog-quick-grid" class="quick-barista-grid"></div>
                     </div>
-                    <div style="margin-bottom:15px; text-align:right;">
-                        <label style="font-size:11px; color:var(--gray-text); display:inline-flex; align-items:center; gap:5px;">
-                            <input type="checkbox" id="modal-prog-special" onchange="actualizeazaDropdownOre()" style="width:auto; margin:0;">
-                            Oră specială (deblochează 24h)
-                        </label>
-                    </div>
-                    <div style="margin-bottom:15px;">
-                        <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Ore Suplimentare (Opțional)</label>
-                        <input type="number" id="modal-prog-supl" placeholder="Ex: 1 sau 0.5" step="0.5" min="0" style="width:100%;">
-                    </div>
-                    <div style="display:flex; justify-content:space-between; gap:10px;">
-                        <button onclick="document.getElementById('modal-add-program').style.display='none'" class="btn-secondary" style="flex:1;">Anulează</button>
-                        <button onclick="salveazaIntrareProgramModal()" style="flex:1; background:var(--black-night); color:var(--yellow-coffee);">Salvează</button>
-                    </div>
+
+                    <!-- Programare personalizata (ore custom / suplimentare) -->
+                    <details id="modal-prog-custom-details">
+                        <summary style="cursor:pointer; font-size:12px; font-weight:800; color:var(--ultraviolet); margin-bottom:10px; user-select:none;">🕒 Program personalizat (ore custom / suplimentare)</summary>
+                        <div style="margin-bottom:10px;">
+                            <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Angajat</label>
+                            <select id="modal-prog-angajat" style="width:100%; margin:0; padding:10px;"></select>
+                        </div>
+                        <div class="admin-grid" style="margin-bottom:10px;">
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Ora Start</label>
+                                <select id="modal-prog-start" style="width:100%; margin:0; padding:10px;" onchange="actualizeazaDropdownSfarsit()"></select>
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Ora Sfârșit</label>
+                                <select id="modal-prog-end" style="width:100%; margin:0; padding:10px;"></select>
+                            </div>
+                        </div>
+                        <div style="margin-bottom:12px; text-align:right;">
+                            <label style="font-size:11px; color:var(--gray-text); display:inline-flex; align-items:center; gap:5px;">
+                                <input type="checkbox" id="modal-prog-special" onchange="actualizeazaDropdownOre()" style="width:auto; margin:0;">
+                                Oră specială (deblochează 24h)
+                            </label>
+                        </div>
+                        <div style="margin-bottom:12px;">
+                            <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Ore Suplimentare (Opțional)</label>
+                            <input type="number" id="modal-prog-supl" placeholder="Ex: 1 sau 0.5" step="0.5" min="0" style="width:100%; margin:0; padding:10px;">
+                        </div>
+                        <div style="display:flex; justify-content:space-between; gap:10px;">
+                            <button type="button" onclick="inchideModalProgram()" class="btn-secondary" style="flex:1; padding:12px;">Anulează</button>
+                            <button type="button" onclick="salveazaIntrareProgramModal()" style="flex:1; padding:12px; background:var(--black-night); color:var(--yellow-coffee);">Salvează</button>
+                        </div>
+                    </details>
                 </div>
                 <!-- Overlay pentru modal -->
-                <div id="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999;" onclick="document.getElementById('modal-add-program').style.display='none'; this.style.display='none';"></div>
+                <div id="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999;" onclick="inchideModalProgram()"></div>
 
             </div>
 
@@ -835,6 +1174,7 @@
                             <label><input type="checkbox" class="new-chk-loc" value="Miroslava" checked> Miroslava</label>
                             <label><input type="checkbox" class="new-chk-loc" value="Pacurari" checked> Păcurari</label>
                             <label><input type="checkbox" class="new-chk-loc" value="Alexandru" checked> Alexandru</label>
+                            <label><input type="checkbox" class="new-chk-loc" value="Tudor" checked> Tudor</label>
                         </div>
                         <button onclick="saveNewChecklist()">Salvează Checklist</button>
                         <button class="btn-secondary" onclick="document.getElementById('admin-checklist-add-form').classList.add('hidden')">Anulează</button>
@@ -877,6 +1217,7 @@
                         <option value="Miroslava">Miroslava</option>
                         <option value="Pacurari">Kaufland Păcurari</option>
                         <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
                     </select>
                     <select id="admin-notite-status" style="flex:1; min-width:140px; margin:0;" onchange="loadAdminNotiteTura()">
                         <option value="Toate">Toate statusurile</option>
@@ -977,6 +1318,7 @@
                             <option value="Miroslava">Miroslava</option>
                             <option value="Pacurari">Kaufland Păcurari</option>
                             <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
                         </select>
                     </div>
                     <div id="puls-radar-container" class="admin-product" style="border: 2px solid #fecdd3; background: #fff5f5; padding: 14px;">
@@ -992,11 +1334,18 @@
     <!-- ECRAN 5: PROGRAM -->
     <div id="screen-program" class="screen">
         <h3 class="screen-header-title" style="text-align: center;">PROGRAM</h3>
-        <select id="program-locatie" style="margin-bottom: 15px;">
+
+        <div class="prog-view-toggle">
+            <button type="button" id="btn-pub-prog-excel" class="prog-view-btn active" onclick="setPublicProgramView('excel')">📊 Tabel Toate Locațiile</button>
+            <button type="button" id="btn-pub-prog-loc" class="prog-view-btn" onclick="setPublicProgramView('loc')">📍 Pe locație</button>
+        </div>
+
+        <select id="program-locatie" class="hidden" style="margin-bottom: 15px;">
             <option value="" disabled selected>Alege locația...</option>
             <option value="Miroslava">Miroslava</option>
             <option value="Pacurari">Kaufland Păcurari</option>
             <option value="Alexandru">Kaufland Alexandru</option>
+            <option value="Tudor">Kaufland Tudor</option>
         </select>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
@@ -1100,6 +1449,7 @@
                         <option value="Miroslava">Miroslava</option>
                         <option value="Pacurari">Kaufland Păcurari</option>
                         <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
                     </select>
                 </div>
             </div>
@@ -1113,6 +1463,7 @@
                         <option value="Miroslava">Miroslava</option>
                         <option value="Pacurari">Kaufland Păcurari</option>
                         <option value="Alexandru">Kaufland Alexandru</option>
+                <option value="Tudor">Kaufland Tudor</option>
                     </select>
                 </div>
                 <textarea id="input-notita-text" rows="3" placeholder="Scrie notița pentru colega din tura următoare (ex: trebuie făcută frișcă, POS-ul a dat o eroare, am împrumutat 2 cutii pahare de la Păcurari)..." style="width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 13px; margin-bottom: 10px; box-sizing: border-box; font-family: inherit; resize: vertical;"></textarea>
@@ -1578,7 +1929,7 @@
         }
 
         const idMonor = 'ce7ec325-980f-4ddd-937b-be6a0d9fe124'; // ID-ul real pentru Lapte Monor
-        const locatii = ['Miroslava', 'Pacurari', 'Alexandru'];
+        const locatii = ['Miroslava', 'Pacurari', 'Alexandru', 'Tudor'];
         
         try {
             let html = '';
@@ -1694,9 +2045,7 @@
             if (savedLoc && locSelect && !locSelect.value) {
                 locSelect.value = savedLoc;
             }
-            if (locSelect && locSelect.value) {
-                loadProgramData();
-            }
+            loadProgramData();
         }
         
         if (screenId === 'centralizator') {
@@ -2204,7 +2553,7 @@
             item.className = 'report-item';
             
             let locHTML = '';
-            for (const loc of ['Miroslava', 'Pacurari', 'Alexandru']) {
+            for (const loc of ['Miroslava', 'Pacurari', 'Alexandru', 'Tudor']) {
                 const dataLoc = p.locatii[loc];
                 if (dataLoc) {
                     const hasNecesar = dataLoc.necesar !== '—' && dataLoc.necesar !== '';
@@ -2252,7 +2601,7 @@
             text += ` *${p.nume}* — ${total} ${p.unitate}\n`;
             
             if (canal === 'Metro' || canal === 'Online') {
-                for (const loc of ['Miroslava', 'Pacurari', 'Alexandru']) {
+                for (const loc of ['Miroslava', 'Pacurari', 'Alexandru', 'Tudor']) {
                     const dataLoc = p.locatii[loc];
                     if (dataLoc && dataLoc.necesar !== '—' && dataLoc.necesar !== '') {
                         text += `   📍 ${loc}: Stoc ${dataLoc.stoc} -> Necesar ${dataLoc.necesar}\n`;
@@ -2758,6 +3107,7 @@
         if (l.includes('Miroslava')) return 'Miroslava';
         if (l.includes('Pacurari') || l.includes('Păcurari')) return 'Pacurari';
         if (l.includes('Alexandru')) return 'Alexandru';
+        if (l.includes('Tudor')) return 'Tudor';
         return l;
     }
 
@@ -2765,6 +3115,7 @@
         const norm = normalizeLocatieCode(loc);
         if (norm === 'Pacurari') return ['Pacurari', 'Kaufland Păcurari', 'Kaufland Pacurari', 'Păcurari'];
         if (norm === 'Alexandru') return ['Alexandru', 'Kaufland Alexandru'];
+        if (norm === 'Tudor') return ['Tudor', 'Kaufland Tudor'];
         if (norm === 'Miroslava') return ['Miroslava'];
         return [loc, norm].filter(Boolean);
     }
@@ -2773,6 +3124,7 @@
         const norm = normalizeLocatieCode(loc);
         if (norm === 'Pacurari') return 'Kaufland Păcurari';
         if (norm === 'Alexandru') return 'Kaufland Alexandru';
+        if (norm === 'Tudor') return 'Kaufland Tudor';
         if (norm === 'Miroslava') return 'Miroslava';
         return loc;
     }
@@ -3160,8 +3512,8 @@
                 let oreTura = ((h2 * 60 + m2) - (h1 * 60 + m1)) / 60;
                 if (oreTura < 0) oreTura += 24;
 
-                // Plafonare la 8 ore pentru locația Kaufland Alexandru de la 1 August 2026
-                if (p.locatie === 'Alexandru' && p.data >= '2026-08-01') {
+                // Plafonare la 8 ore pentru locațiile Kaufland Alexandru și Kaufland Tudor de la 1 August 2026
+                if ((p.locatie === 'Alexandru' || p.locatie === 'Tudor') && p.data >= '2026-08-01') {
                     oreTura = Math.min(oreTura, 8);
                 }
 
@@ -3239,7 +3591,8 @@
         const locatiiList = [
             { code: 'Miroslava', label: 'Miroslava' },
             { code: 'Pacurari', label: 'Kaufland Păcurari' },
-            { code: 'Alexandru', label: 'Kaufland Alexandru' }
+            { code: 'Alexandru', label: 'Kaufland Alexandru' },
+            { code: 'Tudor', label: 'Kaufland Tudor' }
         ];
 
         let html = '';
@@ -3409,7 +3762,7 @@
 
         const monorLogs = (resMonor.data || []).filter(l => l.produs_id === idMonor);
 
-        const monorLocMap = { Miroslava: null, Pacurari: null, Alexandru: null };
+        const monorLocMap = { Miroslava: null, Pacurari: null, Alexandru: null, Tudor: null };
         monorLogs.forEach(l => {
             const locCode = normalizeLocatieCode(l.locatie);
             if (monorLocMap[locCode] === null) {
@@ -3418,7 +3771,7 @@
         });
 
         let monorHtml = '<div style="display:flex; flex-direction:column; gap:6px;">';
-        const locLabels = { Miroslava: 'Miroslava', Pacurari: 'Păcurari', Alexandru: 'Alexandru' };
+        const locLabels = { Miroslava: 'Miroslava', Pacurari: 'Păcurari', Alexandru: 'Alexandru', Tudor: 'Tudor' };
 
         Object.keys(locLabels).forEach(locCode => {
             const val = monorLocMap[locCode];
@@ -3534,7 +3887,7 @@
         });
 
         // 3. Găuri de program
-        const locatiiList = locFilter === 'Toate' ? ['Miroslava', 'Pacurari', 'Alexandru'] : [locFilter];
+        const locatiiList = locFilter === 'Toate' ? ['Miroslava', 'Pacurari', 'Alexandru', 'Tudor'] : [locFilter];
         const scheduleGaps = [];
         for (let i = 1; i <= 7; i++) {
             const d = new Date();
@@ -3554,7 +3907,7 @@
         const curHour = now.getHours();
         const curMin = now.getMinutes();
         const curTimeMinutes = curHour * 60 + curMin;
-        const closingTimes = { Alexandru: 16 * 60 + 30, Pacurari: 18 * 60 + 30, Miroslava: 21 * 60 };
+        const closingTimes = { Alexandru: 16 * 60 + 30, Tudor: 16 * 60 + 30, Pacurari: 18 * 60 + 30, Miroslava: 21 * 60 };
         const missingInventories = [];
 
         locatiiList.forEach(locCode => {
@@ -4297,6 +4650,7 @@
                     <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleProductLocation('${p.id}', 'Miroslava', this.checked)" ${pLocs.includes('Miroslava') ? 'checked' : ''}> Miroslava</label>
                     <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleProductLocation('${p.id}', 'Pacurari', this.checked)" ${pLocs.includes('Pacurari') ? 'checked' : ''}> Păcurari</label>
                     <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleProductLocation('${p.id}', 'Alexandru', this.checked)" ${pLocs.includes('Alexandru') ? 'checked' : ''}> Alexandru</label>
+                    <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleProductLocation('${p.id}', 'Tudor', this.checked)" ${pLocs.includes('Tudor') ? 'checked' : ''}> Tudor</label>
                 </div>
             `;
             container.appendChild(div);
@@ -4443,12 +4797,210 @@
         }
     }
     // ==========================================
-    // ECRAN 5: PROGRAM
+    // ECRAN 5: PROGRAM + HELPERS TABEL EXCEL
     // ==========================================
-    
+
+    const EXCEL_LOCATII = [
+        { code: 'Pacurari', shortLabel: 'PĂCURARI', fullLabel: 'Kaufland Păcurari' },
+        { code: 'Miroslava', shortLabel: 'MIROSLAVA', fullLabel: 'Miroslava' },
+        { code: 'Alexandru', shortLabel: 'K. ALEXANDRU', fullLabel: 'Kaufland Alexandru' },
+        { code: 'Tudor', shortLabel: 'K. TUDOR', fullLabel: 'Kaufland Tudor' }
+    ];
+
+    const BARISTA_PALETTE = {
+        'alina':     { bg: '#f3e8ff', text: '#6b21a8', dot: '#9333ea' },
+        'florina':   { bg: '#d1fae5', text: '#065f46', dot: '#10b981' },
+        'carina':    { bg: '#fef3c7', text: '#92400e', dot: '#f59e0b' },
+        'ionela':    { bg: '#e0f2fe', text: '#075985', dot: '#0284c7' },
+        'ana':       { bg: '#ffe4e6', text: '#9f1239', dot: '#f43f5e' },
+        'rebeca':    { bg: '#ccfbf1', text: '#115e59', dot: '#14b8a6' },
+        'alexandru': { bg: '#212529', text: '#FBE485', dot: '#d97706' },
+        'amalia':    { bg: '#e0e7ff', text: '#3730a3', dot: '#6366f1' },
+        'adelina':   { bg: '#ffedd5', text: '#9a3412', dot: '#f97316' }
+    };
+    const BARISTA_FALLBACK_COLORS = [
+        { bg: '#fce7f3', text: '#9d174d', dot: '#ec4899' },
+        { bg: '#ecfccb', text: '#3f6212', dot: '#84cc16' },
+        { bg: '#cffafe', text: '#155e75', dot: '#06b6d4' },
+        { bg: '#ede9fe', text: '#5b21b6', dot: '#8b5cf6' },
+        { bg: '#fee2e2', text: '#991b1b', dot: '#ef4444' }
+    ];
+
+    function getBaristaColor(name) {
+        const key = String(name || '').trim().toLowerCase();
+        if (BARISTA_PALETTE[key]) return BARISTA_PALETTE[key];
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash) + key.charCodeAt(i);
+        return BARISTA_FALLBACK_COLORS[Math.abs(hash) % BARISTA_FALLBACK_COLORS.length];
+    }
+
+    function toLocalIsoDate(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function calcProgramEntryHours(entry, applyCap = true) {
+        if (!entry || !entry.ora_start || !entry.ora_sfarsit) return 0;
+        const h1 = parseInt(entry.ora_start.split(':')[0]);
+        const m1 = parseInt(entry.ora_start.split(':')[1]);
+        const h2 = parseInt(entry.ora_sfarsit.split(':')[0]);
+        const m2 = parseInt(entry.ora_sfarsit.split(':')[1]);
+        let diff = (h2 + m2 / 60) - (h1 + m1 / 60);
+        if (diff < 0) diff += 24;
+        const locNorm = normalizeLocatieCode(entry.locatie);
+        if (applyCap && (locNorm === 'Alexandru' || locNorm === 'Tudor') && entry.data >= '2026-08-01') {
+            diff = Math.min(diff, 8);
+        }
+        return diff + parseFloat(entry.ore_suplimentare || 0);
+    }
+
+    function buildExcelWeekCardHTML(weekDays, entries, options = {}) {
+        const {
+            weekLabel = '',
+            editable = false,
+            filterBarista = '',
+            highlightUserName = '',
+            todayIso = toLocalIsoDate(new Date())
+        } = options;
+
+        const dayLetters = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+
+        // Detectie conflicte (acelasi angajat in 2 locatii in aceeasi zi)
+        const conflictMap = {};
+        const dayEmpLocs = {};
+        entries.forEach(e => {
+            const loc = normalizeLocatieCode(e.locatie);
+            const empKey = e.angajat_id || (e.angajati && e.angajati.nume) || '';
+            if (!empKey) return;
+            const k = `${e.data}_${empKey}`;
+            if (!dayEmpLocs[k]) dayEmpLocs[k] = new Set();
+            dayEmpLocs[k].add(loc);
+        });
+        Object.keys(dayEmpLocs).forEach(k => {
+            if (dayEmpLocs[k].size > 1) conflictMap[k] = true;
+        });
+
+        // Contor ture acoperite in saptamana
+        let coveredSlots = 0;
+        const totalSlots = EXCEL_LOCATII.length * weekDays.length;
+        EXCEL_LOCATII.forEach(locObj => {
+            weekDays.forEach(day => {
+                const hasAny = entries.some(e => e.data === day.dateStr && normalizeLocatieCode(e.locatie) === locObj.code);
+                if (hasAny) coveredSlots++;
+            });
+        });
+
+        let datesRow = `<th rowspan="2" class="excel-col-loc">LOCAȚIE</th>`;
+        let daysRow = '';
+        weekDays.forEach(day => {
+            const isWeekend = (day.dayOfWeek === 0 || day.dayOfWeek === 6);
+            const isToday = day.dateStr === todayIso;
+            const cls = [
+                isWeekend ? 'is-weekend' : '',
+                isToday ? 'is-today' : '',
+                day.inMonth === false ? 'is-other-month' : ''
+            ].filter(Boolean).join(' ');
+            datesRow += `<th class="${cls}">${day.dayNum}</th>`;
+            daysRow += `<th class="${cls}">${dayLetters[day.dayOfWeek]}</th>`;
+        });
+
+        let bodyRows = '';
+        EXCEL_LOCATII.forEach(locObj => {
+            bodyRows += `<tr><td class="excel-loc-cell">${locObj.shortLabel}</td>`;
+            weekDays.forEach(day => {
+                const isWeekend = (day.dayOfWeek === 0 || day.dayOfWeek === 6);
+                const isToday = day.dateStr === todayIso;
+                const cellEntries = entries.filter(e => e.data === day.dateStr && normalizeLocatieCode(e.locatie) === locObj.code);
+
+                let hasConflict = false;
+                let matchesFilter = !filterBarista;
+                if (filterBarista) {
+                    matchesFilter = cellEntries.some(e => e.angajati && e.angajati.nume.toLowerCase() === filterBarista.toLowerCase());
+                }
+
+                let pillsHtml = '';
+                if (cellEntries.length === 0) {
+                    pillsHtml = editable ? `<span class="excel-empty">+</span>` : `<span class="excel-empty">—</span>`;
+                } else {
+                    const defProg = orarLocatii[locObj.code] ? orarLocatii[locObj.code][day.dayOfWeek] : null;
+                    cellEntries.forEach(e => {
+                        const empName = (e.angajati && e.angajati.nume) ? e.angajati.nume : '?';
+                        const empKey = e.angajat_id || empName;
+                        if (conflictMap[`${e.data}_${empKey}`]) hasConflict = true;
+
+                        const style = getBaristaColor(empName);
+                        const s = e.ora_start ? e.ora_start.substring(0, 5) : '';
+                        const sf = e.ora_sfarsit ? e.ora_sfarsit.substring(0, 5) : '';
+                        const isNonStandard = defProg && (s !== defProg.s || sf !== defProg.e);
+                        const extraH = parseFloat(e.ore_suplimentare || 0);
+                        const isMine = highlightUserName && empName.toLowerCase() === highlightUserName.toLowerCase();
+
+                        let subParts = [];
+                        if (isNonStandard) subParts.push(`${s}-${sf}`);
+                        if (extraH > 0) subParts.push(`+${extraH}h`);
+                        if (conflictMap[`${e.data}_${empKey}`]) subParts.push('⚠️');
+
+                        const extraBorder = isMine ? `box-shadow: 0 0 0 2px #7332e6;` : '';
+                        pillsHtml += `<div class="excel-pill" style="background:${style.bg}; color:${style.text}; ${extraBorder}">
+                            <span>${escapeHtml(empName)}</span>
+                            ${subParts.length > 0 ? `<span class="excel-pill-sub">${subParts.join(' ')}</span>` : ''}
+                        </div>`;
+                    });
+                }
+
+                const cellCls = [
+                    'excel-cell',
+                    editable ? 'editable' : '',
+                    isWeekend ? 'is-weekend' : '',
+                    isToday ? 'is-today' : '',
+                    day.inMonth === false ? 'is-other-month' : '',
+                    (filterBarista && !matchesFilter) ? 'is-dimmed' : '',
+                    hasConflict ? 'has-conflict' : ''
+                ].filter(Boolean).join(' ');
+
+                const clickAttr = editable ? `onclick="deschideModificareZi('${day.dateStr}', '${locObj.code}', ${day.dayOfWeek})"` : '';
+                const titleAttr = hasConflict ? `title="Atenție: același angajat apare la 2 locații în această zi!"` : '';
+                bodyRows += `<td class="${cellCls}" ${clickAttr} ${titleAttr}>${pillsHtml}</td>`;
+            });
+            bodyRows += `</tr>`;
+        });
+
+        return `
+            <div class="excel-week-card">
+                ${weekLabel ? `
+                    <div class="excel-week-header">
+                        <span>${weekLabel}</span>
+                        <span class="excel-week-badge">${coveredSlots}/${totalSlots} ture</span>
+                    </div>
+                ` : ''}
+                <div class="excel-week-wrap">
+                    <table class="excel-prog-table">
+                        <thead>
+                            <tr class="excel-row-dates">${datesRow}</tr>
+                            <tr class="excel-row-days">${daysRow}</tr>
+                        </thead>
+                        <tbody>${bodyRows}</tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }
+
+    let publicProgramView = 'excel';
     let programCurrentWeekStart = getMonday(new Date());
     const programLocatieSelect = document.getElementById('program-locatie');
     
+    function setPublicProgramView(mode) {
+        publicProgramView = mode;
+        const btnExcel = document.getElementById('btn-pub-prog-excel');
+        const btnLoc = document.getElementById('btn-pub-prog-loc');
+        if (btnExcel) btnExcel.classList.toggle('active', mode === 'excel');
+        if (btnLoc) btnLoc.classList.toggle('active', mode === 'loc');
+        if (programLocatieSelect) {
+            programLocatieSelect.classList.toggle('hidden', mode === 'excel');
+        }
+        loadProgramData();
+    }
+
     if (programLocatieSelect) {
         programLocatieSelect.addEventListener('change', () => {
             localStorage.setItem('rewind_location', programLocatieSelect.value);
@@ -4476,8 +5028,12 @@
     }
     
     async function loadProgramData() {
-        const loc = programLocatieSelect.value;
-        if (!loc) return;
+        const loc = programLocatieSelect ? programLocatieSelect.value : '';
+        if (publicProgramView === 'loc' && !loc) {
+            document.getElementById('program-list').innerHTML = `<p style="text-align:center; color: var(--gray-text); font-size: 14px;">Selectează locația pentru a vedea programul.</p>`;
+            document.getElementById('program-totals-list').innerHTML = `<p style="text-align:center; color: var(--gray-text); font-size: 14px;">Selectează locația...</p>`;
+            return;
+        }
         
         const weekEnd = new Date(programCurrentWeekStart);
         weekEnd.setDate(weekEnd.getDate() + 6);
@@ -4502,25 +5058,29 @@
         const lbl = document.getElementById('program-week-label');
         if (lbl) lbl.innerText = labelStr;
 
-        
-        const startIso = programCurrentWeekStart.toISOString().split('T')[0];
-        const endIso = weekEnd.toISOString().split('T')[0];
+        const startIso = toLocalIsoDate(programCurrentWeekStart);
+        const endIso = toLocalIsoDate(weekEnd);
         
         document.getElementById('program-list').innerHTML = `<div class="loader">Se încarcă programul...</div>`;
         document.getElementById('program-totals-list').innerHTML = `<div class="loader">Se calculează...</div>`;
         
         // Criteriu confidențialitate: SELECT STRICT de elemente publice
-        const { data: progData, error: progErr } = await supabaseClient
+        let query = supabaseClient
             .from('program_zile')
             .select(`
-                id, data, ora_start, ora_sfarsit,
+                id, data, locatie, ora_start, ora_sfarsit,
                 angajati!inner(nume)
             `)
-            .eq('locatie', loc)
             .gte('data', startIso)
             .lte('data', endIso)
             .order('data', { ascending: true })
             .order('ora_start', { ascending: true });
+
+        if (publicProgramView === 'loc') {
+            query = query.eq('locatie', loc);
+        }
+
+        const { data: progData, error: progErr } = await query;
             
         if (progErr) {
             document.getElementById('program-list').innerHTML = `<p style="color:var(--error);text-align:center;">Eroare la încărcare program.</p>`;
@@ -4528,7 +5088,68 @@
             return;
         }
         
-        renderProgramWeek(progData);
+        if (publicProgramView === 'excel') {
+            renderPublicProgramExcel(progData || []);
+        } else {
+            renderProgramWeek(progData || []);
+        }
+    }
+
+    function renderPublicProgramExcel(progData) {
+        const listEl = document.getElementById('program-list');
+        const totalsEl = document.getElementById('program-totals-list');
+
+        const weekDays = [];
+        for (let i = 0; i < 7; i++) {
+            const d = new Date(programCurrentWeekStart);
+            d.setDate(d.getDate() + i);
+            weekDays.push({
+                dateStr: toLocalIsoDate(d),
+                dayNum: d.getDate(),
+                dayOfWeek: d.getDay(),
+                inMonth: true
+            });
+        }
+
+        const myName = currentUser ? currentUser.nume : '';
+        listEl.innerHTML = buildExcelWeekCardHTML(weekDays, progData, {
+            weekLabel: 'Program Săptămânal — Toate Locațiile',
+            editable: false,
+            highlightUserName: myName
+        });
+
+        // Total ore pe saptamana (toate locatiile combinate)
+        const totals = {};
+        const shifts = {};
+        progData.forEach(entry => {
+            const name = entry.angajati ? entry.angajati.nume : '?';
+            const hrs = calcProgramEntryHours(entry, true);
+            totals[name] = (totals[name] || 0) + hrs;
+            shifts[name] = (shifts[name] || 0) + 1;
+        });
+
+        if (Object.keys(totals).length === 0) {
+            totalsEl.innerHTML = `<p style="text-align:center; color:var(--gray-text);">Nicio oră pontată în această săptămână.</p>`;
+        } else {
+            const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+            let tHtml = '';
+            sorted.forEach(([name, hours]) => {
+                const style = getBaristaColor(name);
+                const formattedHours = hours % 1 === 0 ? hours : hours.toFixed(1).replace('.', ',');
+                const isMe = myName && name.toLowerCase() === myName.toLowerCase();
+                tHtml += `<div class="report-item" style="display:flex; justify-content:space-between; align-items:center; ${isMe ? 'border: 2px solid #7332e6;' : ''}">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="prog-legend-dot" style="background:${style.dot}; width:10px; height:10px;"></span>
+                        <div>
+                            <strong style="font-size:15px;">${escapeHtml(name)}</strong>
+                            <div style="font-size:11px; color:var(--gray-text);">${shifts[name]} ${shifts[name] === 1 ? 'tură' : 'ture'}</div>
+                        </div>
+                    </div>
+                    <span style="background:var(--black-night); color:var(--yellow-coffee); padding:6px 14px; border-radius:20px; font-weight:900;">${formattedHours}h</span>
+                </div>`;
+            });
+            totalsEl.innerHTML = tHtml;
+        }
     }
     
     function renderProgramWeek(progData) {
@@ -4658,10 +5279,84 @@
     const orarLocatii = {
         'Miroslava': [ {s:'08:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'08:00', e:'21:00'} ],
         'Pacurari': [ {s:'08:00', e:'19:00'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'} ],
-        'Alexandru': [ {s:'08:00', e:'17:00'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'} ]
+        'Alexandru': [ {s:'08:00', e:'17:00'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'} ],
+        'Tudor': [ {s:'08:00', e:'17:00'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'} ]
     };
 
     let adminProgCurrentData = [];
+    let adminProgramView = 'excel';
+    let adminProgramFilterBarista = '';
+    let adminProgInitialized = false;
+    let adminProgLastMeta = { year: '', month: '', weeks: [] };
+
+    function setAdminProgramView(mode) {
+        adminProgramView = mode;
+        const btnExcel = document.getElementById('btn-admin-prog-excel');
+        const btnList = document.getElementById('btn-admin-prog-list');
+        const locWrap = document.getElementById('admin-prog-loc-wrap');
+        const legendEl = document.getElementById('admin-prog-legend');
+        const hintEl = document.getElementById('admin-prog-hint');
+
+        if (btnExcel) btnExcel.classList.toggle('active', mode === 'excel');
+        if (btnList) btnList.classList.toggle('active', mode === 'list');
+        if (locWrap) locWrap.classList.toggle('hidden', mode === 'excel');
+        if (legendEl) legendEl.classList.toggle('hidden', mode !== 'excel');
+        if (hintEl) hintEl.textContent = mode === 'excel' ? 'Atinge orice celulă pentru editare' : 'Editare detaliată pe locație';
+
+        if (mode === 'list') {
+            const locSelect = document.getElementById('admin-prog-locatie');
+            if (locSelect && !locSelect.value) {
+                locSelect.value = currentLocation || 'Pacurari';
+            }
+        }
+        loadAdminProgramGrid();
+    }
+
+    function schimbaLunaAdminProgram(deltaMonths) {
+        const lunaInput = document.getElementById('admin-prog-luna');
+        if (!lunaInput) return;
+        const parts = (lunaInput.value || '').split('-');
+        const baseDate = parts.length === 2 ? new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1) : new Date();
+        baseDate.setMonth(baseDate.getMonth() + deltaMonths);
+        lunaInput.value = `${baseDate.getFullYear()}-${String(baseDate.getMonth() + 1).padStart(2, '0')}`;
+        loadAdminProgramGrid();
+    }
+
+    function setAdminProgBaristaFilter(name) {
+        adminProgramFilterBarista = (adminProgramFilterBarista === name) ? '' : name;
+        if (adminProgramView === 'excel' && adminProgLastMeta.year) {
+            renderAdminProgramExcel(adminProgLastMeta.year, adminProgLastMeta.month, adminProgLastMeta.weeks);
+        }
+    }
+
+    function getCalendarWeeksOfMonth(year, month) {
+        const y = parseInt(year);
+        const m = parseInt(month);
+        const firstDay = new Date(y, m - 1, 1);
+        const lastDay = new Date(y, m, 0);
+
+        // Pornim din ziua de Luni a primei săptămâni
+        const cursor = getMonday(firstDay);
+        const weeks = [];
+
+        while (cursor <= lastDay) {
+            const week = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(cursor);
+                d.setDate(cursor.getDate() + i);
+                week.push({
+                    dateStr: toLocalIsoDate(d),
+                    dayNum: d.getDate(),
+                    dayOfWeek: d.getDay(),
+                    monthNum: d.getMonth() + 1,
+                    inMonth: (d.getMonth() + 1 === m && d.getFullYear() === y)
+                });
+            }
+            weeks.push(week);
+            cursor.setDate(cursor.getDate() + 7);
+        }
+        return weeks;
+    }
 
     async function initAdminProgram() {
         await fetchAngajati();
@@ -4674,23 +5369,54 @@
             lunaInput.value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2, '0')}`;
         }
         
-        locSelect.addEventListener('change', loadAdminProgramGrid);
-        lunaInput.addEventListener('change', loadAdminProgramGrid);
+        if (!adminProgInitialized) {
+            locSelect.addEventListener('change', loadAdminProgramGrid);
+            lunaInput.addEventListener('change', loadAdminProgramGrid);
+            adminProgInitialized = true;
+        }
         
-        if (locSelect.value) loadAdminProgramGrid();
+        setAdminProgramView(adminProgramView);
     }
 
     async function loadAdminProgramGrid() {
-        const loc = document.getElementById('admin-prog-locatie').value;
-        const lunaStr = document.getElementById('admin-prog-luna').value; 
-        if (!loc || !lunaStr) return;
-        
+        const lunaStr = document.getElementById('admin-prog-luna').value;
+        if (!lunaStr) return;
+        const [year, month] = lunaStr.split('-');
+
         const loader = document.getElementById('admin-prog-loader');
         const container = document.getElementById('admin-prog-zile');
+
+        if (adminProgramView === 'excel') {
+            loader.classList.remove('hidden');
+            container.innerHTML = '';
+
+            const weeks = getCalendarWeeksOfMonth(year, month);
+            const startDate = weeks[0][0].dateStr;
+            const endDate = weeks[weeks.length - 1][6].dateStr;
+
+            const { data, error } = await supabaseClient
+                .from('program_zile')
+                .select('*, angajati(nume)')
+                .gte('data', startDate)
+                .lte('data', endDate)
+                .order('data', { ascending: true })
+                .order('ora_start', { ascending: true });
+
+            loader.classList.add('hidden');
+            if (error) return alert("Eroare la încărcare program: " + error.message);
+
+            adminProgCurrentData = data || [];
+            adminProgLastMeta = { year, month, weeks };
+            renderAdminProgramExcel(year, month, weeks);
+            return;
+        }
+
+        const loc = document.getElementById('admin-prog-locatie').value;
+        if (!loc) return;
+        
         loader.classList.remove('hidden');
         container.innerHTML = '';
         
-        const [year, month] = lunaStr.split('-');
         const startDate = `${year}-${month}-01`;
         const lastDay = new Date(year, month, 0).getDate();
         const endDate = `${year}-${month}-${lastDay}`;
@@ -4707,8 +5433,83 @@
         loader.classList.add('hidden');
         if (error) return alert("Eroare la încărcare program: " + error.message);
         
-        adminProgCurrentData = data;
+        adminProgCurrentData = data || [];
         renderAdminProgramGrid(year, month, loc);
+    }
+
+    function renderAdminProgramExcel(year, month, weeks) {
+        const container = document.getElementById('admin-prog-zile');
+        const legendEl = document.getElementById('admin-prog-legend');
+        const luniRo = ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie', 'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'];
+        const luniScurt = ['Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun', 'Iul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const numeLuna = luniRo[parseInt(month) - 1];
+
+        // 1. Legenda & Filtru Barista
+        if (legendEl) {
+            const activeBaristas = angajatiList.filter(a => a.activ);
+            let legHtml = `<span class="prog-legend-chip ${!adminProgramFilterBarista ? 'active' : ''}" onclick="setAdminProgBaristaFilter('')">Toți</span>`;
+            activeBaristas.forEach(b => {
+                const st = getBaristaColor(b.nume);
+                const isActive = adminProgramFilterBarista.toLowerCase() === b.nume.toLowerCase();
+                legHtml += `<span class="prog-legend-chip ${isActive ? 'active' : ''}" style="background:${isActive ? st.bg : 'white'}; color:${isActive ? st.text : 'var(--black-night)'};" onclick="setAdminProgBaristaFilter('${escapeHtml(b.nume)}')">
+                    <span class="prog-legend-dot" style="background:${st.dot};"></span>${escapeHtml(b.nume)}
+                </span>`;
+            });
+            legendEl.innerHTML = legHtml;
+        }
+
+        // 2. Tabelele saptamanale Excel
+        let html = '';
+        weeks.forEach((week, idx) => {
+            const first = week[0];
+            const last = week[week.length - 1];
+            const rangeText = first.monthNum === last.monthNum
+                ? `${first.dayNum} – ${last.dayNum} ${luniScurt[last.monthNum - 1]}`
+                : `${first.dayNum} ${luniScurt[first.monthNum - 1]} – ${last.dayNum} ${luniScurt[last.monthNum - 1]}`;
+            html += buildExcelWeekCardHTML(week, adminProgCurrentData, {
+                weekLabel: `Săptămâna ${idx + 1} · ${rangeText}`,
+                editable: true,
+                filterBarista: adminProgramFilterBarista
+            });
+        });
+
+        // 3. Sumar Lunar Ore & Ture per Angajat (strict pentru zilele din luna selectata)
+        const monthPrefix = `${year}-${String(month).padStart(2, '0')}-`;
+        const summaryMap = {};
+        adminProgCurrentData.forEach(e => {
+            if (!e.data || !e.data.startsWith(monthPrefix)) return;
+            const name = (e.angajati && e.angajati.nume) ? e.angajati.nume : '?';
+            if (!summaryMap[name]) summaryMap[name] = { shifts: 0, hours: 0 };
+            summaryMap[name].shifts += 1;
+            summaryMap[name].hours += calcProgramEntryHours(e, true);
+        });
+
+        const summaryEntries = Object.entries(summaryMap).sort((a, b) => b[1].hours - a[1].hours);
+        if (summaryEntries.length > 0) {
+            html += `<div class="excel-summary-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:13px; color:var(--black-night);">📊 Sumar ${numeLuna} ${year}</strong>
+                    <span style="font-size:10px; color:var(--gray-text);">cu plafon 8h Alexandru & Tudor</span>
+                </div>
+                <div class="excel-summary-grid">`;
+            summaryEntries.forEach(([name, stData]) => {
+                const style = getBaristaColor(name);
+                const hrsStr = stData.hours % 1 === 0 ? stData.hours : stData.hours.toFixed(1).replace('.', ',');
+                html += `<div class="excel-summary-item" onclick="setAdminProgBaristaFilter('${escapeHtml(name)}')" style="cursor:pointer;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="prog-legend-dot" style="background:${style.dot};"></span>
+                        <div>
+                            <div style="font-weight:900; color:var(--black-night);">${escapeHtml(name)}</div>
+                            <div style="font-size:10px; color:var(--gray-text);">${stData.shifts} ${stData.shifts === 1 ? 'zi' : 'zile'}</div>
+                        </div>
+                    </div>
+                    <strong style="color:var(--ultraviolet); font-size:13px;">${hrsStr}h</strong>
+                </div>`;
+            });
+            html += `</div></div>`;
+        }
+
+        container.innerHTML = html;
     }
 
     function getWeeksOfMonth(year, month) {
@@ -4945,15 +5746,83 @@
         }
     }
 
+    function inchideModalProgram() {
+        document.getElementById('modal-overlay').style.display = 'none';
+        document.getElementById('modal-add-program').style.display = 'none';
+    }
+
+    function renderModalExistingEntries() {
+        const existingEl = document.getElementById('modal-prog-existing');
+        if (!existingEl) return;
+
+        const cellEntries = adminProgCurrentData.filter(
+            e => e.data === currentModalContext.dateStr && normalizeLocatieCode(e.locatie) === normalizeLocatieCode(currentModalContext.loc)
+        );
+
+        if (cellEntries.length === 0) {
+            existingEl.innerHTML = `<div style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:9px 12px; font-size:12px; color:#64748b; text-align:center;">
+                Liber (nimeni programat) — alege rapid un barista mai jos
+            </div>`;
+            return;
+        }
+
+        let html = `<div style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">Programat acum:</div>`;
+        cellEntries.forEach(e => {
+            const name = (e.angajati && e.angajati.nume) ? e.angajati.nume : '?';
+            const style = getBaristaColor(name);
+            const s = e.ora_start ? e.ora_start.substring(0, 5) : '';
+            const sf = e.ora_sfarsit ? e.ora_sfarsit.substring(0, 5) : '';
+            const supl = parseFloat(e.ore_suplimentare || 0);
+            html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-radius:10px; background:${style.bg}; color:${style.text}; margin-bottom:6px; border:1px solid rgba(0,0,0,0.06);">
+                <div>
+                    <strong style="font-size:13px;">${escapeHtml(name)}</strong>
+                    <span style="font-size:11px; opacity:0.85; margin-left:6px;">${s}-${sf}${supl > 0 ? ` (+${supl}h)` : ''}</span>
+                </div>
+                <button type="button" onclick="stergeIntrareProgram('${e.id}', true)" style="width:auto; margin:0; padding:4px 9px; font-size:11px; border-radius:7px; background:#ef4444; color:white; box-shadow:none;">Șterge</button>
+            </div>`;
+        });
+        existingEl.innerHTML = html;
+    }
+
     function deschideModificareZi(dateStr, loc, dayOfWeek) {
         currentModalContext = { dateStr, loc, dayOfWeek };
         
+        const daysRo = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
+        const luniRo = ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie', 'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'];
+        const [yy, mm, dd] = dateStr.split('-').map(Number);
+
+        const titleEl = document.getElementById('modal-prog-title');
+        const subEl = document.getElementById('modal-prog-subtitle');
+        if (titleEl) titleEl.textContent = getLocatieLabel(loc);
+        if (subEl) subEl.textContent = `${daysRo[dayOfWeek]}, ${dd} ${luniRo[mm - 1]} ${yy}`;
+
+        const defProg = orarLocatii[loc] ? orarLocatii[loc][dayOfWeek] : { s: '08:00', e: '17:00' };
+        const defHoursEl = document.getElementById('modal-prog-default-hours');
+        if (defHoursEl) defHoursEl.textContent = `${defProg.s} – ${defProg.e}`;
+
+        renderModalExistingEntries();
+
+        // Populare butoane 1-tap pentru asignare rapida
+        const quickGrid = document.getElementById('modal-prog-quick-grid');
+        if (quickGrid) {
+            const activeStaff = angajatiList.filter(a => a.activ);
+            quickGrid.innerHTML = activeStaff.map(a => {
+                const st = getBaristaColor(a.nume);
+                return `<button type="button" class="quick-barista-btn" style="background:${st.bg}; color:${st.text};" onclick="asigneazaRapidCelula('${a.id}')">
+                    <span class="prog-legend-dot" style="background:${st.dot};"></span>${escapeHtml(a.nume)}
+                </button>`;
+            }).join('');
+        }
+
+        const customDetails = document.getElementById('modal-prog-custom-details');
+        if (customDetails) customDetails.open = false;
+
         document.getElementById('modal-prog-special').checked = false;
         
         // Populate angajati dropdown
         const selectAngajat = document.getElementById('modal-prog-angajat');
         selectAngajat.innerHTML = '<option value="" disabled selected>Alege angajat...</option>';
-        angajatiList.forEach(a => {
+        angajatiList.filter(a => a.activ).forEach(a => {
             const opt = document.createElement('option');
             opt.value = a.id;
             opt.textContent = a.nume;
@@ -4966,6 +5835,29 @@
         
         document.getElementById('modal-overlay').style.display = 'block';
         document.getElementById('modal-add-program').style.display = 'block';
+    }
+
+    async function asigneazaRapidCelula(angId) {
+        const { dateStr, loc, dayOfWeek } = currentModalContext;
+        const defProg = (orarLocatii[loc] && orarLocatii[loc][dayOfWeek]) ? orarLocatii[loc][dayOfWeek] : { s: '08:00', e: '17:00' };
+
+        const insertData = {
+            angajat_id: angId,
+            locatie: loc,
+            data: dateStr,
+            ora_start: defProg.s + ':00',
+            ora_sfarsit: defProg.e + ':00',
+            ore_suplimentare: 0
+        };
+
+        const { error } = await supabaseClient.from('program_zile').insert([insertData]);
+        if (error) {
+            if (error.code === '23505') alert("Angajatul este deja programat pe această locație/zi cu aceeași oră de start.");
+            else alert("Eroare: " + error.message);
+            return;
+        }
+        inchideModalProgram();
+        await loadAdminProgramGrid();
     }
 
     async function salveazaIntrareProgramModal() {
@@ -4997,17 +5889,22 @@
             if (error.code === '23505') alert("Angajatul este deja programat pe această locație/zi cu aceeași oră de start.");
             else alert("Eroare: " + error.message);
         } else {
-            document.getElementById('modal-overlay').style.display = 'none';
-            document.getElementById('modal-add-program').style.display = 'none';
-            loadAdminProgramGrid();
+            inchideModalProgram();
+            await loadAdminProgramGrid();
         }
     }
 
-    async function stergeIntrareProgram(id) {
-        if (!confirm("Sigur ștergi această intrare?")) return;
+    async function stergeIntrareProgram(id, fromModal = false) {
+        if (!fromModal && !confirm("Sigur ștergi această intrare?")) return;
         const { error } = await supabaseClient.from('program_zile').delete().eq('id', id);
-        if (error) alert("Eroare la ștergere: " + error.message);
-        else loadAdminProgramGrid();
+        if (error) {
+            alert("Eroare la ștergere: " + error.message);
+            return;
+        }
+        await loadAdminProgramGrid();
+        if (fromModal) {
+            renderModalExistingEntries();
+        }
     }
 
     // ------------------------------------------
@@ -5189,8 +6086,8 @@
                 let diff = (h2 + m2/60) - (h1 + m1/60);
                 if (diff < 0) diff += 24;
                 
-                // Plafonare la 8 ore pentru locația Kaufland Alexandru de la 1 August 2026
-                if (entry.locatie === 'Alexandru' && entry.data >= '2026-08-01') {
+                // Plafonare la 8 ore pentru locațiile Kaufland Alexandru și Kaufland Tudor de la 1 August 2026
+                if ((entry.locatie === 'Alexandru' || entry.locatie === 'Tudor') && entry.data >= '2026-08-01') {
                     diff = Math.min(diff, 8);
                 }
                 
@@ -5343,8 +6240,8 @@
                 let diff = (h2 + m2/60) - (h1 + m1/60);
                 if (diff < 0) diff += 24;
                 
-                // Plafonare la 8 ore pentru locația Kaufland Alexandru de la 1 August 2026
-                if (entry.locatie === 'Alexandru' && entry.data >= '2026-08-01') {
+                // Plafonare la 8 ore pentru locațiile Kaufland Alexandru și Kaufland Tudor de la 1 August 2026
+                if ((entry.locatie === 'Alexandru' || entry.locatie === 'Tudor') && entry.data >= '2026-08-01') {
                     diff = Math.min(diff, 8);
                 }
                 
@@ -5840,7 +6737,7 @@
         const container = document.getElementById('admin-ghid-monitor-list');
         container.innerHTML = '<p style="text-align:center; color:var(--gray-text);">Se calculează progresul...</p>';
 
-        const locatii = ['Miroslava', 'Pacurari', 'Alexandru'];
+        const locatii = ['Miroslava', 'Pacurari', 'Alexandru', 'Tudor'];
         const localDate = new Date().toLocaleDateString('sv');
 
         try {
@@ -5952,6 +6849,7 @@
                     <label style="margin-left:8px;"><input type="checkbox" ${chk.locatii.includes('Miroslava')?'checked':''} onchange="toggleChecklistLocatie('${chk.id}', 'Miroslava', this.checked)"> Miroslava</label>
                     <label style="margin-left:8px;"><input type="checkbox" ${chk.locatii.includes('Pacurari')?'checked':''} onchange="toggleChecklistLocatie('${chk.id}', 'Pacurari', this.checked)"> Păcurari</label>
                     <label style="margin-left:8px;"><input type="checkbox" ${chk.locatii.includes('Alexandru')?'checked':''} onchange="toggleChecklistLocatie('${chk.id}', 'Alexandru', this.checked)"> Alexandru</label>
+                    <label style="margin-left:8px;"><input type="checkbox" ${chk.locatii.includes('Tudor')?'checked':''} onchange="toggleChecklistLocatie('${chk.id}', 'Tudor', this.checked)"> Tudor</label>
                 </div>
 
                 <div style="margin-top:10px; border-top:1px solid var(--cloud-dancer); padding-top:10px;">

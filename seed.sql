@@ -9,7 +9,7 @@ CREATE TABLE produse (
   categorie text not null,
   canal text not null default 'Metro',        -- 'Metro' | 'Online' | 'Dropshot' | 'Interuno'
   unitate text default 'buc',                 -- buc / kg / l / rola / pachet
-  locatii text[] not null default '{Miroslava,Pacurari,Alexandru}',
+  locatii text[] not null default '{Miroslava,Pacurari,Alexandru,Tudor}',
   ordine int default 0,
   activ boolean default true
 );
@@ -129,6 +129,8 @@ INSERT INTO produse (nume, categorie, canal, ordine) VALUES
 ('Zahar brun kg', 'Cafea, Siropuri & Bar', 'Metro', 75),
 ('Scortisoara', 'Cafea, Siropuri & Bar', 'Metro', 76),
 ('Indulcitor', 'Cafea, Siropuri & Bar', 'Metro', 77),
+('Ciocolată caldă albă', 'Cafea, Siropuri & Bar', 'Metro', 78),
+('Ciocolată caldă neagră', 'Cafea, Siropuri & Bar', 'Metro', 79),
 
 -- Categoria: Băuturi & Răcoritoare
 ('Suc pfanner portocale', 'Băuturi & Răcoritoare', 'Metro', 78),
