@@ -830,7 +830,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.15')
+          navigator.serviceWorker.register('sw.js?v=8.16')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -842,7 +842,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.15 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.16 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -2419,7 +2419,7 @@
             return;
         }
 
-        const tarifOrar = parseFloat(currentUser.tarif_orar || 17);
+        const tarifOrar = parseFloat(currentUser.tarif_orar || 16.5);
         const isSalariuFix = !!currentUser.salariu_fix;
         const salariuFixSuma = parseFloat(currentUser.salariu_fix_suma || 0);
 
@@ -2453,7 +2453,7 @@
             let zilePanaAzi = 0;
 
             mData.shifts.forEach(entry => {
-                const h = calcProgramEntryHours(entry, true);
+                const h = calcProgramEntryHours(entry, true, currentUser.nume);
                 oreTotale += h;
                 if (entry.data <= todayIso) {
                     orePanaAzi += h;
@@ -2472,7 +2472,7 @@
             }
 
             const fmtHours = (val) => val % 1 === 0 ? `${val}` : val.toFixed(1).replace('.0', '').replace('.', ',');
-            const fmtLei = (val) => Math.round(val).toLocaleString('ro-RO');
+            const fmtLei = (val) => Number(val || 0).toLocaleString('ro-RO', { minimumFractionDigits: (Math.abs(val) % 1 < 0.001) ? 0 : 2, maximumFractionDigits: 2 });
 
             if (isCurrentMonth && !staticSlip) {
                 const netPanaAzi = isSalariuFix ? (salariuFixSuma + sumBonus) : (orePanaAzi * tarifOrar + sumBonus);
@@ -4019,6 +4019,9 @@
             .gte('data', startOfMonthStr)
             .lte('data', todayStr);
 
+        const empNameMap = {};
+        angajatiList.forEach(a => { empNameMap[a.id] = (a.nume || '').toLowerCase(); });
+
         const oreMap = {};
         if (program) {
             program.forEach(p => {
@@ -4031,8 +4034,8 @@
                 let oreTura = ((h2 * 60 + m2) - (h1 * 60 + m1)) / 60;
                 if (oreTura < 0) oreTura += 24;
 
-                // Plafonare la 8 ore pentru locațiile Kaufland Alexandru și Kaufland Tudor de la 1 August 2026
-                if ((p.locatie === 'Alexandru' || p.locatie === 'Tudor') && p.data >= '2026-08-01') {
+                // Plafonare la 8 ore pentru Carina la Kaufland Alexandru (L-V 40h/sapt)
+                if (p.locatie === 'Alexandru' && p.data >= '2026-08-01' && empNameMap[p.angajat_id] === 'carina') {
                     oreTura = Math.min(oreTura, 8);
                 }
 
@@ -4426,7 +4429,7 @@
         const curHour = now.getHours();
         const curMin = now.getMinutes();
         const curTimeMinutes = curHour * 60 + curMin;
-        const closingTimes = { Alexandru: 16 * 60 + 30, Tudor: 16 * 60 + 30, Pacurari: 18 * 60 + 30, Miroslava: 21 * 60 };
+        const closingTimes = { Alexandru: 16 * 60 + 30, Tudor: 16 * 60 + 30, Pacurari: 16 * 60 + 30, Miroslava: 19 * 60 + 30 };
         const missingInventories = [];
 
         locatiiList.forEach(locCode => {
@@ -5385,7 +5388,7 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function calcProgramEntryHours(entry, applyCap = true) {
+    function calcProgramEntryHours(entry, applyCap = true, empName = '') {
         if (!entry || !entry.ora_start || !entry.ora_sfarsit) return 0;
         const h1 = parseInt(entry.ora_start.split(':')[0]);
         const m1 = parseInt(entry.ora_start.split(':')[1]);
@@ -5394,7 +5397,8 @@
         let diff = (h2 + m2 / 60) - (h1 + m1 / 60);
         if (diff < 0) diff += 24;
         const locNorm = normalizeLocatieCode(entry.locatie);
-        if (applyCap && (locNorm === 'Alexandru' || locNorm === 'Tudor') && entry.data >= '2026-08-01') {
+        const resolvedName = String(empName || (entry.angajati && entry.angajati.nume) || '').trim().toLowerCase();
+        if (applyCap && locNorm === 'Alexandru' && entry.data >= '2026-08-01' && resolvedName === 'carina') {
             diff = Math.min(diff, 8);
         }
         return diff + parseFloat(entry.ore_suplimentare || 0);
@@ -6253,8 +6257,8 @@
     // ------------------------------------------
 
     const orarLocatii = {
-        'Miroslava': [ {s:'08:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'08:00', e:'21:00'} ],
-        'Pacurari': [ {s:'08:00', e:'19:00'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'}, {s:'07:00', e:'18:30'} ],
+        'Miroslava': [ {s:'08:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'08:00', e:'19:30'} ],
+        'Pacurari': [ {s:'08:00', e:'17:00'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'} ],
         'Alexandru': [ {s:'08:00', e:'17:00'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'} ],
         'Tudor': [ {s:'08:00', e:'17:00'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'} ]
     };
@@ -7592,8 +7596,8 @@
                 let diff = (h2 + m2/60) - (h1 + m1/60);
                 if (diff < 0) diff += 24;
                 
-                // Plafonare la 8 ore pentru locațiile Kaufland Alexandru și Kaufland Tudor de la 1 August 2026
-                if ((entry.locatie === 'Alexandru' || entry.locatie === 'Tudor') && entry.data >= '2026-08-01') {
+                // Plafonare la 8 ore pentru Carina la Kaufland Alexandru (L-V 40h/sapt)
+                if (entry.locatie === 'Alexandru' && entry.data >= '2026-08-01' && a.nume.toLowerCase() === 'carina') {
                     diff = Math.min(diff, 8);
                 }
                 
@@ -7612,8 +7616,8 @@
                 displayOre = `(${displayOre}h)`;
                 displaySalariu = 'fix';
             } else {
-                salariuBaza = oreLucrate * parseFloat(a.tarif_orar || 17);
-                displaySalariu = salariuBaza.toFixed(0);
+                salariuBaza = oreLucrate * parseFloat(a.tarif_orar || 16.5);
+                displaySalariu = salariuBaza.toFixed(2).replace(/\.00$/, '');
             }
             
             let total = salariuBaza + sumBonus;
@@ -7624,8 +7628,8 @@
                     <td style="padding:8px;"><strong>${a.nume}</strong></td>
                     <td style="padding:8px; text-align:right;">${displayOre}</td>
                     <td style="padding:8px; text-align:right;">${displaySalariu}</td>
-                    <td style="padding:8px; text-align:right;">${sumBonus > 0 ? sumBonus : ''}</td>
-                    <td style="padding:8px; text-align:right; font-weight:bold;">${total.toFixed(0)}</td>
+                    <td style="padding:8px; text-align:right; color:${sumBonus < 0 ? '#dc2626' : 'inherit'};">${sumBonus !== 0 ? sumBonus : ''}</td>
+                    <td style="padding:8px; text-align:right; font-weight:bold;">${total.toFixed(2).replace(/\.00$/, '')}</td>
                 </tr>`;
 
                 if (a.nume.toLowerCase() === 'alina' || a.nume.toLowerCase() === 'alexandru') {
@@ -7746,8 +7750,8 @@
                 let diff = (h2 + m2/60) - (h1 + m1/60);
                 if (diff < 0) diff += 24;
                 
-                // Plafonare la 8 ore pentru locațiile Kaufland Alexandru și Kaufland Tudor de la 1 August 2026
-                if ((entry.locatie === 'Alexandru' || entry.locatie === 'Tudor') && entry.data >= '2026-08-01') {
+                // Plafonare la 8 ore pentru Carina la Kaufland Alexandru (L-V 40h/sapt)
+                if (entry.locatie === 'Alexandru' && entry.data >= '2026-08-01' && a.nume.toLowerCase() === 'carina') {
                     diff = Math.min(diff, 8);
                 }
                 
@@ -7756,7 +7760,7 @@
             });
             
             let sumBonus = aBon.reduce((acc, curr) => acc + parseFloat(curr.suma), 0);
-            let salariuBaza = a.salariu_fix ? parseFloat(a.salariu_fix_suma || 0) : (oreLucrate * parseFloat(a.tarif_orar || 17));
+            let salariuBaza = a.salariu_fix ? parseFloat(a.salariu_fix_suma || 0) : (oreLucrate * parseFloat(a.tarif_orar || 16.5));
             let totalNet = salariuBaza + sumBonus;
             
             if (totalNet > 0 || oreLucrate > 0 || a.salariu_fix) {
