@@ -822,6 +822,163 @@
         .concediu-card.in_asteptare { border-left: 4px solid #f59e0b; }
         .concediu-card.aprobat { border-left: 4px solid #16a34a; }
         .concediu-card.respins { border-left: 4px solid #ef4444; }
+
+        /* ==========================================
+           MODUL NUMERAR (SEIF + CASĂ)
+           ========================================== */
+        .cash-balance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .cash-pocket-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 12px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+        .cash-pocket-card.seif {
+            border-color: #7332e6;
+            background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+        }
+        .cash-pocket-card.casa {
+            border-color: #f59e0b;
+            background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+        }
+        .cash-pocket-label {
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cash-pocket-amount {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--black-night);
+            margin: 6px 0 4px 0;
+            letter-spacing: -0.5px;
+        }
+        .cash-pocket-meta {
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.35;
+        }
+        .cash-diff-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+        .cash-diff-badge.bad { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        .cash-diff-badge.ok  { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .cash-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .cash-action-btn {
+            margin: 0;
+            padding: 15px 10px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 900;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            line-height: 1.2;
+            min-height: 78px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .cash-action-btn .cash-ico { font-size: 22px; line-height: 1; }
+        .cash-pickup-alert {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.16);
+        }
+        .cash-reminder-banner {
+            background: linear-gradient(135deg, #7332e6 0%, #5b21b6 100%);
+            color: white;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(115, 50, 230, 0.28);
+        }
+        .cash-timeline-item {
+            background: white;
+            border-radius: 12px;
+            padding: 11px 12px;
+            margin-bottom: 8px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #cbd5e1;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .cash-timeline-item.inflow { border-left-color: #16a34a; }
+        .cash-timeline-item.outflow { border-left-color: #dc2626; }
+        .cash-timeline-item.count { border-left-color: #7332e6; }
+        .cash-timeline-item.pending-pickup { border-left-color: #f59e0b; background: #fffdf5; }
+        .cash-admin-table-wrap {
+            overflow-x: auto;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            margin-bottom: 14px;
+        }
+        .cash-admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 12px;
+        }
+        .cash-admin-table th {
+            background: #1e2024;
+            color: var(--yellow-coffee);
+            padding: 9px 8px;
+            text-align: left;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+        .cash-admin-table td {
+            padding: 9px 8px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+        .cash-admin-table tr:last-child td { border-bottom: none; }
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.25);
+            animation: pulse 1.6s infinite;
+        }
+        .bottom-nav .nav-item { font-size: 10px; gap: 3px; }
     </style>
 
 
@@ -830,7 +987,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.16')
+          navigator.serviceWorker.register('sw.js?v=8.17')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -842,7 +999,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.16 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.17 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -1068,7 +1225,8 @@
                 <div class="admin-menu-btn" onclick="switchAdminSection('proceduri', this)">Ghid & Proceduri</div>
                 <div class="admin-menu-btn" onclick="switchAdminSection('notite-admin', this)">Notițe Tură</div>
                 <div class="admin-menu-btn" onclick="switchAdminSection('concedii', this)" style="position:relative;">🏖️ Concedii <span id="badge-admin-concedii-menu" class="concediu-badge-count hidden">0</span></div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('dashboard-owner', this)" style="grid-column: span 2; background:var(--yellow-coffee); color:var(--black-night); font-weight:bold;">⚡ Dashboard Owner (Puls)</div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('numerar-admin', this)" style="position:relative; background:#f5f3ff; border-color:#ddd6fe; color:#5b21b6;">💰 Numerar Live <span id="badge-admin-numerar-menu" class="concediu-badge-count hidden" style="background:#f59e0b;">0</span></div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('dashboard-owner', this)" style="background:var(--yellow-coffee); color:var(--black-night); font-weight:bold;">⚡ Puls Owner</div>
             </div>
             
 
@@ -1424,6 +1582,98 @@
                 <div id="admin-concedii-list"></div>
             </div>
 
+            <!-- SECTIUNE: NUMERAR LIVE — TOATE LOCAȚIILE (ADMIN) -->
+            <div id="admin-sec-numerar-admin" class="hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="live-dot"></span>
+                        <h4 style="margin:0;">💰 Numerar Live — Toate Locațiile</h4>
+                    </div>
+                    <button type="button" onclick="loadAdminCashDashboard()" style="width:auto; margin:0; padding:6px 12px; font-size:12px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;">🔄 Actualizează</button>
+                </div>
+
+                <!-- Total General Mare -->
+                <div id="admin-cash-grand-total" style="background:linear-gradient(135deg, #1e2024 0%, #2d3138 100%); color:white; border-radius:16px; padding:16px; margin-bottom:14px; box-shadow:0 6px 18px rgba(0,0,0,0.14);">
+                    <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#cbd5e1; font-weight:800;">Total Numerar Rewind (toate locațiile)</div>
+                    <div id="admin-cash-total-val" style="font-size:32px; font-weight:900; color:var(--yellow-coffee); margin:4px 0 10px 0;">— lei</div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; font-size:13px;">
+                        <div>🔐 Total Seif: <strong id="admin-cash-seif-total" style="color:white;">— lei</strong></div>
+                        <div style="text-align:right;">💵 Total Casă: <strong id="admin-cash-casa-total" style="color:white;">— lei</strong></div>
+                    </div>
+                </div>
+
+                <!-- Actiuni Rapide Admin -->
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+                    <button type="button" onclick="openCashActionModal('ridicare_seif')" style="flex:1; min-width:130px; margin:0; padding:11px 10px; font-size:12.5px; background:#7332e6; color:white; border-radius:11px;">🏦 Ridicare din Seif</button>
+                    <button type="button" onclick="openCashActionModal('corectie')" style="flex:1; min-width:130px; margin:0; padding:11px 10px; font-size:12.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:11px;">🛠️ Corecție Admin</button>
+                </div>
+
+                <!-- Tabel LIVE pe locatii -->
+                <div id="admin-cash-loader" class="loader hidden">Se încarcă situația numerarului...</div>
+                <div class="cash-admin-table-wrap">
+                    <table class="cash-admin-table">
+                        <thead>
+                            <tr>
+                                <th>Locație</th>
+                                <th>Seif</th>
+                                <th>Casă</th>
+                                <th>Total</th>
+                                <th>Ultima numărare</th>
+                                <th>Încasat azi</th>
+                                <th>Ieșiri azi</th>
+                                <th>Diferențe / Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-cash-summary-tbody">
+                            <tr><td colspan="8" style="text-align:center; padding:18px; color:var(--gray-text);">Se încarcă...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Praguri Alerte Editabile per Locatie -->
+                <details style="background:white; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:14px;">
+                    <summary style="cursor:pointer; font-weight:900; font-size:13px; color:var(--black-night); user-select:none;">⚙️ Praguri Alerte Push per Locație (Diferență / Ridicare Seif)</summary>
+                    <div id="admin-cash-thresholds-list" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+                </details>
+
+                <!-- Timeline cu Filtre & Export CSV -->
+                <div style="background:white; border:1px solid #e2e8f0; border-radius:14px; padding:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                        <h5 style="margin:0; font-size:14px; color:var(--black-night);">📜 Timeline Mișcări Numerar</h5>
+                        <button type="button" onclick="exportCashTimelineCSV()" style="width:auto; margin:0; padding:6px 12px; font-size:11.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:8px;">📥 Export CSV</button>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                        <select id="admin-cash-filter-loc" onchange="loadAdminCashTimeline()" style="margin:0; padding:8px; font-size:12.5px;">
+                            <option value="Toate">Toate locațiile</option>
+                            <option value="Miroslava">Miroslava</option>
+                            <option value="Pacurari">Kaufland Păcurari</option>
+                            <option value="Alexandru">Kaufland Alexandru</option>
+                            <option value="Tudor">Kaufland Tudor</option>
+                        </select>
+                        <select id="admin-cash-filter-type" onchange="loadAdminCashTimeline()" style="margin:0; padding:8px; font-size:12.5px;">
+                            <option value="Toate">Toate tipurile</option>
+                            <option value="numarare">Numărare</option>
+                            <option value="incasare_numerar">Încasare numerar</option>
+                            <option value="mutare_casa_seif">Mutare casă → seif</option>
+                            <option value="plata_din_casa">Plată din casă</option>
+                            <option value="ridicare_seif">Ridicare din seif</option>
+                            <option value="fond_casa">Fond casă</option>
+                            <option value="corectie">Corecție admin</option>
+                        </select>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;">
+                        <input type="date" id="admin-cash-filter-from" onchange="loadAdminCashTimeline()" style="margin:0; padding:7px; font-size:12px;">
+                        <input type="date" id="admin-cash-filter-to" onchange="loadAdminCashTimeline()" style="margin:0; padding:7px; font-size:12px;">
+                        <select id="admin-cash-filter-user" onchange="loadAdminCashTimeline()" style="margin:0; padding:7px; font-size:12px;">
+                            <option value="Toate">Toți angajații</option>
+                        </select>
+                    </div>
+
+                    <div id="admin-cash-timeline-list"></div>
+                </div>
+            </div>
+
             <!-- SECTIUNE: DASHBOARD OWNER (PULS REWIND v7.0) -->
             <div id="admin-sec-dashboard-owner" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid var(--cloud-dancer); padding-bottom: 8px;">
@@ -1436,6 +1686,16 @@
 
                 <!-- 1. HERO: STAREA DE AZI (3 CARDURI SEMAFOR) -->
                 <div style="margin-bottom: 22px;">
+                    <div id="puls-cash-mini-card" onclick="openCashAdminFromPuls()" style="background:linear-gradient(135deg, #1e2024 0%, #2d3138 100%); color:white; border-radius:14px; padding:14px 16px; margin-bottom:14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; box-shadow:0 4px 14px rgba(0,0,0,0.12);">
+                        <div>
+                            <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#cbd5e1; display:flex; align-items:center; gap:6px;"><span class="live-dot"></span> Numerar Live (Seif + Casă)</div>
+                            <div id="puls-cash-mini-sub" style="font-size:12px; color:#94a3b8; margin-top:3px;">Se încarcă soldurile...</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div id="puls-cash-mini-total" style="font-size:20px; font-weight:900; color:var(--yellow-coffee);">— lei</div>
+                            <div style="font-size:10.5px; color:#a78bfa; font-weight:800;">Deschide Raport ➔</div>
+                        </div>
+                    </div>
                     <h4 style="margin: 0 0 10px 0; font-size: 13px; color: var(--black-night); font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px;">1. Starea de azi</h4>
                     <div id="puls-hero-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;">
                         <div class="loader">Se încarcă starea locațiilor...</div>
@@ -1524,6 +1784,79 @@
     </div>
 
 
+
+    <!-- ECRAN NOU: NUMERAR (SEIF + CASĂ, BARISTĂ) -->
+    <div id="screen-numerar" class="screen">
+        <h3 class="screen-header-title" style="text-align: center;">NUMERAR</h3>
+
+        <select id="cash-select-locatie" onchange="onCashLocationChange(this.value)" style="margin-bottom: 12px; font-weight: 800;">
+            <option value="" disabled selected>Alege locația...</option>
+            <option value="Miroslava">Miroslava</option>
+            <option value="Pacurari">Kaufland Păcurari</option>
+            <option value="Alexandru">Kaufland Alexandru</option>
+            <option value="Tudor">Kaufland Tudor</option>
+        </select>
+
+        <!-- Memento închidere (dacă nu s-a numărat azi aproape de închidere) -->
+        <div id="cash-closing-reminder" class="cash-reminder-banner hidden">
+            <div style="font-size:12.5px; font-weight:800; line-height:1.35;">🔔 Numără seiful și casa înainte să pleci!</div>
+            <button type="button" onclick="openCashActionModal('numarare')" style="width:auto; margin:0; padding:7px 11px; font-size:11.5px; background:var(--yellow-coffee); color:var(--black-night); border-radius:9px; white-space:nowrap;">Numără acum</button>
+        </div>
+
+        <!-- Ridicări din seif neconfirmate (galben) -->
+        <div id="cash-pending-pickups-container"></div>
+
+        <!-- Două carduri mari: SEIF și CASĂ -->
+        <div class="cash-balance-grid">
+            <div class="cash-pocket-card seif">
+                <div class="cash-pocket-label"><span>🔐 SEIF</span><span id="cash-seif-alert-ico"></span></div>
+                <div class="cash-pocket-amount" id="cash-seif-balance">— lei</div>
+                <div class="cash-pocket-meta" id="cash-seif-meta">Nicio numărare încă</div>
+                <div id="cash-seif-diff"></div>
+            </div>
+            <div class="cash-pocket-card casa">
+                <div class="cash-pocket-label"><span>💵 CASĂ</span><span>Sertar</span></div>
+                <div class="cash-pocket-amount" id="cash-casa-balance">— lei</div>
+                <div class="cash-pocket-meta" id="cash-casa-meta">Nicio numărare încă</div>
+                <div id="cash-casa-diff"></div>
+            </div>
+        </div>
+
+        <!-- 4 butoane mari pentru telefon -->
+        <div class="cash-actions-grid">
+            <button type="button" class="cash-action-btn" onclick="openCashActionModal('numarare')" style="background:#7332e6; color:white;">
+                <span class="cash-ico">🧮</span>
+                <span>Am numărat</span>
+            </button>
+            <button type="button" class="cash-action-btn" onclick="openCashActionModal('incasare_numerar')" style="background:#16a34a; color:white;">
+                <span class="cash-ico">🧾</span>
+                <span>Încasat numerar azi</span>
+            </button>
+            <button type="button" class="cash-action-btn" onclick="openCashActionModal('mutare_casa_seif')" style="background:var(--black-night); color:var(--yellow-coffee);">
+                <span class="cash-ico">➡️</span>
+                <span>Mut în seif</span>
+            </button>
+            <button type="button" class="cash-action-btn" onclick="openCashActionModal('plata_din_casa')" style="background:#fff; color:#b91c1c; border:2px solid #fecaca;">
+                <span class="cash-ico">🛒</span>
+                <span>Am plătit din casă</span>
+            </button>
+        </div>
+
+        <!-- Acțiuni secundare (Fond casă + Admin rapid) -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+            <button type="button" onclick="openCashActionModal('fond_casa')" style="flex:1; min-width:120px; margin:0; padding:10px; font-size:12px; background:white; color:var(--black-night); border:1px solid #cbd5e1; box-shadow:none;">💵 + Fond casă</button>
+            <button type="button" id="btn-cash-quick-ridicare" class="hidden" onclick="openCashActionModal('ridicare_seif')" style="flex:1; min-width:120px; margin:0; padding:10px; font-size:12px; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; box-shadow:none;">🏦 Ridicare seif</button>
+            <button type="button" id="btn-cash-quick-admin" class="hidden" onclick="openCashAdminFromPuls()" style="flex:1; min-width:120px; margin:0; padding:10px; font-size:12px; background:#f5f3ff; color:#5b21b6; border:1px solid #ddd6fe; box-shadow:none;">📊 Toate locațiile</button>
+        </div>
+
+        <!-- Ultimele mișcări pe locația curentă -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h4 style="margin:0; font-size:14px; color:var(--black-night);">Ultimele mișcări</h4>
+            <button type="button" onclick="loadBaristaCashScreen()" style="width:auto; margin:0; padding:5px 10px; font-size:11px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;">🔄 Reîncarcă</button>
+        </div>
+        <div id="cash-barista-loader" class="loader hidden">Se încarcă registrul...</div>
+        <div id="cash-barista-history"></div>
+    </div>
 
     <!-- ECRAN 5: PROGRAM -->
     <div id="screen-program" class="screen">
@@ -1726,6 +2059,11 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
         <span>Stoc</span>
     </div>
+    <div class="nav-item" onclick="switchScreen('numerar', this)" style="position:relative;">
+        <span id="badge-nav-numerar" class="concediu-badge-count hidden" style="position:absolute; top:2px; right:calc(50% - 20px); min-width:15px; height:15px; font-size:9.5px; background:#f59e0b;">!</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+        <span>Numerar</span>
+    </div>
     <div class="nav-item" onclick="switchScreen('program', this)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         <span>Program</span>
@@ -1743,6 +2081,82 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         <span>Cont</span>
     </div>
+</div>
+
+<!-- Modal Cerere Concediu / Zi Libera (Global) -->
+<div id="modal-cash-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1120;" onclick="closeCashActionModal()"></div>
+<div id="modal-cash-action" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1121; width:93%; max-width:400px; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="modal-cash-title" style="margin:0; font-size:17px; color:var(--black-night);">💰 Operațiune Numerar</h3>
+        <button type="button" onclick="closeCashActionModal()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+    </div>
+    <p id="modal-cash-desc" style="font-size:12px; color:var(--gray-text); margin-bottom:12px; line-height:1.4;"></p>
+
+    <!-- Locație (editabilă pentru admini la ridicare/corecție, pre-selectată pe locația curentă) -->
+    <div id="modal-cash-loc-wrap" style="margin-bottom:10px;">
+        <label style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Locație</label>
+        <select id="modal-cash-loc" onchange="updateCashModalPreview()" style="margin:0; padding:10px; font-size:14px;">
+            <option value="Miroslava">Miroslava</option>
+            <option value="Pacurari">Kaufland Păcurari</option>
+            <option value="Alexandru">Kaufland Alexandru</option>
+            <option value="Tudor">Kaufland Tudor</option>
+        </select>
+    </div>
+
+    <!-- Pocket (SEIF / CASĂ — vizibil la numărare și corecție) -->
+    <div id="modal-cash-pocket-wrap" class="hidden" style="margin-bottom:10px;">
+        <label style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Unde?</label>
+        <div class="prog-view-toggle" style="margin-bottom:0;">
+            <button type="button" id="btn-cash-pocket-seif" class="prog-view-btn active" onclick="setCashModalPocket('seif')">🔐 SEIF</button>
+            <button type="button" id="btn-cash-pocket-casa" class="prog-view-btn" onclick="setCashModalPocket('casa')">💵 CASĂ (Sertar)</button>
+        </div>
+    </div>
+
+    <!-- Semn Corecție (doar admin la 'corectie') -->
+    <div id="modal-cash-sign-wrap" class="hidden" style="margin-bottom:10px;">
+        <label style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Sens corecție</label>
+        <div class="prog-view-toggle" style="margin-bottom:0;">
+            <button type="button" id="btn-cash-sign-plus" class="prog-view-btn active" onclick="setCashModalSign(1)">➕ Intrare (+)</button>
+            <button type="button" id="btn-cash-sign-minus" class="prog-view-btn" onclick="setCashModalSign(-1)">➖ Ieșire (-)</button>
+        </div>
+    </div>
+
+    <!-- Categorie / Scop (obligatorie la plata_din_casa și ridicare_seif) -->
+    <div id="modal-cash-category-wrap" class="hidden" style="margin-bottom:10px;">
+        <label id="modal-cash-category-label" style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Categorie *</label>
+        <select id="modal-cash-category" style="margin:0; padding:10px; font-size:14px;"></select>
+    </div>
+
+    <!-- Sumă (lei) -->
+    <div style="margin-bottom:10px;">
+        <label id="modal-cash-amount-label" style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Sumă (lei) *</label>
+        <input type="number" step="0.01" min="0" inputmode="decimal" id="modal-cash-amount" oninput="updateCashModalPreview()" placeholder="Ex: 456" style="margin:0; padding:13px; font-size:20px; font-weight:900; text-align:center;">
+    </div>
+
+    <!-- Preview live diferență / sold nou -->
+    <div id="modal-cash-preview" class="hidden" style="border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:12px; font-weight:800;"></div>
+
+    <!-- Notă / Motiv -->
+    <div style="margin-bottom:10px;">
+        <label id="modal-cash-note-label" style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Notă (opțional)</label>
+        <input type="text" id="modal-cash-note" placeholder="Detalii opționale..." style="margin:0; padding:10px; font-size:14px;">
+    </div>
+
+    <!-- Poză bon (opțională la plata_din_casa) -->
+    <div id="modal-cash-photo-wrap" class="hidden" style="margin-bottom:12px;">
+        <label style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">📷 Poză bon (opțional)</label>
+        <input type="file" id="modal-cash-photo-file" accept="image/*" capture="environment" style="margin:0; padding:8px; font-size:12px;">
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:6px;">
+        <button type="button" onclick="closeCashActionModal()" style="flex:1; margin:0; padding:13px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;">Anulează</button>
+        <button type="button" id="btn-cash-modal-submit" onclick="submitCashActionModal()" style="flex:1.5; margin:0; padding:13px; background:var(--black-night); color:var(--yellow-coffee);">Confirmă & Salvează</button>
+    </div>
+</div>
+
+<!-- Lightbox poză bon -->
+<div id="modal-cash-photo-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1150; align-items:center; justify-content:center; padding:16px;" onclick="this.style.display='none'">
+    <img id="modal-cash-photo-img" src="" alt="Bon" style="max-width:95%; max-height:88vh; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
 </div>
 
 <!-- Modal Cerere Concediu / Zi Libera (Global) -->
@@ -1982,10 +2396,8 @@
         
         loadFluturasi();
         loadConcediiAll();
-        
-        if (hasAdminAccess(currentUser)) {
-            checkPushSubscription();
-        }
+        checkPushSubscription();
+        initCashModule();
     }
 
     // --- PUSH NOTIFICATIONS ---
@@ -2245,12 +2657,27 @@
     async function saveSubscription(subscription) {
         const sub = JSON.parse(JSON.stringify(subscription));
         const userName = (currentUser && currentUser.nume) ? currentUser.nume : 'Alina';
-        const { error } = await supabaseClient.from('push_abonamente').upsert({
+        const payload = {
             nume: userName,
             endpoint: sub.endpoint,
             p256dh: sub.keys.p256dh,
             auth: sub.keys.auth
-        }, { onConflict: 'endpoint' });
+        };
+        if (currentUser) {
+            payload.angajat_id = currentUser.id;
+            payload.rol = hasAdminAccess(currentUser) ? 'admin' : 'staff';
+            payload.locatie = currentLocation || currentUser.locatie_implicita || null;
+        }
+        let { error } = await supabaseClient.from('push_abonamente').upsert(payload, { onConflict: 'endpoint' });
+        if (error && /column .* does not exist/i.test(error.message || '')) {
+            // Fallback compatibil înainte de rularea migrației 01_cash_module.sql
+            ({ error } = await supabaseClient.from('push_abonamente').upsert({
+                nume: userName,
+                endpoint: sub.endpoint,
+                p256dh: sub.keys.p256dh,
+                auth: sub.keys.auth
+            }, { onConflict: 'endpoint' }));
+        }
         
         if (error) {
             console.error("Eroare la salvarea abonamentului push:", error);
@@ -2549,6 +2976,13 @@
                 locSelect.value = savedLoc;
                 locSelect.dispatchEvent(new Event('change'));
             }
+        }
+        
+        if (screenId === 'numerar') {
+            const locSelect = document.getElementById('cash-select-locatie');
+            const targetLoc = currentLocation || localStorage.getItem('rewind_location') || (currentUser && currentUser.locatie_implicita) || '';
+            if (locSelect && targetLoc) locSelect.value = targetLoc;
+            loadBaristaCashScreen();
         }
         
         if (screenId === 'program') {
@@ -2924,14 +3358,15 @@
                         necesarItems.push(`${prod.nume} (${item.necesar} ${prod.unitate || 'buc'})`);
                     }
 
-                    // Verificare Prag Minim (Roșu) și Galben
+                    // Verificare Prag Minim (Roșu — suportă prag_minim_locatii per locație!) și Galben
                     if (item.stoc !== null && item.stoc !== undefined && item.produs_id !== idMonor) {
                         const stoc = parseFloat(item.stoc);
-                        const pragRosu = prod.prag_minim !== null ? parseFloat(prod.prag_minim) : null;
+                        const pragRosu = getProductMinThreshold(prod, currentLocation);
                         const pragGalben = prod.prag_galben !== null ? parseFloat(prod.prag_galben) : null;
+                        const isEsp = prod.categorie && prod.categorie.toLowerCase().includes('espressor');
 
-                        if (pragRosu !== null && stoc < pragRosu) {
-                            redItems.push(`${prod.nume} (${stoc} < ${pragRosu})`);
+                        if (pragRosu !== null && (isEsp ? stoc <= pragRosu : stoc < pragRosu)) {
+                            redItems.push(`${prod.nume} (${stoc} ${prod.unitate || 'buc'} — prag ${pragRosu})`);
                         } else if (pragGalben !== null && stoc < pragGalben) {
                             yellowItems.push(`${prod.nume} (${stoc} < ${pragGalben})`);
                         }
@@ -4091,7 +4526,7 @@
         const todayStr = new Date().toISOString().split('T')[0];
 
         const [resProduse, resProgram, resNotite, resLogs] = await Promise.all([
-            supabaseClient.from('produse').select('id, nume, unitate, prag_minim, prag_galben, locatii').eq('activ', true),
+            supabaseClient.from('produse').select('id, nume, categorie, unitate, prag_minim, prag_galben, prag_minim_locatii, locatii').eq('activ', true),
             supabaseClient.from('program_zile').select('angajat_id, locatie, ora_start, ora_sfarsit').eq('data', todayStr),
             supabaseClient.from('notite_tura').select('id, locatie, text, autor').eq('status', 'activa').neq('locatie', 'CONCEDIU'),
             supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300)
@@ -4144,10 +4579,9 @@
             locProduse.forEach(p => {
                 const stocVal = latestStocMap[`${p.id}_${locCode}`];
                 if (stocVal !== undefined) {
-                    const minPrag = parseFloat(p.prag_minim) || 0;
                     const galbenPrag = parseFloat(p.prag_galben) || 0;
 
-                    if (stocVal < minPrag) {
+                    if (isProductBelowMin(p, locCode, stocVal)) {
                         criticeCount++;
                     } else if (galbenPrag > 0 && stocVal < galbenPrag) {
                         atentionariCount++;
@@ -4358,7 +4792,7 @@
         const todayStr = now.toISOString().split('T')[0];
 
         const [resProduse, resLogs, resNotite, resProgram] = await Promise.all([
-            supabaseClient.from('produse').select('id, nume, unitate, prag_minim, locatii').eq('activ', true),
+            supabaseClient.from('produse').select('id, nume, categorie, unitate, prag_minim, prag_minim_locatii, locatii').eq('activ', true),
             supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300),
             supabaseClient.from('notite_tura').select('*').eq('status', 'activa').neq('locatie', 'CONCEDIU'),
             supabaseClient.from('program_zile').select('locatie, data').gte('data', todayStr)
@@ -4377,16 +4811,16 @@
             }
         });
 
-        // 1. Grupăm Alerte de Stoc pe produs
+        // 1. Grupăm Alerte de Stoc pe produs (cu suport prag_minim_locatii per locație)
         const groupedStockAlerts = {};
         produse.forEach(p => {
-            const minPrag = parseFloat(p.prag_minim) || 0;
-            if (minPrag > 0 && p.locatii) {
+            if (p.locatii) {
                 p.locatii.forEach(locCode => {
                     if (locFilter !== 'Toate' && locCode !== locFilter) return;
 
                     const stocVal = latestStocMap[`${p.id}_${locCode}`];
-                    if (stocVal !== undefined && stocVal < minPrag) {
+                    const minPrag = getProductMinThreshold(p, locCode) || 0;
+                    if (stocVal !== undefined && isProductBelowMin(p, locCode, stocVal)) {
                         if (!groupedStockAlerts[p.id]) {
                             groupedStockAlerts[p.id] = {
                                 nume: p.nume,
@@ -4552,7 +4986,7 @@
         modal.classList.remove('hidden');
 
         const [resProduse, resLogs, resNotite] = await Promise.all([
-            supabaseClient.from('produse').select('id, nume, unitate, prag_minim, prag_galben, locatii').eq('activ', true),
+            supabaseClient.from('produse').select('id, nume, categorie, unitate, prag_minim, prag_galben, prag_minim_locatii, locatii').eq('activ', true),
             supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300),
             supabaseClient.from('notite_tura').select('*').eq('status', 'activa').neq('locatie', 'CONCEDIU')
         ]);
@@ -4575,9 +5009,9 @@
         locProduse.forEach(p => {
             const stocVal = latestStocMap[`${p.id}_${locCode}`];
             if (stocVal !== undefined) {
-                const minPrag = parseFloat(p.prag_minim) || 0;
+                const minPrag = getProductMinThreshold(p, locCode) || 0;
                 const galbenPrag = parseFloat(p.prag_galben) || 0;
-                if (stocVal < minPrag) {
+                if (isProductBelowMin(p, locCode, stocVal)) {
                     subPrag.push({ nume: p.nume, stoc: stocVal, unitate: p.unitate || 'buc', prag: minPrag, tip: 'critic' });
                 } else if (galbenPrag > 0 && stocVal < galbenPrag) {
                     subPrag.push({ nume: p.nume, stoc: stocVal, unitate: p.unitate || 'buc', prag: galbenPrag, tip: 'galben' });
@@ -5174,6 +5608,16 @@
                     <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleProductLocation('${p.id}', 'Alexandru', this.checked)" ${pLocs.includes('Alexandru') ? 'checked' : ''}> Alexandru</label>
                     <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleProductLocation('${p.id}', 'Tudor', this.checked)" ${pLocs.includes('Tudor') ? 'checked' : ''}> Tudor</label>
                 </div>
+                <details style="margin-top:8px; padding-top:6px; border-top:1px dashed #e2e8f0; font-size:11.5px;">
+                    <summary style="cursor:pointer; font-weight:800; color:#475569; user-select:none;">🎯 Prag minim pe locație (opțional — suprascrie pragul general)</summary>
+                    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:6px;">
+                        ${['Miroslava','Pacurari','Alexandru','Tudor'].map(lc => {
+                            const shortN = lc === 'Miroslava' ? 'Mir' : lc === 'Pacurari' ? 'Păc' : lc === 'Alexandru' ? 'Alx' : 'Tud';
+                            const curV = (p.prag_minim_locatii && p.prag_minim_locatii[lc] !== undefined && p.prag_minim_locatii[lc] !== null) ? p.prag_minim_locatii[lc] : '';
+                            return `<div><small style="color:#64748b;">${shortN}:</small><input type="number" step="0.1" placeholder="${p.prag_minim ?? ''}" value="${curV}" onchange="updateProductLocationThreshold('${p.id}', '${lc}', this.value)" style="width:100%; padding:4px; margin:2px 0 0 0; font-size:12px;"></div>`;
+                        }).join('')}
+                    </div>
+                </details>
             `;
             container.appendChild(div);
         });
@@ -6225,6 +6669,7 @@
             'admin-sec-proceduri',
             'admin-sec-notite-admin',
             'admin-sec-concedii',
+            'admin-sec-numerar-admin',
             'admin-sec-dashboard-owner'
         ];
         sections.forEach(id => {
@@ -6243,7 +6688,8 @@
         if (sectionId === 'proceduri') initAdminProceduri();
         if (sectionId === 'notite-admin') loadAdminNotiteTura();
         if (sectionId === 'concedii') loadConcediiAll();
-        if (sectionId === 'dashboard-owner') loadOwnerDashboard();
+        if (sectionId === 'numerar-admin') loadAdminCashDashboard();
+        if (sectionId === 'dashboard-owner') { loadOwnerDashboard(); loadPulsCashMiniCard(); }
     }
 
     async function fetchAngajati() {
@@ -8547,6 +8993,896 @@
         else await loadAdminGhidData();
     }
 
+
+    // ==========================================
+    // MODUL 2: PRAG MINIM PER LOCAȚIE & ESPRESSOR
+    // ==========================================
+
+    function getProductMinThreshold(prod, locCode) {
+        if (!prod) return null;
+        const normLoc = normalizeLocatieCode(locCode);
+        if (normLoc && prod.prag_minim_locatii && prod.prag_minim_locatii[normLoc] !== undefined && prod.prag_minim_locatii[normLoc] !== null && prod.prag_minim_locatii[normLoc] !== '') {
+            return parseFloat(prod.prag_minim_locatii[normLoc]);
+        }
+        return (prod.prag_minim !== null && prod.prag_minim !== undefined && prod.prag_minim !== '') ? parseFloat(prod.prag_minim) : null;
+    }
+
+    function isProductBelowMin(prod, locCode, stocVal) {
+        const minP = getProductMinThreshold(prod, locCode);
+        if (minP === null || minP <= 0) return false;
+        const isEspresso = prod.categorie && prod.categorie.toLowerCase().includes('espressor');
+        return isEspresso ? (stocVal <= minP) : (stocVal < minP);
+    }
+
+    async function updateProductLocationThreshold(prodId, locCode, rawVal) {
+        const prod = catalogProduse.find(p => p.id === prodId);
+        if (!prod) return;
+        const nextMap = { ...(prod.prag_minim_locatii || {}) };
+        if (rawVal === '' || rawVal === null || rawVal === undefined) {
+            delete nextMap[locCode];
+        } else {
+            const num = parseFloat(rawVal);
+            if (!isNaN(num)) nextMap[locCode] = num;
+        }
+        const { error } = await supabaseClient
+            .from('produse')
+            .update({ prag_minim_locatii: nextMap })
+            .eq('id', prodId);
+        if (error) {
+            alert('Eroare la salvarea pragului pe locație (verifică dacă ai rulat migrația 02_espresso_maintenance.sql): ' + error.message);
+        } else {
+            prod.prag_minim_locatii = nextMap;
+        }
+    }
+
+    // ==========================================
+    // MODUL 1: NUMERAR (SEIF + CASĂ) — LIVE
+    // ==========================================
+
+    const CASH_TYPE_LABELS = {
+        'numarare':         '🧮 Numărare',
+        'incasare_numerar': '🧾 Încasare numerar (X/Z)',
+        'mutare_casa_seif': '➡️ Mutare Casă → Seif',
+        'plata_din_casa':   '🛒 Plată din casă',
+        'ridicare_seif':    '🏦 Ridicare din seif',
+        'fond_casa':        '💵 Fond casă',
+        'corectie':         '🛠️ Corecție admin'
+    };
+
+    const CASH_EXPENSE_CATEGORIES = ['Fructe', 'Lapte', 'Gheață / Apă', 'Consumabile', 'Curățenie', 'Altele'];
+    const CASH_PICKUP_SCOPES = ['Depunere bancă', 'Plată furnizor', 'Salarii', 'Altul'];
+
+    let cashLocationsCache = [];
+    let cashSummaryCache = [];
+    let cashBaristaBalances = { seif: null, casa: null };
+    let cashAdminTimelineRows = [];
+    let cashModalState = { type: 'numarare', pocket: 'seif', sign: 1 };
+    let cashRealtimeChannel = null;
+    let cashReminderTimer = null;
+
+    function fmtLeiCash(val) {
+        const num = Number(val || 0);
+        return num.toLocaleString('ro-RO', {
+            minimumFractionDigits: Math.abs(num) % 1 < 0.001 ? 0 : 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function fmtCashTime(isoStr) {
+        if (!isoStr) return 'Niciodată';
+        const d = new Date(isoStr);
+        const todayIso = toLocalIsoDate(new Date());
+        const dIso = toLocalIsoDate(d);
+        const hhmm = d.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
+        if (dIso === todayIso) return `azi ${hhmm}`;
+        return `${d.toLocaleDateString('ro-RO', { day: '2-digit', month: '2-digit' })} ${hhmm}`;
+    }
+
+    async function initCashModule() {
+        if (!currentUser) return;
+        const isAdm = hasAdminAccess(currentUser);
+        const btnQuickRid = document.getElementById('btn-cash-quick-ridicare');
+        const btnQuickAdm = document.getElementById('btn-cash-quick-admin');
+        if (btnQuickRid) btnQuickRid.classList.toggle('hidden', !isAdm);
+        if (btnQuickAdm) btnQuickAdm.classList.toggle('hidden', !isAdm);
+
+        await refreshCashSummaryAndBadges();
+        setupCashRealtime();
+
+        if (cashReminderTimer) clearInterval(cashReminderTimer);
+        checkCashClosingReminders();
+        cashReminderTimer = setInterval(checkCashClosingReminders, 5 * 60 * 1000);
+    }
+
+    function setupCashRealtime() {
+        if (cashRealtimeChannel || !supabaseClient || !supabaseClient.channel) return;
+        try {
+            cashRealtimeChannel = supabaseClient
+                .channel('rewind-cash-movements-live')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'cash_movements' }, () => {
+                    refreshCashSummaryAndBadges();
+                    const scrNum = document.getElementById('screen-numerar');
+                    if (scrNum && scrNum.classList.contains('active')) {
+                        loadBaristaCashScreen();
+                    }
+                    const admNum = document.getElementById('admin-sec-numerar-admin');
+                    if (admNum && !admNum.classList.contains('hidden')) {
+                        loadAdminCashDashboard();
+                    }
+                    const admPuls = document.getElementById('admin-sec-dashboard-owner');
+                    if (admPuls && !admPuls.classList.contains('hidden')) {
+                        loadPulsCashMiniCard();
+                    }
+                })
+                .subscribe();
+        } catch (err) {
+            console.warn('Cash realtime init skipped:', err);
+        }
+    }
+
+    async function refreshCashSummaryAndBadges() {
+        if (!currentUser) return;
+        const { data, error } = await supabaseClient.from('v_cash_admin_summary').select('*');
+        if (error) return; // tabelul nu a fost încă creat prin migrație
+
+        cashSummaryCache = data || [];
+        cashLocationsCache = cashSummaryCache;
+
+        // Badge pentru barista pe tab-ul Numerar (dacă are ridicări neconfirmate la locația ei)
+        const myLoc = normalizeLocatieCode(currentLocation || localStorage.getItem('rewind_location') || currentUser.locatie_implicita);
+        const myRow = cashSummaryCache.find(r => r.location_id === myLoc);
+        const navCashBadge = document.getElementById('badge-nav-numerar');
+        if (navCashBadge) {
+            const unconf = myRow ? (myRow.unconfirmed_pickups || 0) : 0;
+            if (unconf > 0) {
+                navCashBadge.textContent = unconf;
+                navCashBadge.classList.remove('hidden');
+            } else {
+                navCashBadge.classList.add('hidden');
+            }
+        }
+
+        // Badge pentru admini pe butonul Numerar Live
+        if (hasAdminAccess(currentUser)) {
+            const totalUnconf = cashSummaryCache.reduce((s, r) => s + (r.unconfirmed_pickups || 0), 0);
+            const totalDiffAlerts = cashSummaryCache.filter(r =>
+                Math.abs(Number(r.seif_last_diff || 0)) > Number(r.cash_diff_threshold || 20) ||
+                Math.abs(Number(r.casa_last_diff || 0)) > Number(r.cash_diff_threshold || 20)
+            ).length;
+            const badgeCount = totalUnconf + totalDiffAlerts;
+            const admMenuBadge = document.getElementById('badge-admin-numerar-menu');
+            if (admMenuBadge) {
+                if (badgeCount > 0) {
+                    admMenuBadge.textContent = badgeCount;
+                    admMenuBadge.classList.remove('hidden');
+                } else {
+                    admMenuBadge.classList.add('hidden');
+                }
+            }
+        }
+    }
+
+    function onCashLocationChange(newLoc) {
+        currentLocation = normalizeLocatieCode(newLoc);
+        localStorage.setItem('rewind_location', currentLocation);
+        const hdrSel = document.getElementById('select-locatie');
+        if (hdrSel) hdrSel.value = currentLocation;
+        loadBaristaCashScreen();
+    }
+
+    async function loadBaristaCashScreen() {
+        const locSel = document.getElementById('cash-select-locatie');
+        const loc = normalizeLocatieCode((locSel && locSel.value) || currentLocation || (currentUser && currentUser.locatie_implicita));
+        if (!loc) {
+            const histEl = document.getElementById('cash-barista-history');
+            if (histEl) histEl.innerHTML = '<p style="text-align:center; color:var(--gray-text); font-size:13px;">Selectează locația pentru a vedea soldurile Seif & Casă.</p>';
+            return;
+        }
+        if (locSel && locSel.value !== loc) locSel.value = loc;
+
+        const loader = document.getElementById('cash-barista-loader');
+        const histEl = document.getElementById('cash-barista-history');
+        if (loader) loader.classList.remove('hidden');
+
+        const [resSeif, resCasa, resMoves, resLoc] = await Promise.all([
+            supabaseClient.rpc('cash_balance', { p_location: loc, p_pocket: 'seif' }),
+            supabaseClient.rpc('cash_balance', { p_location: loc, p_pocket: 'casa' }),
+            supabaseClient.from('cash_movements').select('*').eq('location_id', loc).order('created_at', { ascending: false }).limit(30),
+            supabaseClient.from('locations').select('*').eq('id', loc).single()
+        ]);
+
+        if (loader) loader.classList.add('hidden');
+
+        if (resSeif.error || resCasa.error) {
+            if (histEl) histEl.innerHTML = `<div style="background:#fff5f5; border:1px solid #fecaca; color:#991b1b; padding:14px; border-radius:12px; font-size:12.5px; text-align:center;">
+                ⚠️ Modulul Numerar necesită rularea migrației <b>01_cash_module.sql</b> în Supabase SQL Editor.
+            </div>`;
+            return;
+        }
+
+        const seif = Array.isArray(resSeif.data) ? resSeif.data[0] : resSeif.data;
+        const casa = Array.isArray(resCasa.data) ? resCasa.data[0] : resCasa.data;
+        const locInfo = resLoc.data || { safe_pickup_threshold: 1000, cash_diff_threshold: 20 };
+        cashBaristaBalances = { seif, casa, locInfo };
+
+        // Randare Card SEIF
+        const seifBal = Number(seif?.theoretical_balance || 0);
+        document.getElementById('cash-seif-balance').textContent = `${fmtLeiCash(seifBal)} lei`;
+        document.getElementById('cash-seif-meta').textContent = seif?.last_count_at
+            ? `Numărat: ${fmtCashTime(seif.last_count_at)} · ${seif.last_count_by_name || '?'}`
+            : 'Nicio numărare înregistrată';
+        const seifAlertIco = document.getElementById('cash-seif-alert-ico');
+        if (seifAlertIco) {
+            seifAlertIco.innerHTML = seifBal >= Number(locInfo.safe_pickup_threshold || 1000)
+                ? `<span style="background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:6px; font-size:9.5px;">⚠️ De ridicat</span>`
+                : '';
+        }
+        const seifDiffEl = document.getElementById('cash-seif-diff');
+        if (seifDiffEl) {
+            const d = Number(seif?.last_count_diff || 0);
+            if (seif?.last_count_at && d !== 0) {
+                seifDiffEl.innerHTML = `<span class="cash-diff-badge bad">⚠️ Dif: ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei</span>`;
+            } else if (seif?.last_count_at) {
+                seifDiffEl.innerHTML = `<span class="cash-diff-badge ok">✓ Fără diferență</span>`;
+            } else {
+                seifDiffEl.innerHTML = '';
+            }
+        }
+
+        // Randare Card CASĂ
+        const casaBal = Number(casa?.theoretical_balance || 0);
+        document.getElementById('cash-casa-balance').textContent = `${fmtLeiCash(casaBal)} lei`;
+        document.getElementById('cash-casa-meta').textContent = casa?.last_count_at
+            ? `Numărat: ${fmtCashTime(casa.last_count_at)} · ${casa.last_count_by_name || '?'}`
+            : 'Nicio numărare înregistrată';
+        const casaDiffEl = document.getElementById('cash-casa-diff');
+        if (casaDiffEl) {
+            const d = Number(casa?.last_count_diff || 0);
+            if (casa?.last_count_at && d !== 0) {
+                casaDiffEl.innerHTML = `<span class="cash-diff-badge bad">⚠️ Dif: ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei</span>`;
+            } else if (casa?.last_count_at) {
+                casaDiffEl.innerHTML = `<span class="cash-diff-badge ok">✓ Fără diferență</span>`;
+            } else {
+                casaDiffEl.innerHTML = '';
+            }
+        }
+
+        // Map nume angajați
+        const empNameMap = {};
+        (allAngajati || []).forEach(a => { empNameMap[a.id] = a.nume; });
+
+        const moves = resMoves.data || [];
+
+        // Ridicări din seif neconfirmate
+        const pendingPickups = moves.filter(m => m.type === 'ridicare_seif' && !m.confirmed_at);
+        const pendingEl = document.getElementById('cash-pending-pickups-container');
+        if (pendingEl) {
+            if (pendingPickups.length === 0) {
+                pendingEl.innerHTML = '';
+            } else {
+                pendingEl.innerHTML = pendingPickups.map(p => {
+                    const who = empNameMap[p.created_by] || 'Admin';
+                    return `<div class="cash-pickup-alert">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                            <div>
+                                <div style="font-weight:900; font-size:13.5px; color:#78350f;">🤝 Confirmă ridicarea din SEIF</div>
+                                <div style="font-size:12px; color:#92400e; margin-top:2px;"><b>${escapeHtml(who)}</b> a ridicat <b>${fmtLeiCash(p.amount)} lei</b> (${escapeHtml(p.category || 'ridicare')}) · ${fmtCashTime(p.created_at)}</div>
+                                ${p.note ? `<div style="font-size:11.5px; color:#78350f; margin-top:3px;">💬 ${escapeHtml(p.note)}</div>` : ''}
+                            </div>
+                        </div>
+                        <button type="button" onclick="confirmCashPickupUI('${p.id}')" style="margin:0; padding:10px; font-size:13px; background:#16a34a; color:white; border-radius:10px;">✅ Confirm suma ridicată (${fmtLeiCash(p.amount)} lei)</button>
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        // Istoric mișcări recente (read-only, append-only)
+        if (histEl) {
+            if (moves.length === 0) {
+                histEl.innerHTML = '<p style="text-align:center; color:var(--gray-text); font-size:13px; padding:18px; background:white; border-radius:12px;">Nicio mișcare înregistrată încă la această locație. Începe cu „Am numărat”.</p>';
+            } else {
+                histEl.innerHTML = moves.map(m => renderCashMovementCardHTML(m, empNameMap)).join('');
+            }
+        }
+
+        checkCashClosingReminders();
+    }
+
+    function renderCashMovementCardHTML(m, empNameMap, showLocation = false) {
+        const who = empNameMap[m.created_by] || 'Angajat';
+        const confWho = m.confirmed_by ? (empNameMap[m.confirmed_by] || 'Barista') : '';
+        const lbl = CASH_TYPE_LABELS[m.type] || m.type;
+        const pocketTag = m.pocket === 'seif'
+            ? `<span style="background:#f3e8ff; color:#6b21a8; padding:2px 6px; border-radius:6px; font-size:10px; font-weight:900;">SEIF</span>`
+            : `<span style="background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:6px; font-size:10px; font-weight:900;">CASĂ</span>`;
+
+        const signed = Number(m.signed_amount || 0);
+        let cls = 'count';
+        let amountText = `${fmtLeiCash(m.amount)} lei`;
+        let amountColor = '#7332e6';
+        if (m.type === 'ridicare_seif' && !m.confirmed_at) cls = 'pending-pickup';
+        else if (m.type !== 'numarare') {
+            cls = signed >= 0 ? 'inflow' : 'outflow';
+            amountText = `${signed >= 0 ? '+' : ''}${fmtLeiCash(signed)} lei`;
+            amountColor = signed >= 0 ? '#15803d' : '#b91c1c';
+        }
+
+        let extraBadges = '';
+        if (m.type === 'numarare' && m.diff !== null && m.diff !== undefined) {
+            const d = Number(m.diff);
+            extraBadges += d !== 0
+                ? `<span class="cash-diff-badge bad" style="margin-top:4px;">⚠️ Diferență: ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei</span>`
+                : `<span class="cash-diff-badge ok" style="margin-top:4px;">✓ Exact (0 lei dif.)</span>`;
+        }
+        if (m.type === 'ridicare_seif') {
+            extraBadges += m.confirmed_at
+                ? `<span class="cash-diff-badge ok" style="margin-top:4px;">✅ Confirmat de ${escapeHtml(confWho)} · ${fmtCashTime(m.confirmed_at)}</span>`
+                : `<span style="display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:900; background:#fef3c7; color:#92400e; border:1px solid #f59e0b;">⏳ Neconfirmat de baristă</span>`;
+        }
+        if (m.photo_path) {
+            const { data: pubUrlData } = supabaseClient.storage.from('facturi_imagini').getPublicUrl(m.photo_path);
+            if (pubUrlData && pubUrlData.publicUrl) {
+                extraBadges += ` <button type="button" onclick="openCashPhotoLightbox('${pubUrlData.publicUrl}')" style="width:auto; margin:4px 0 0 4px; padding:3px 8px; font-size:10.5px; background:#e0f2fe; color:#0369a1; border-radius:7px; box-shadow:none; display:inline-block;">📷 Vezi bon</button>`;
+            }
+        }
+
+        return `<div class="cash-timeline-item ${cls}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                    <div style="font-weight:900; font-size:13px; color:var(--black-night); display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span>${lbl}</span> ${pocketTag}
+                        ${showLocation ? `<span style="background:#f1f5f9; color:#334155; padding:2px 6px; border-radius:6px; font-size:10px; font-weight:800;">${escapeHtml(getLocatieLabel(m.location_id))}</span>` : ''}
+                    </div>
+                    <div style="font-size:11px; color:#64748b; margin-top:2px;">
+                        <b>${escapeHtml(who)}</b> · ${fmtCashTime(m.created_at)}${m.category ? ` · <b>${escapeHtml(m.category)}</b>` : ''}
+                    </div>
+                </div>
+                <div style="font-weight:900; font-size:15px; color:${amountColor}; white-space:nowrap;">${amountText}</div>
+            </div>
+            ${m.note ? `<div style="font-size:12px; color:#334155; margin-top:5px;">💬 ${escapeHtml(m.note)}</div>` : ''}
+            <div>${extraBadges}</div>
+        </div>`;
+    }
+
+    function openCashPhotoLightbox(url) {
+        const overlay = document.getElementById('modal-cash-photo-overlay');
+        const img = document.getElementById('modal-cash-photo-img');
+        if (img) img.src = url;
+        if (overlay) overlay.style.display = 'flex';
+    }
+
+    function openCashActionModal(type, defaultPocket = 'seif') {
+        if (!currentUser) return;
+        const isAdm = hasAdminAccess(currentUser);
+        if ((type === 'ridicare_seif' || type === 'corectie') && !isAdm) {
+            return alert('Doar administratorii pot efectua această operațiune.');
+        }
+
+        cashModalState = { type, pocket: defaultPocket, sign: 1 };
+
+        const locSelect = document.getElementById('modal-cash-loc');
+        const activeLoc = normalizeLocatieCode(
+            document.getElementById('cash-select-locatie')?.value ||
+            currentLocation ||
+            currentUser.locatie_implicita ||
+            'Pacurari'
+        );
+        if (locSelect) {
+            locSelect.value = activeLoc;
+            // Staff poate acționa doar pe locația selectată, admin poate alege orice locație
+            locSelect.disabled = !isAdm && type !== 'ridicare_seif' && type !== 'corectie';
+        }
+
+        const titleEl = document.getElementById('modal-cash-title');
+        const descEl = document.getElementById('modal-cash-desc');
+        const pocketWrap = document.getElementById('modal-cash-pocket-wrap');
+        const signWrap = document.getElementById('modal-cash-sign-wrap');
+        const catWrap = document.getElementById('modal-cash-category-wrap');
+        const catLabel = document.getElementById('modal-cash-category-label');
+        const catSel = document.getElementById('modal-cash-category');
+        const noteLabel = document.getElementById('modal-cash-note-label');
+        const noteInput = document.getElementById('modal-cash-note');
+        const photoWrap = document.getElementById('modal-cash-photo-wrap');
+        const photoFile = document.getElementById('modal-cash-photo-file');
+        const amountInput = document.getElementById('modal-cash-amount');
+
+        if (amountInput) amountInput.value = '';
+        if (noteInput) noteInput.value = '';
+        if (photoFile) photoFile.value = '';
+
+        pocketWrap.classList.add('hidden');
+        signWrap.classList.add('hidden');
+        catWrap.classList.add('hidden');
+        photoWrap.classList.add('hidden');
+        noteLabel.textContent = 'Notă (opțional)';
+        noteInput.placeholder = 'Detalii opționale...';
+
+        if (type === 'numarare') {
+            titleEl.textContent = '🧮 Am numărat';
+            descEl.textContent = 'Introdu suma exactă numărată fizic. Aplicația calculează automat diferența față de soldul teoretic.';
+            pocketWrap.classList.remove('hidden');
+            setCashModalPocket(defaultPocket);
+        } else if (type === 'incasare_numerar') {
+            titleEl.textContent = '🧾 Încasat numerar azi (X/Z)';
+            descEl.textContent = 'Adaugă numerarul încasat din raportul X/Z al zilei în CASĂ (+ casă).';
+            cashModalState.pocket = 'casa';
+        } else if (type === 'mutare_casa_seif') {
+            titleEl.textContent = '➡️ Mut din Casă în Seif';
+            descEl.textContent = 'Scade suma din CASĂ și o adaugă automat în SEIF (2 rânduri legate în registru).';
+            cashModalState.pocket = 'casa';
+        } else if (type === 'plata_din_casa') {
+            titleEl.textContent = '🛒 Plată din casă';
+            descEl.textContent = 'Cheltuieli mici (fructe, lapte, consumabile). Scade automat din CASĂ.';
+            cashModalState.pocket = 'casa';
+            catWrap.classList.remove('hidden');
+            catLabel.textContent = 'Categorie cheltuială *';
+            catSel.innerHTML = CASH_EXPENSE_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+            photoWrap.classList.remove('hidden');
+        } else if (type === 'fond_casa') {
+            titleEl.textContent = '💵 Fond de casă';
+            descEl.textContent = 'Adaugă fond de rest în sertarul de CASĂ (+ casă).';
+            cashModalState.pocket = 'casa';
+        } else if (type === 'ridicare_seif') {
+            titleEl.textContent = '🏦 Ridicare din Seif (Admin)';
+            descEl.textContent = 'Scade suma din SEIF. Barista de pe locație va primi notificare pentru a confirma suma ridicată.';
+            cashModalState.pocket = 'seif';
+            catWrap.classList.remove('hidden');
+            catLabel.textContent = 'Scop ridicare *';
+            catSel.innerHTML = CASH_PICKUP_SCOPES.map(c => `<option value="${c}">${c}</option>`).join('');
+        } else if (type === 'corectie') {
+            titleEl.textContent = '🛠️ Corecție Admin';
+            descEl.textContent = 'Ajustare manuală (append-only) cu motiv obligatoriu.';
+            pocketWrap.classList.remove('hidden');
+            signWrap.classList.remove('hidden');
+            setCashModalPocket('seif');
+            setCashModalSign(1);
+            noteLabel.textContent = 'Motiv corecție (obligatoriu) *';
+            noteInput.placeholder = 'Explică motivul corecției...';
+        }
+
+        document.getElementById('modal-cash-overlay').style.display = 'block';
+        document.getElementById('modal-cash-action').style.display = 'block';
+        updateCashModalPreview();
+    }
+
+    function closeCashActionModal() {
+        document.getElementById('modal-cash-overlay').style.display = 'none';
+        document.getElementById('modal-cash-action').style.display = 'none';
+    }
+
+    function setCashModalPocket(p) {
+        cashModalState.pocket = p;
+        document.getElementById('btn-cash-pocket-seif')?.classList.toggle('active', p === 'seif');
+        document.getElementById('btn-cash-pocket-casa')?.classList.toggle('active', p === 'casa');
+        updateCashModalPreview();
+    }
+
+    function setCashModalSign(s) {
+        cashModalState.sign = s;
+        document.getElementById('btn-cash-sign-plus')?.classList.toggle('active', s > 0);
+        document.getElementById('btn-cash-sign-minus')?.classList.toggle('active', s < 0);
+        updateCashModalPreview();
+    }
+
+    function updateCashModalPreview() {
+        const preview = document.getElementById('modal-cash-preview');
+        if (!preview) return;
+        const val = parseFloat(document.getElementById('modal-cash-amount')?.value);
+        if (isNaN(val) || val < 0) {
+            preview.classList.add('hidden');
+            return;
+        }
+        const loc = document.getElementById('modal-cash-loc')?.value;
+        const row = cashSummaryCache.find(r => r.location_id === loc);
+        const curSeif = row ? Number(row.seif_balance || 0) : Number(cashBaristaBalances.seif?.theoretical_balance || 0);
+        const curCasa = row ? Number(row.casa_balance || 0) : Number(cashBaristaBalances.casa?.theoretical_balance || 0);
+
+        preview.classList.remove('hidden');
+        if (cashModalState.type === 'numarare') {
+            const theo = cashModalState.pocket === 'seif' ? curSeif : curCasa;
+            const diff = Math.round((val - theo) * 100) / 100;
+            const isBad = diff !== 0;
+            preview.style.background = isBad ? '#fee2e2' : '#dcfce7';
+            preview.style.color = isBad ? '#991b1b' : '#166534';
+            preview.innerHTML = `Sold teoretic ${cashModalState.pocket.toUpperCase()}: ${fmtLeiCash(theo)} lei → Diferență: ${diff > 0 ? '+' : ''}${fmtLeiCash(diff)} lei`;
+        } else if (cashModalState.type === 'mutare_casa_seif') {
+            preview.style.background = '#f5f3ff';
+            preview.style.color = '#5b21b6';
+            preview.innerHTML = `CASĂ: ${fmtLeiCash(curCasa)} → ${fmtLeiCash(curCasa - val)} lei | SEIF: ${fmtLeiCash(curSeif)} → ${fmtLeiCash(curSeif + val)} lei`;
+        } else if (cashModalState.type === 'plata_din_casa') {
+            preview.style.background = '#fff5f5';
+            preview.style.color = '#991b1b';
+            preview.innerHTML = `CASĂ după plată: ${fmtLeiCash(curCasa - val)} lei`;
+        } else if (cashModalState.type === 'incasare_numerar' || cashModalState.type === 'fond_casa') {
+            preview.style.background = '#f0fdf4';
+            preview.style.color = '#166534';
+            preview.innerHTML = `CASĂ după intrare: ${fmtLeiCash(curCasa + val)} lei`;
+        } else if (cashModalState.type === 'ridicare_seif') {
+            preview.style.background = '#fffbeb';
+            preview.style.color = '#92400e';
+            preview.innerHTML = `SEIF după ridicare: ${fmtLeiCash(curSeif - val)} lei`;
+        } else if (cashModalState.type === 'corectie') {
+            const cur = cashModalState.pocket === 'seif' ? curSeif : curCasa;
+            const nxt = cur + (cashModalState.sign * val);
+            preview.style.background = '#f1f5f9';
+            preview.style.color = '#1e293b';
+            preview.innerHTML = `${cashModalState.pocket.toUpperCase()} după corecție: ${fmtLeiCash(nxt)} lei`;
+        }
+    }
+
+    async function submitCashActionModal() {
+        if (!currentUser) return;
+        const loc = document.getElementById('modal-cash-loc')?.value;
+        const rawAmt = document.getElementById('modal-cash-amount')?.value;
+        const amount = parseFloat(rawAmt);
+        const note = (document.getElementById('modal-cash-note')?.value || '').trim();
+        const category = (document.getElementById('modal-cash-category')?.value || '').trim();
+        const photoInput = document.getElementById('modal-cash-photo-file');
+        const type = cashModalState.type;
+
+        if (!loc) return alert('Selectează locația!');
+        if (isNaN(amount) || amount < 0 || (type !== 'numarare' && amount === 0)) {
+            return alert('Introdu o sumă validă!');
+        }
+        if (type === 'corectie' && !note) {
+            return alert('Motivul corecției este obligatoriu!');
+        }
+        if ((type === 'plata_din_casa' || type === 'ridicare_seif') && !category) {
+            return alert('Selectează categoria / scopul!');
+        }
+
+        const confirmLabel = CASH_TYPE_LABELS[type] || type;
+        if (!confirm(`Confirmi salvarea?\n\n${confirmLabel}\nLocație: ${getLocatieLabel(loc)}\nSumă: ${fmtLeiCash(amount)} lei${note ? '\nNotă: ' + note : ''}`)) {
+            return;
+        }
+
+        const btn = document.getElementById('btn-cash-modal-submit');
+        if (btn) { btn.disabled = true; btn.textContent = 'Se salvează...'; }
+
+        try {
+            let photoPath = null;
+            if (type === 'plata_din_casa' && photoInput && photoInput.files && photoInput.files[0]) {
+                const file = photoInput.files[0];
+                const blob = typeof compressImage === 'function' ? await compressImage(file, 1400, 0.78) : file;
+                const fileName = `bonuri_casa/${loc}/${Date.now()}.jpg`;
+                const { data: upData, error: upErr } = await supabaseClient
+                    .storage
+                    .from('facturi_imagini')
+                    .upload(fileName, blob, { cacheControl: '3600', upsert: false });
+                if (upErr) throw upErr;
+                photoPath = upData.path;
+            }
+
+            const { data: res, error: rpcErr } = await supabaseClient.rpc('record_cash_movement', {
+                p_user_id: currentUser.id,
+                p_pin: currentUser.pin,
+                p_location_id: loc,
+                p_pocket: cashModalState.pocket,
+                p_type: type,
+                p_amount: amount,
+                p_category: (type === 'plata_din_casa' || type === 'ridicare_seif') ? category : null,
+                p_note: note || null,
+                p_photo_path: photoPath,
+                p_sign: cashModalState.sign
+            });
+
+            if (rpcErr) throw rpcErr;
+
+            // Notificări Push automate
+            if (res && res.diff_alert) {
+                supabaseClient.functions.invoke('send-notification', {
+                    body: {
+                        targetRole: 'admin',
+                        title: `🚨 Diferență numerar la ${getLocatieLabel(loc)}`,
+                        body: `${currentUser.nume} a numărat ${fmtLeiCash(amount)} lei în ${cashModalState.pocket.toUpperCase()} (diferență ${Number(res.diff) > 0 ? '+' : ''}${fmtLeiCash(res.diff)} lei, prag ${res.diff_threshold} lei).`
+                    }
+                }).catch(e => console.warn('Push diff error:', e));
+            }
+            if (res && res.pickup_alert && type !== 'ridicare_seif') {
+                supabaseClient.functions.invoke('send-notification', {
+                    body: {
+                        targetRole: 'admin',
+                        title: `💰 Seif de ridicat — ${getLocatieLabel(loc)}`,
+                        body: `Soldul din SEIF a ajuns la ${fmtLeiCash(res.seif_balance)} lei (prag ${res.pickup_threshold} lei).`
+                    }
+                }).catch(e => console.warn('Push pickup threshold error:', e));
+            }
+            if (type === 'ridicare_seif') {
+                supabaseClient.functions.invoke('send-notification', {
+                    body: {
+                        targetRole: 'staff',
+                        targetLocation: loc,
+                        title: `🤝 Confirmă ridicarea din SEIF`,
+                        body: `${currentUser.nume} a ridicat ${fmtLeiCash(amount)} lei din SEIF (${category}). Intră în tab-ul Numerar și confirmă suma.`
+                    }
+                }).catch(e => console.warn('Push staff pickup error:', e));
+            }
+
+            closeCashActionModal();
+            await refreshCashSummaryAndBadges();
+            const scrNum = document.getElementById('screen-numerar');
+            if (scrNum && scrNum.classList.contains('active')) await loadBaristaCashScreen();
+            const admNum = document.getElementById('admin-sec-numerar-admin');
+            if (admNum && !admNum.classList.contains('hidden')) await loadAdminCashDashboard();
+
+            if (type === 'numarare' && res && Number(res.diff || 0) !== 0) {
+                alert(`✓ Numărare salvată!\nAtenție: diferență de ${Number(res.diff) > 0 ? '+' : ''}${fmtLeiCash(res.diff)} lei față de soldul teoretic.`);
+            }
+        } catch (err) {
+            console.error('Cash save error:', err);
+            alert('Eroare la salvare numerar: ' + (err.message || err));
+        } finally {
+            if (btn) { btn.disabled = false; btn.textContent = 'Confirmă & Salvează'; }
+        }
+    }
+
+    async function confirmCashPickupUI(movementId) {
+        if (!currentUser) return;
+        if (!confirm('Confirmi că suma ridicată din seif este corectă?')) return;
+        const { error } = await supabaseClient.rpc('confirm_cash_pickup', {
+            p_user_id: currentUser.id,
+            p_pin: currentUser.pin,
+            p_movement_id: movementId
+        });
+        if (error) {
+            return alert('Eroare la confirmare: ' + error.message);
+        }
+        await refreshCashSummaryAndBadges();
+        await loadBaristaCashScreen();
+        alert('✅ Ridicare confirmată!');
+    }
+
+    // --- ADMIN NUMERAR LIVE DASHBOARD ---
+
+    function openCashAdminFromPuls() {
+        switchScreen('admin', document.createElement('div'));
+        const btn = document.querySelector('#admin-dashboard .admin-menu-btn[onclick*="numerar-admin"]');
+        switchAdminSection('numerar-admin', btn);
+    }
+
+    async function loadPulsCashMiniCard() {
+        const totalEl = document.getElementById('puls-cash-mini-total');
+        const subEl = document.getElementById('puls-cash-mini-sub');
+        if (!totalEl || !subEl) return;
+
+        const { data, error } = await supabaseClient.from('v_cash_admin_summary').select('*');
+        if (error || !data) {
+            subEl.textContent = 'Rulează migrația 01_cash_module.sql';
+            return;
+        }
+        cashSummaryCache = data;
+        const totSeif = data.reduce((s, r) => s + Number(r.seif_balance || 0), 0);
+        const totCasa = data.reduce((s, r) => s + Number(r.casa_balance || 0), 0);
+        const unconf = data.reduce((s, r) => s + (r.unconfirmed_pickups || 0), 0);
+        totalEl.textContent = `${fmtLeiCash(totSeif + totCasa)} lei`;
+        subEl.textContent = `Seif: ${fmtLeiCash(totSeif)} lei · Casă: ${fmtLeiCash(totCasa)} lei${unconf > 0 ? ` · ⚠️ ${unconf} neconfirmate` : ''}`;
+    }
+
+    async function loadAdminCashDashboard() {
+        await fetchAngajati();
+        const loader = document.getElementById('admin-cash-loader');
+        const tbody = document.getElementById('admin-cash-summary-tbody');
+        if (loader) loader.classList.remove('hidden');
+
+        // Populare filtru angajați o singură dată
+        const userSel = document.getElementById('admin-cash-filter-user');
+        if (userSel && userSel.options.length <= 1) {
+            userSel.innerHTML = '<option value="Toate">Toți angajații</option>' +
+                (allAngajati || []).map(a => `<option value="${a.id}">${escapeHtml(a.nume)}</option>`).join('');
+        }
+
+        const { data, error } = await supabaseClient.from('v_cash_admin_summary').select('*');
+        if (loader) loader.classList.add('hidden');
+
+        if (error) {
+            if (tbody) tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px; color:#b91c1c;">⚠️ Rulează migrația <b>supabase/migrations/01_cash_module.sql</b> în Supabase SQL Editor.</td></tr>`;
+            return;
+        }
+
+        const rows = data || [];
+        cashSummaryCache = rows;
+        cashLocationsCache = rows;
+
+        const totSeif = rows.reduce((s, r) => s + Number(r.seif_balance || 0), 0);
+        const totCasa = rows.reduce((s, r) => s + Number(r.casa_balance || 0), 0);
+        document.getElementById('admin-cash-total-val').textContent = `${fmtLeiCash(totSeif + totCasa)} lei`;
+        document.getElementById('admin-cash-seif-total').textContent = `${fmtLeiCash(totSeif)} lei`;
+        document.getElementById('admin-cash-casa-total').textContent = `${fmtLeiCash(totCasa)} lei`;
+
+        const now = new Date();
+        const isSun = now.getDay() === 0;
+        const curMin = now.getHours() * 60 + now.getMinutes();
+
+        if (tbody) {
+            tbody.innerHTML = rows.map(r => {
+                const closeStr = isSun ? (r.close_hour_sun || '17:00:00') : (r.close_hour_mon_sat || '16:30:00');
+                const [ch, cm] = closeStr.split(':').map(Number);
+                const closePlus30 = ch * 60 + cm + 30;
+                const missedCountToday = !r.counted_today && curMin > closePlus30;
+
+                const lastCountAt = [r.seif_last_count_at, r.casa_last_count_at].filter(Boolean).sort().reverse()[0] || null;
+                const lastCountBy = lastCountAt === r.seif_last_count_at ? r.seif_last_count_by : r.casa_last_count_by;
+
+                const badges = [];
+                const sd = Number(r.seif_last_diff || 0);
+                const cd = Number(r.casa_last_diff || 0);
+                if (sd !== 0) badges.push(`<span class="cash-diff-badge bad" style="margin:0;">Seif ${sd > 0 ? '+' : ''}${fmtLeiCash(sd)}</span>`);
+                if (cd !== 0) badges.push(`<span class="cash-diff-badge bad" style="margin:0;">Casă ${cd > 0 ? '+' : ''}${fmtLeiCash(cd)}</span>`);
+                if ((r.unconfirmed_pickups || 0) > 0) badges.push(`<span style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:900;">⏳ ${r.unconfirmed_pickups} ridicare neconf.</span>`);
+                if (Number(r.seif_balance || 0) >= Number(r.safe_pickup_threshold || 1000)) badges.push(`<span style="background:#fff7ed; color:#c2410c; border:1px solid #fb923c; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:900;">💰 Seif > ${fmtLeiCash(r.safe_pickup_threshold)}</span>`);
+                if (missedCountToday) badges.push(`<span class="cash-diff-badge bad" style="margin:0;">⏰ Nenumărat azi</span>`);
+                if (badges.length === 0) badges.push(`<span class="cash-diff-badge ok" style="margin:0;">✓ OK</span>`);
+
+                return `<tr>
+                    <td><strong>${escapeHtml(r.label)}</strong></td>
+                    <td style="font-weight:900; color:#5b21b6;">${fmtLeiCash(r.seif_balance)} lei</td>
+                    <td style="font-weight:900; color:#92400e;">${fmtLeiCash(r.casa_balance)} lei</td>
+                    <td style="font-weight:900; color:var(--black-night);">${fmtLeiCash(r.total_balance)} lei</td>
+                    <td style="font-size:11px; color:#475569;">${lastCountAt ? `${fmtCashTime(lastCountAt)}<br><b>${escapeHtml(lastCountBy || '?')}</b>` : '—'}</td>
+                    <td style="color:#15803d; font-weight:800;">+${fmtLeiCash(r.incasat_azi)}</td>
+                    <td style="color:#b91c1c; font-weight:800;">-${fmtLeiCash(r.iesiri_azi)}</td>
+                    <td style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">${badges.join('')}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // Randare editor praguri alerte
+        const thEl = document.getElementById('admin-cash-thresholds-list');
+        if (thEl) {
+            thEl.innerHTML = rows.map(r => `
+                <div style="display:grid; grid-template-columns:1.2fr 1fr 1fr auto; gap:6px; align-items:center; background:#f8fafc; padding:8px; border-radius:9px; font-size:12px;">
+                    <strong>${escapeHtml(r.short_label)}</strong>
+                    <div><small style="color:#64748b;">Prag dif. (lei)</small><input type="number" step="1" id="th-diff-${r.location_id}" value="${r.cash_diff_threshold}" style="margin:2px 0 0 0; padding:5px; font-size:12px;"></div>
+                    <div><small style="color:#64748b;">Prag seif (lei)</small><input type="number" step="50" id="th-pick-${r.location_id}" value="${r.safe_pickup_threshold}" style="margin:2px 0 0 0; padding:5px; font-size:12px;"></div>
+                    <button type="button" onclick="saveLocationCashThreshold('${r.location_id}')" style="width:auto; margin:14px 0 0 0; padding:6px 10px; font-size:11px; background:var(--black-night); color:var(--yellow-coffee); border-radius:7px;">Salvează</button>
+                </div>
+            `).join('');
+        }
+
+        await loadAdminCashTimeline();
+    }
+
+    async function saveLocationCashThreshold(locId) {
+        if (!currentUser) return;
+        const diffVal = parseFloat(document.getElementById(`th-diff-${locId}`)?.value || 20);
+        const pickVal = parseFloat(document.getElementById(`th-pick-${locId}`)?.value || 1000);
+        const { error } = await supabaseClient.rpc('update_location_cash_thresholds', {
+            p_user_id: currentUser.id,
+            p_pin: currentUser.pin,
+            p_location_id: locId,
+            p_diff_threshold: diffVal,
+            p_pickup_threshold: pickVal
+        });
+        if (error) alert('Eroare la salvare praguri: ' + error.message);
+        else {
+            alert(`✓ Praguri salvate pentru ${getLocatieLabel(locId)}!`);
+            await loadAdminCashDashboard();
+        }
+    }
+
+    async function loadAdminCashTimeline() {
+        const listEl = document.getElementById('admin-cash-timeline-list');
+        if (!listEl) return;
+        listEl.innerHTML = '<div class="loader">Se încarcă istoricul...</div>';
+
+        const loc = document.getElementById('admin-cash-filter-loc')?.value || 'Toate';
+        const type = document.getElementById('admin-cash-filter-type')?.value || 'Toate';
+        const fromDate = document.getElementById('admin-cash-filter-from')?.value || '';
+        const toDate = document.getElementById('admin-cash-filter-to')?.value || '';
+        const userId = document.getElementById('admin-cash-filter-user')?.value || 'Toate';
+
+        let query = supabaseClient.from('cash_movements').select('*').order('created_at', { ascending: false }).limit(200);
+        if (loc !== 'Toate') query = query.eq('location_id', loc);
+        if (type !== 'Toate') query = query.eq('type', type);
+        if (userId !== 'Toate') query = query.eq('created_by', userId);
+        if (fromDate) query = query.gte('created_at', `${fromDate}T00:00:00`);
+        if (toDate) query = query.lte('created_at', `${toDate}T23:59:59`);
+
+        const { data, error } = await query;
+        if (error) {
+            listEl.innerHTML = `<p style="color:#b91c1c; text-align:center;">Eroare: ${error.message}</p>`;
+            return;
+        }
+
+        cashAdminTimelineRows = data || [];
+        const empNameMap = {};
+        (allAngajati || []).forEach(a => { empNameMap[a.id] = a.nume; });
+
+        if (cashAdminTimelineRows.length === 0) {
+            listEl.innerHTML = '<p style="text-align:center; color:var(--gray-text); font-size:13px; padding:16px;">Nicio mișcare pentru filtrele alese.</p>';
+            return;
+        }
+
+        listEl.innerHTML = cashAdminTimelineRows.map(m => renderCashMovementCardHTML(m, empNameMap, true)).join('');
+    }
+
+    function exportCashTimelineCSV() {
+        if (!cashAdminTimelineRows || cashAdminTimelineRows.length === 0) {
+            return alert('Nu există mișcări de exportat.');
+        }
+        const empNameMap = {};
+        (allAngajati || []).forEach(a => { empNameMap[a.id] = a.nume; });
+
+        const header = ['Data_Ora', 'Locatie', 'Pocket', 'Tip', 'Suma', 'Semn_Suma', 'Diferenta', 'Categorie_Scop', 'Nota', 'Operator', 'Confirmat_De', 'Confirmat_La'];
+        const csvRows = [header.join(',')];
+        cashAdminTimelineRows.forEach(m => {
+            const cols = [
+                new Date(m.created_at).toLocaleString('ro-RO'),
+                m.location_id,
+                m.pocket,
+                m.type,
+                m.amount,
+                m.signed_amount,
+                m.diff !== null && m.diff !== undefined ? m.diff : '',
+                m.category || '',
+                (m.note || '').replace(/"/g, '""'),
+                empNameMap[m.created_by] || m.created_by,
+                m.confirmed_by ? (empNameMap[m.confirmed_by] || m.confirmed_by) : '',
+                m.confirmed_at ? new Date(m.confirmed_at).toLocaleString('ro-RO') : ''
+            ].map(v => `"${v}"`);
+            csvRows.push(cols.join(','));
+        });
+
+        const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rewind-numerar-${toLocalIsoDate(new Date())}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function checkCashClosingReminders() {
+        if (!currentUser || !cashSummaryCache || cashSummaryCache.length === 0) return;
+        const now = new Date();
+        const todayIso = toLocalIsoDate(now);
+        const isSun = now.getDay() === 0;
+        const curMin = now.getHours() * 60 + now.getMinutes();
+
+        // 1. Memento baristă cu 30 min înainte de închidere până la +30 min după închidere
+        const myLoc = normalizeLocatieCode(currentLocation || localStorage.getItem('rewind_location') || currentUser.locatie_implicita);
+        const myRow = cashSummaryCache.find(r => r.location_id === myLoc);
+        const banner = document.getElementById('cash-closing-reminder');
+        if (myRow && banner) {
+            const closeStr = isSun ? (myRow.close_hour_sun || '17:00:00') : (myRow.close_hour_mon_sat || '16:30:00');
+            const [ch, cm] = closeStr.split(':').map(Number);
+            const closeMin = ch * 60 + cm;
+            const shouldRemind = !myRow.counted_today && curMin >= (closeMin - 30);
+            banner.classList.toggle('hidden', !shouldRemind);
+
+            if (shouldRemind && 'Notification' in window && Notification.permission === 'granted') {
+                const key = `rewind_cash_rem_${todayIso}_${myLoc}`;
+                if (!localStorage.getItem(key)) {
+                    localStorage.setItem(key, '1');
+                    try { new Notification('🔔 Numerar REWIND', { body: `Numără seiful și casa la ${myRow.label} înainte să pleci!` }); } catch {}
+                }
+            }
+        }
+
+        // 2. Alertă push către admini dacă o locație nu a numărat până la închidere + 30 min (1 dată / zi / locație)
+        if (hasAdminAccess(currentUser)) {
+            cashSummaryCache.forEach(r => {
+                const closeStr = isSun ? (r.close_hour_sun || '17:00:00') : (r.close_hour_mon_sat || '16:30:00');
+                const [ch, cm] = closeStr.split(':').map(Number);
+                const closePlus30 = ch * 60 + cm + 30;
+                if (!r.counted_today && curMin > closePlus30) {
+                    const alertKey = `rewind_cash_miss_push_${todayIso}_${r.location_id}`;
+                    if (!localStorage.getItem(alertKey)) {
+                        localStorage.setItem(alertKey, '1');
+                        supabaseClient.functions.invoke('send-notification', {
+                            body: {
+                                targetRole: 'admin',
+                                title: `⏰ Lipsă numărare numerar — ${r.label}`,
+                                body: `Nu s-a numărat seiful sau casa azi la ${r.label} (ora închiderii + 30 min a trecut).`
+                            }
+                        }).catch(() => {});
+                    }
+                }
+            });
+        }
+    }
 
 </script>
 </body>

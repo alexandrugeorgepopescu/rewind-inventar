@@ -18,12 +18,23 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const { title, body } = await req.json();
+    const { title, body, targetRole, targetLocation, targetUserId } = await req.json();
 
-    // Preluăm toate abonamentele din baza de date
-    const { data: subs, error: fetchError } = await supabase
-      .from('push_abonamente')
-      .select('*');
+    // Preluăm abonamentele din baza de date (cu filtrare opțională pe rol / locație / utilizator)
+    let query = supabase.from('push_abonamente').select('*');
+    if (targetUserId) {
+      query = query.eq('angajat_id', targetUserId);
+    } else if (targetRole === 'staff') {
+      query = query.eq('rol', 'staff');
+      if (targetLocation) {
+        query = query.eq('locatie', targetLocation);
+      }
+    } else if (targetRole === 'admin') {
+      // Compatibil cu abonamentele vechi (unde rol poate fi NULL)
+      query = query.or('rol.eq.admin,rol.is.null');
+    }
+
+    const { data: subs, error: fetchError } = await query;
 
     if (fetchError) {
       throw fetchError;
