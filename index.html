@@ -987,7 +987,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.17')
+          navigator.serviceWorker.register('sw.js?v=8.18')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update();
@@ -999,7 +999,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.17 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v8.18 detectată. Se reîncarcă pagina...');
                                     window.location.reload();
                                 }
                             }
@@ -2818,7 +2818,7 @@
         });
 
         bonusuri.forEach(b => {
-            if (!b.perioada_id || b.recurent) return;
+            if (!b.perioada_id || b.recurent || !parseFloat(b.suma)) return;
             const per = perioadaById[b.perioada_id];
             if (per && per.data_start && per.data_start.length >= 7) {
                 const ym = per.data_start.substring(0, 7);
@@ -4863,7 +4863,7 @@
         const curHour = now.getHours();
         const curMin = now.getMinutes();
         const curTimeMinutes = curHour * 60 + curMin;
-        const closingTimes = { Alexandru: 16 * 60 + 30, Tudor: 16 * 60 + 30, Pacurari: 16 * 60 + 30, Miroslava: 19 * 60 + 30 };
+        const closingTimes = { Alexandru: 16 * 60 + 30, Tudor: 16 * 60 + 30, Pacurari: 16 * 60 + 30, Miroslava: 21 * 60 };
         const missingInventories = [];
 
         locatiiList.forEach(locCode => {
@@ -6703,7 +6703,7 @@
     // ------------------------------------------
 
     const orarLocatii = {
-        'Miroslava': [ {s:'08:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'07:00', e:'19:30'}, {s:'08:00', e:'19:30'} ],
+        'Miroslava': [ {s:'08:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'07:00', e:'21:00'}, {s:'08:00', e:'21:00'} ],
         'Pacurari': [ {s:'08:00', e:'17:00'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'}, {s:'07:00', e:'16:30'} ],
         'Alexandru': [ {s:'08:00', e:'17:00'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'} ],
         'Tudor': [ {s:'08:00', e:'17:00'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'}, {s:'07:30', e:'16:30'} ]
@@ -9320,10 +9320,8 @@
                 : `<span style="display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:900; background:#fef3c7; color:#92400e; border:1px solid #f59e0b;">⏳ Neconfirmat de baristă</span>`;
         }
         if (m.photo_path) {
-            const { data: pubUrlData } = supabaseClient.storage.from('facturi_imagini').getPublicUrl(m.photo_path);
-            if (pubUrlData && pubUrlData.publicUrl) {
-                extraBadges += ` <button type="button" onclick="openCashPhotoLightbox('${pubUrlData.publicUrl}')" style="width:auto; margin:4px 0 0 4px; padding:3px 8px; font-size:10.5px; background:#e0f2fe; color:#0369a1; border-radius:7px; box-shadow:none; display:inline-block;">📷 Vezi bon</button>`;
-            }
+            const safePhotoPath = String(m.photo_path).replace(/'/g, "\\'");
+            extraBadges += ` <button type="button" onclick="openCashPhotoLightbox('${safePhotoPath}')" style="width:auto; margin:4px 0 0 4px; padding:3px 8px; font-size:10.5px; background:#e0f2fe; color:#0369a1; border-radius:7px; box-shadow:none; display:inline-block;">📷 Vezi bon</button>`;
         }
 
         return `<div class="cash-timeline-item ${cls}">
@@ -9344,10 +9342,20 @@
         </div>`;
     }
 
-    function openCashPhotoLightbox(url) {
+    async function openCashPhotoLightbox(photoPath) {
         const overlay = document.getElementById('modal-cash-photo-overlay');
         const img = document.getElementById('modal-cash-photo-img');
-        if (img) img.src = url;
+        if (!photoPath) return;
+        let finalUrl = photoPath;
+        if (!/^https?:\/\//i.test(photoPath)) {
+            const { data, error } = await supabaseClient.storage.from('facturi_imagini').createSignedUrl(photoPath, 3600);
+            if (error || !data?.signedUrl) {
+                alert('Nu am putut încărca poza bonului: ' + (error?.message || 'eroare necunoscută'));
+                return;
+            }
+            finalUrl = data.signedUrl;
+        }
+        if (img) img.src = finalUrl;
         if (overlay) overlay.style.display = 'flex';
     }
 

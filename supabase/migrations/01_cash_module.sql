@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS public.locations (
 INSERT INTO public.locations (id, label, short_label, close_hour_mon_sat, close_hour_sun, cash_diff_threshold, safe_pickup_threshold)
 VALUES
     ('Pacurari',  'Kaufland Păcurari',  'PĂCURARI',     '16:30:00', '17:00:00', 20.00, 1000.00),
-    ('Miroslava', 'Miroslava',          'MIROSLAVA',    '19:30:00', '19:30:00', 20.00, 1000.00),
+    ('Miroslava', 'Miroslava',          'MIROSLAVA',    '21:00:00', '21:00:00', 20.00, 1000.00),
     ('Alexandru', 'Kaufland Alexandru', 'K. ALEXANDRU', '16:30:00', '17:00:00', 20.00, 1000.00),
     ('Tudor',     'Kaufland Tudor',     'K. TUDOR',     '16:30:00', '17:00:00', 20.00, 1000.00)
 ON CONFLICT (id) DO UPDATE SET

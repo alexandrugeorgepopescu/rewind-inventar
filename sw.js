@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rewind-stoc-v8.17';
+const CACHE_NAME = 'rewind-stoc-v8.18';
 const urlsToCache = [
   './',
   './index.html',
