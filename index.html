@@ -1254,6 +1254,100 @@
         .admin-menu-btn .ic { color: var(--uv); font-size: 18px; } .admin-menu-btn.active .ic { color: #fff; }
         #admin-sec-dashboard-owner h4 { text-transform: none !important; letter-spacing: 0 !important; font-size: 17px !important; font-weight: 800 !important; }
         table tr[style*="background:#f3e8ff"], table tr[style*="background:#f3e8ff"] td { background: var(--uv-soft) !important; border-color: var(--uv-line) !important; }
+
+        /* ==========================================================
+           v10: Azi, Comenzi, Bani, numărare rapidă
+           ========================================================== */
+        .azi-sub { font-size: 14px; color: var(--muted); font-weight: 500; }
+        #azi-sub { margin: -10px 0 12px; }
+        .azi-h { font-size: 16px; font-weight: 800; margin: 20px 0 8px; }
+        .card-r { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 13px 14px; margin-bottom: 10px; width: 100%; text-align: left; color: var(--ink); font: inherit; }
+        button.card-r { margin-top: 0; cursor: pointer; }
+        .card-r .ico { width: 42px; height: 42px; border-radius: 50%; background: var(--uv-soft); color: var(--uv); display: flex; align-items: center; justify-content: center; font-size: 20px; flex: none; }
+        .card-r .ico.ok { background: #D6EFDF; color: #1F7A45; }
+        .card-r .ico.w { background: #FFF0CC; color: #8A6100; }
+        .card-r .ico.r { background: #FCE1E0; color: #B3261E; }
+        .card-r .ico.f { background: var(--uv); color: #fff; }
+        .card-r .tx { flex: 1; min-width: 0; }
+        .card-r .tx b { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; }
+        .card-r .tx span { display: block; font-size: 13.5px; font-weight: 500; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+        .card-r > .ic { color: var(--muted); font-size: 19px; }
+        .card-r.gata .tx b { color: var(--muted); font-weight: 700; }
+        .card-r.gata > .ic { color: #1F7A45; }
+        .card-r.neagra { background: #1D1B22; border-color: #1D1B22; color: #FBE485; }
+        .card-r.neagra .tx span { color: #FBE485; opacity: .8; }
+        .card-r.neagra .ico { background: rgba(251,228,133,.16); color: #FBE485; }
+        .btn-mic { width: auto; flex: none; margin: 0; padding: 11px 14px; font-size: 14px; border-radius: 13px; min-height: 44px; }
+        .btn-mic.gol { background: var(--card); color: var(--ink); border: 1px solid #CFCBC4; }
+        .buton-mare { min-height: 56px; font-size: 17px; font-weight: 800; border-radius: 16px; margin-top: 16px; }
+        .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .loc-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 13px 14px; text-align: left; margin: 0; color: var(--ink); font: inherit; }
+        .loc-card b { display: flex; align-items: center; font-size: 15px; font-weight: 800; }
+        .loc-card span.r { display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 3px; line-height: 1.35; }
+        .loc-card span.r.rau { color: #B3261E; font-weight: 700; }
+        .gol-text { text-align: center; color: var(--muted); font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 10px; }
+
+        /* Numărarea de seară */
+        .stoc-filtre { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+        .stoc-filtre button { margin: 0; padding: 10px; min-height: 44px; font-size: 14px; background: var(--card); color: var(--ink); border: 1px solid #CFCBC4; }
+        .stoc-filtre button[aria-pressed="true"] { background: var(--uv); color: #fff; border-color: var(--uv); }
+        .accordion-header .nr { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: auto; margin-right: 8px; }
+        .accordion-header .nr.plin { color: #1F7A45; }
+        .product-row.v10 { grid-template-columns: minmax(0, 1fr) 46px 76px 70px; gap: 7px; padding: 9px 12px; }
+        .product-row.v10 .product-name small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+        .product-row.v10 input { min-height: 46px; padding: 8px 2px; }
+        .product-row.v10 .lafel { width: 46px; min-height: 46px; margin: 0; padding: 0; background: var(--uv-soft); color: var(--uv); font-size: 19px; border-radius: 13px; }
+        .product-row.v10.numarat .lafel { background: #D6EFDF; color: #1F7A45; }
+        .product-row.v10 .in-nec { border-style: dashed; font-size: 15px; }
+        .restul { width: calc(100% - 24px); margin: 10px 12px 12px; padding: 11px; min-height: 46px; font-size: 14px; background: var(--card); color: var(--uv); border: 1px solid var(--uv-line); }
+        .cap-coloane { display: grid; grid-template-columns: minmax(0, 1fr) 46px 76px 70px; gap: 7px; padding: 8px 12px 4px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
+        .cap-coloane span:first-child { text-align: left; }
+        #stoc-ramase { background: #FFF8E6; border: 1px solid #EBCB79; border-radius: 16px; padding: 14px; margin-top: 14px; font-size: 14.5px; line-height: 1.45; }
+        #stoc-ramase div { display: flex; gap: 8px; margin-top: 10px; }
+        #stoc-ramase button { margin: 0; font-size: 14px; padding: 12px 8px; }
+
+        #inventar-container .accordion-content.open { animation: none; }
+        #modal-puls-detalii button[onclick*="closePulsDetailModal"] { width: 44px !important; height: 44px !important; margin: 0; padding: 0; color: var(--uv-dark); background: var(--uv-soft) !important; flex: none; }
+
+        /* Comenzi */
+        .cmd-linie { display: flex; align-items: flex-start; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; flex-wrap: wrap; }
+        .cmd-linie .nume { flex: 1 1 100%; display: flex; justify-content: space-between; gap: 8px; font-size: 15.5px; font-weight: 800; }
+        .cmd-loc { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr) 84px; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+        .cmd-loc small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+        .cmd-loc input { margin: 0; padding: 9px 4px; min-height: 44px; text-align: center; font-weight: 800; font-size: 16px; }
+        .cmd-zile { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin: 4px 0 12px; }
+        .cmd-zile input { width: 64px; margin: 0; padding: 8px; text-align: center; font-weight: 800; }
+
+        /* Foaia de jos */
+        .foaie { display: none; position: fixed; inset: 0; z-index: 1130; background: rgba(29,27,34,.55); align-items: flex-end; justify-content: center; }
+        .foaie.deschisa { display: flex; }
+        .foaie-card { background: #fff; width: 100%; max-width: 520px; max-height: 94vh; max-height: 94dvh; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+        .foaie-cap { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+        .foaie-cap h3 { font-size: 21px; font-weight: 800; margin: 0; }
+        .foaie-x { width: 44px; height: 44px; padding: 0; margin: 0; border-radius: 50%; background: var(--uv-soft); color: var(--uv-dark); flex: none; }
+        .et { display: block; font-size: 14.5px; font-weight: 800; margin: 16px 0 6px; }
+        .trei { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+        .trei button { margin: 0; padding: 10px 4px; min-height: 48px; font-size: 14px; background: var(--card); color: var(--ink); border: 1px solid #CFCBC4; }
+        .trei button[aria-pressed="true"] { background: var(--uv); color: #fff; border-color: var(--uv); }
+        .poza-btn { display: block; text-align: center; padding: 14px; border: 2px dashed #A79BC9; border-radius: 14px; font-weight: 700; font-size: 15px; color: var(--uv-dark); cursor: pointer; }
+        .poza-btn.ok { border: 2px solid #1F7A45; color: #1F7A45; background: #EFF8F2; }
+        .poza-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+        /* Bani */
+        .bani-tab { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+        .bani-tab th { font-size: 12.5px; font-weight: 700; color: var(--muted); text-align: right; padding: 9px 10px; background: var(--uv-soft); }
+        .bani-tab td { text-align: right; padding: 10px; border-top: 1px solid var(--line); font-weight: 700; font-variant-numeric: tabular-nums; }
+        .bani-tab th:first-child, .bani-tab td:first-child { text-align: left; }
+        .bare { display: flex; align-items: flex-end; gap: 4px; height: 130px; margin: 6px 0 4px; }
+        .bare > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; }
+        .bare i { display: block; background: var(--uv); border-radius: 5px 5px 0 0; min-height: 2px; }
+        .grup-taburi { display: flex; gap: 8px; margin-bottom: 14px; }
+        .grup-taburi button { flex: 1; margin: 0; padding: 10px 6px; min-height: 46px; font-size: 14px; background: var(--card); color: var(--ink); border: 1px solid #CFCBC4; position: relative; }
+        .grup-taburi button[aria-pressed="true"] { background: var(--uv); color: #fff; border-color: var(--uv); }
+        .inapoi { width: auto; margin: 0 0 10px; padding: 8px 12px 8px 4px; min-height: 40px; background: none; color: var(--uv); font-size: 15px; font-weight: 700; }
+        #admin-dashboard.in-grup .admin-grid-menu, #screen-centralizator.in-grup .meniu-raport { display: none !important; }
+        #app-toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 1160; background: #1D1B22; color: #fff; padding: 13px 18px; border-radius: 14px; font-size: 14.5px; font-weight: 700; width: max-content; max-width: 88vw; text-align: center; }
+        #app-toast.arata { opacity: 1; transform: translate(-50%, 0); }
     </style>
 
 
@@ -1262,7 +1356,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=9.0')
+          navigator.serviceWorker.register('sw.js?v=10.0')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update().catch(() => {});
@@ -1274,10 +1368,10 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v9.0 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v10.0 detectată. Se reîncarcă pagina...');
                                     const reincarca = () => {
                                         const fundal = document.getElementById('modal-cash-overlay');
-                                        if (fundal && fundal.style.display === 'block') setTimeout(reincarca, 3000); // lăsăm formularul de numerar să se termine
+                                        if ((fundal && fundal.style.display === 'block') || document.querySelector('.foaie.deschisa')) setTimeout(reincarca, 3000); // lăsăm formularul de numerar să se termine
                                         else window.location.reload();
                                     };
                                     reincarca();
@@ -1320,7 +1414,7 @@
 
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M4.929 4.929 19.07 19.071" /></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol><symbol id="i-calendar-off" viewBox="0 0 24 24"><path d="M16 2v3" /><path d="m2 2 20 20" /><path d="M21 9h-5.5" /><path d="M3 9h6" /><path d="M3.586 3.586A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.414-.586" /><path d="M8.656 3H19a2 2 0 0 1 2 2v10.344" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /><path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /><path d="M9 3v18" /><rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-tree-palm" viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol><symbol id="i-vault" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /><path d="m7.9 7.9 2.7 2.7" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /><path d="m13.4 10.6 2.7-2.7" /><circle cx="7.5" cy="16.5" r=".5" fill="currentColor" /><path d="m7.9 16.1 2.7-2.7" /><circle cx="16.5" cy="16.5" r=".5" fill="currentColor" /><path d="m13.4 13.4 2.7 2.7" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M4.929 4.929 19.07 19.071" /></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol><symbol id="i-calendar-off" viewBox="0 0 24 24"><path d="M16 2v3" /><path d="m2 2 20 20" /><path d="M21 9h-5.5" /><path d="M3 9h6" /><path d="M3.586 3.586A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.414-.586" /><path d="M8.656 3H19a2 2 0 0 1 2 2v10.344" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></symbol><symbol id="i-equal" viewBox="0 0 24 24"><line x1="5" x2="19" y1="9" y2="9" /><line x1="5" x2="19" y1="15" y2="15" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /><path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /><path d="M9 3v18" /><rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-tree-palm" viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-vault" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /><path d="m7.9 7.9 2.7 2.7" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /><path d="m13.4 10.6 2.7-2.7" /><circle cx="7.5" cy="16.5" r=".5" fill="currentColor" /><path d="m7.9 16.1 2.7-2.7" /><circle cx="16.5" cy="16.5" r=".5" fill="currentColor" /><path d="m13.4 13.4 2.7 2.7" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></defs></svg>
 
 <header>
     <div class="header-content">
@@ -1339,6 +1433,32 @@
         <button id="btn-login" class="btn btn-primary" style="width: 100%;">Intră în cont</button>
         <div id="login-error" style="color: red; margin-top: 15px; display: none;">PIN incorect sau utilizator inexistent!</div>
         <button id="btn-install-pwa" class="btn-secondary hidden" onclick="installPWA()" style="width: 100%; margin-top: 15px; display: none;"> Descarcă Aplicația</button>
+    </div>
+
+    <!-- ECRAN: AZI -->
+    <div id="screen-azi" class="screen">
+        <h3 class="screen-header-title">Azi</h3>
+        <p id="azi-sub" class="azi-sub"></p>
+        <select id="azi-locatie" class="hidden" onchange="schimbaLocatia(this.value)">
+            <option value="" disabled selected>Alege locația...</option>
+            <option value="Miroslava">Miroslava</option>
+            <option value="Pacurari">Kaufland Păcurari</option>
+            <option value="Alexandru">Kaufland Alexandru</option>
+            <option value="Tudor">Kaufland Tudor</option>
+        </select>
+        <div id="azi-continut"><div class="loader">Se pregătește ziua...</div></div>
+    </div>
+
+    <!-- ECRAN: COMENZI (admin) -->
+    <div id="screen-comenzi" class="screen">
+        <h3 class="screen-header-title">Comenzi</h3>
+        <div id="comenzi-continut"><div class="loader">Se calculează necesarul...</div></div>
+    </div>
+
+    <!-- ECRAN: MAI MULT (admin) -->
+    <div id="screen-mai" class="screen">
+        <h3 class="screen-header-title">Mai mult</h3>
+        <div id="mai-continut"></div>
     </div>
 
     <div id="screen-inventar" class="screen">
@@ -1361,11 +1481,15 @@
             </div>
         </div>
 
+        <div class="stoc-filtre">
+            <button type="button" id="stoc-f-toate" aria-pressed="true" onclick="filtreazaStoc(false)">Toate</button>
+            <button type="button" id="stoc-f-ramase" aria-pressed="false" onclick="filtreazaStoc(true)">Rămase</button>
+        </div>
         <div id="inventar-loader" class="loader">Se încarcă produsele...</div>
         <div id="inventar-container"></div>
         
-        <br>
-        <button id="btn-finalizare" class="hidden">Finalizează Inventarul</button>
+        <div id="stoc-ramase" class="hidden"></div>
+        <button id="btn-finalizare" class="hidden buton-mare">Trimite stocul de azi</button>
     </div>
 
     
@@ -1381,7 +1505,8 @@
             <div id="monor-stoc-list"></div>
         </div>
 
-        <div style="display:flex; gap:6px; margin-bottom:15px; flex-wrap:wrap;">
+        <div id="raport-cap"></div>
+        <div class="meniu-raport" style="display:flex; gap:6px; margin-bottom:15px; flex-wrap:wrap;">
             <button id="btn-genereaza-raport" style="margin:0; flex:1; min-width:80px; font-size:12px;">Generează Live</button>
             <button id="btn-istoric-sesiuni" class="btn-secondary" style="margin:0; flex:1; min-width:80px; font-size:12px;">Istoric Salvate</button>
             <button id="btn-centralizator-facturi" class="btn-secondary" style="margin:0; flex:1; min-width:80px; font-size:12px;">Facturi</button>
@@ -1503,6 +1628,7 @@
         <h3 class="screen-header-title" style="text-align: center;">Admin</h3>
         
         <div id="admin-dashboard">
+            <div id="admin-cap"></div>
             <div class="admin-grid-menu">
                 <div class="admin-menu-btn active" onclick="switchAdminSection('produse', this)"><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg>Produse</div>
                 <div class="admin-menu-btn" onclick="switchAdminSection('program', this)"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Program</div>
@@ -1516,6 +1642,9 @@
             
 
             <!-- SECTIUNE: PRODUSE -->
+            <!-- SECTIUNE: ÎNCASĂRI -->
+            <div id="admin-sec-incasari" class="hidden"></div>
+
             <div id="admin-sec-produse">
                 <button class="btn-secondary" onclick="openAddProduct()">+ Adaugă Produs Nou</button>
             <div id="admin-add-form" class="hidden admin-product" style="border: 2px solid var(--yellow-coffee);">
@@ -2284,6 +2413,7 @@
 
     <!-- ECRAN GHID -->
     <div id="screen-ghid" class="screen">
+        <button type="button" class="inapoi" onclick="mergiLa('azi')"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg> Azi</button>
         <h3 class="screen-header-title">Ghid</h3>
         
         <!-- Toggle Chips: Proceduri / Notițe / Rețetar -->
@@ -2361,34 +2491,21 @@
 </div>
 
 <!-- Bottom Navigation -->
-<div class="bottom-nav" id="main-bottom-nav" style="display: none;">
-    <div class="nav-item" onclick="switchScreen('inventar', this)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-        <span>Stoc</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('numerar', this)" style="position:relative;">
-        <span id="badge-nav-numerar" class="concediu-badge-count hidden" style="position:absolute; top:2px; right:calc(50% - 20px); min-width:15px; height:15px; font-size:9.5px; background:#f59e0b;">!</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
-        <span>Numerar</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('program', this)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <span>Program</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('ghid', this)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"></path></svg>
-        <span>Ghid</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('centralizator', this)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-        <span>Raport</span>
-    </div>
-    <div class="nav-item" onclick="switchScreen('cont', this)" style="position:relative;">
-        <span id="badge-nav-cont-concedii" class="concediu-badge-count hidden" style="position:absolute; top:2px; right:calc(50% - 22px); min-width:16px; height:16px; font-size:10px;">0</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        <span>Cont</span>
+<div class="bottom-nav" id="main-bottom-nav" style="display: none;"></div>
+
+<!-- Foaie: A venit marfa -->
+<div id="modal-marfa" class="foaie" role="dialog" aria-modal="true" aria-labelledby="marfa-titlu">
+    <div class="foaie-card">
+        <div class="foaie-cap">
+            <div><h3 id="marfa-titlu">A venit marfa</h3><div id="marfa-loc" class="azi-sub"></div></div>
+            <button type="button" class="foaie-x" onclick="inchideMarfa()" aria-label="Închide"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div id="marfa-corp"></div>
+        <div id="marfa-msg" class="cash-inline-err hidden" role="alert"></div>
+        <button type="button" id="btn-marfa-salveaza" class="buton-mare" onclick="salveazaMarfa()">Am primit marfa</button>
     </div>
 </div>
+<div id="app-toast" role="status"></div>
 
 <!-- ==========================================
      MODALE NUMERAR SIMPLIFICAT + ADMIN
@@ -2467,23 +2584,29 @@
         <h3 id="cash-close-title" style="margin:0; font-size:18px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> Închid ziua</h3>
         <button type="button" onclick="closeAllCashModals()" style="width:32px; height:32px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p id="cash-close-sub" style="font-size:12px; color:#64748b; margin:0 0 12px 0; line-height:1.4;">Trece cele 3 sume de la finalul turei.</p>
+    <p id="cash-close-sub" style="font-size:12px; color:#64748b; margin:0 0 12px 0; line-height:1.4;">Totalul de pe Z și cele 3 sume de numerar.</p>
 
     <div id="cash-close-err" class="cash-inline-err hidden"></div>
 
+    <div id="cash-close-total-wrap" style="margin-bottom:12px;">
+        <label for="cash-close-total" style="display:block; font-size:12.5px; font-weight:900; color:var(--black-night); margin-bottom:2px;">1. Total de pe raportul Z (lei) *</label>
+        <div style="font-size:12px; color:#5F5B68; margin-bottom:4px;">Tot ce s-a vândut azi, numerar + card.</div>
+        <input type="text" inputmode="decimal" id="cash-close-total" oninput="hideCashCloseDiffWarn()" placeholder="Ex: 2.100" style="margin:0; padding:12px; font-size:20px; font-weight:900; text-align:center;">
+    </div>
+
     <div style="margin-bottom:12px;">
-        <label style="display:block; font-size:12.5px; font-weight:900; color:var(--black-night); margin-bottom:2px;">1. NUMERAR de pe raportul Z (lei) *</label>
+        <label style="display:block; font-size:12.5px; font-weight:900; color:var(--black-night); margin-bottom:2px;">2. NUMERAR de pe raportul Z (lei) *</label>
         <div style="font-size:11px; color:#64748b; margin-bottom:4px;">Doar linia NUMERAR, fără card.</div>
         <input type="text" inputmode="decimal" id="cash-close-z" oninput="hideCashCloseDiffWarn()" placeholder="Ex: 900" style="margin:0; padding:12px; font-size:20px; font-weight:900; text-align:center;">
     </div>
 
     <div style="margin-bottom:12px;">
-        <label style="display:block; font-size:12.5px; font-weight:900; color:var(--black-night); margin-bottom:4px;">2. Cât pui acum în seif (lei) *</label>
+        <label style="display:block; font-size:12.5px; font-weight:900; color:var(--black-night); margin-bottom:4px;">3. Cât pui acum în seif (lei) *</label>
         <input type="text" inputmode="decimal" id="cash-close-tosafe" oninput="hideCashCloseDiffWarn()" placeholder="Ex: 800" style="margin:0; padding:12px; font-size:20px; font-weight:900; text-align:center;">
     </div>
 
     <div style="margin-bottom:12px;">
-        <label style="display:block; font-size:12.5px; font-weight:900; color:var(--black-night); margin-bottom:4px;">3. Cât a rămas în casă, numărat (lei) *</label>
+        <label style="display:block; font-size:12.5px; font-weight:900; color:var(--black-night); margin-bottom:4px;">4. Cât a rămas în casă, numărat (lei) *</label>
         <input type="text" inputmode="decimal" id="cash-close-left" oninput="hideCashCloseDiffWarn()" placeholder="Ex: 300" style="margin:0; padding:12px; font-size:20px; font-weight:900; text-align:center;">
     </div>
 
@@ -2691,7 +2814,18 @@
     // Configurare Supabase v2
     const supabaseUrl = 'https://btucmapzyzpnzdswisvq.supabase.co';
     const supabaseKey = 'sb_publishable_qQoPWXFXHlFTqMNnEIJu0A_AvxwtwEZ';
-    const supabaseClient = customElements.get('supabase') ? null : window.supabase.createClient(supabaseUrl, supabaseKey);
+    let sessionToken = localStorage.getItem('rewind_token') || '';
+    let secureMode = false; // devine true când baza de date are funcțiile din 04a
+    const supabaseClient = customElements.get('supabase') ? null : window.supabase.createClient(supabaseUrl, supabaseKey, {
+        global: {
+            // Codul sesiunii însoțește fiecare cerere; baza de date știe astfel cine întreabă (04a_securitate_pregatire.sql)
+            fetch: (url, options = {}) => {
+                const headers = new Headers(options.headers);
+                if (sessionToken) headers.set('x-client-info', `rewind/${sessionToken}`);
+                return fetch(url, { ...options, headers });
+            }
+        }
+    });
 
     // Variabile Globale
     let catalogProduse = [];
@@ -2767,6 +2901,49 @@
         await loadAngajatiSiPorneste();
     });
 
+    // Cu sesiune validă: fișa mea + lista colegilor. Altfel: doar numele, pentru ecranul de autentificare.
+    async function citesteAngajatiLaPornire() {
+        if (sessionToken) {
+            const me = await supabaseClient.rpc('app_me');
+            if (me.error && !eFunctieLipsa(me.error)) return { data: null, error: me.error };
+            if (me.data) {
+                const lista = await supabaseClient.rpc('app_angajati');
+                if (lista.error) return { data: null, error: lista.error };
+                secureMode = true;
+                return { data: lista.data, user: { ...me.data, pin: '' } };
+            }
+            if (!me.error) { // sesiune expirată sau cont dezactivat
+                sessionToken = '';
+                localStorage.removeItem('rewind_token');
+            }
+        }
+        const nume = await supabaseClient.rpc('app_names');
+        if (!nume.error) {
+            secureMode = true;
+            return { data: nume.data };
+        }
+        if (!eFunctieLipsa(nume.error)) return { data: null, error: nume.error };
+        // Baza de date dinainte de 04a
+        return supabaseClient.from('angajati').select('*').order('nume', { ascending: true });
+    }
+
+    function eFunctieLipsa(error) {
+        return error.code === 'PGRST202' || error.code === '42883' || /could not find the function/i.test(error.message || '');
+    }
+
+    async function loginCuSesiune(id, pin) {
+        const { data, error } = await supabaseClient.rpc('app_login', { p_user_id: id, p_pin: pin });
+        if (error) return 'Conexiune slabă. Apasă din nou în câteva secunde.';
+        if (!data.ok) return data.message;
+        sessionToken = data.token;
+        localStorage.setItem('rewind_token', sessionToken);
+        const lista = await supabaseClient.rpc('app_angajati');
+        if (!lista.error) allAngajati = lista.data;
+        catalogReady = Promise.all([fetchCanale(), fetchCatalog()]); // produsele se văd doar după conectare
+        loginSuccess({ ...data.user, pin: '' });
+        return null;
+    }
+
     async function loadAngajatiSiPorneste() {
         const btnLogin = document.getElementById('btn-login');
         const errDiv = document.getElementById('login-error');
@@ -2778,8 +2955,10 @@
         };
         const asteptare = setTimeout(arataReteaSlaba, 2500);
         let rasp;
+        let userConectat = null;
         try {
-            rasp = await supabaseClient.from('angajati').select('*').order('nume', { ascending: true });
+            rasp = await citesteAngajatiLaPornire();
+            userConectat = rasp.user || null;
         } catch (err) {
             rasp = { data: null, error: err };
         }
@@ -2798,7 +2977,8 @@
         }
         btnLogin.disabled = false;
         allAngajati = rasp.data;
-        checkAuth();
+        if (userConectat) loginSuccess(userConectat);
+        else checkAuth();
         if (catalogProduse.length === 0) {
             catalogReady = catalogReady.then(() => catalogProduse.length === 0 ? Promise.all([fetchCanale(), fetchCatalog()]) : null);
         }
@@ -2809,7 +2989,7 @@
 
     function checkAuth() {
         const savedId = localStorage.getItem('rewind_user_id');
-        if (savedId) {
+        if (savedId && !secureMode) {
             const found = allAngajati.find(a => a.id === savedId && a.activ);
             if (found) {
                 loginSuccess(found);
@@ -2835,16 +3015,40 @@
                 selectNume.appendChild(opt);
             }
         });
+        if (savedId && secureMode && allAngajati.some(a => a.id === savedId)) {
+            // Prima deschidere după actualizare: numele e ales deja, rămâne doar PIN-ul, o singură dată
+            selectNume.value = savedId;
+            document.getElementById('login-pin').focus();
+        }
     }
 
     function setupLogin() {
-        document.getElementById('btn-login').addEventListener('click', () => {
+        document.getElementById('login-pin').addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') document.getElementById('btn-login').click();
+        });
+        document.getElementById('btn-login').addEventListener('click', async () => {
             const id = document.getElementById('login-nume').value;
             const pin = document.getElementById('login-pin').value;
             const errDiv = document.getElementById('login-error');
             errDiv.style.display = 'none';
 
             if (!id || !pin) return;
+
+            if (secureMode) {
+                const btn = document.getElementById('btn-login');
+                const text = btn.textContent;
+                btn.disabled = true;
+                btn.textContent = 'Se conectează...';
+                const mesaj = await loginCuSesiune(id, pin);
+                btn.disabled = false;
+                btn.textContent = text;
+                document.getElementById('login-pin').value = '';
+                if (mesaj) {
+                    errDiv.textContent = mesaj;
+                    errDiv.style.display = 'block';
+                }
+                return;
+            }
 
             const found = allAngajati.find(a => a.id === id && a.pin === pin && a.activ);
             if (found) {
@@ -2854,7 +3058,11 @@
             }
         });
 
-        document.getElementById('btn-logout').addEventListener('click', () => {
+        document.getElementById('btn-logout').addEventListener('click', async () => {
+            if (sessionToken) {
+                await Promise.race([supabaseClient.rpc('app_logout'), new Promise(r => setTimeout(r, 2000))]);
+                localStorage.removeItem('rewind_token');
+            }
             localStorage.removeItem('rewind_user_id');
             localStorage.removeItem('rewind_user_nume');
             localStorage.removeItem('rewind_user_tip');
@@ -2900,7 +3108,7 @@
         document.getElementById('main-bottom-nav').style.display = 'flex';
         
         if (hasAdminAccess(user)) {
-            document.getElementById('btn-goto-admin').style.display = 'inline-flex';
+            document.getElementById('btn-goto-admin').style.display = 'none'; // secțiunile de admin sunt în meniul de jos
             const btnConsum = document.getElementById('btn-centralizator-consum');
             if (btnConsum) btnConsum.style.display = 'block';
         } else {
@@ -2909,8 +3117,8 @@
             if (btnConsum) btnConsum.style.display = 'none';
         }
 
-        const navInventar = document.querySelector('.nav-item[onclick*="inventar"]');
-        switchScreen('inventar', navInventar);
+        renderMeniu();
+        switchScreen('azi');
         
         // Load data if location is set
         if (currentLocation) {
@@ -3486,13 +3694,17 @@
         container.innerHTML = html;
     }
 
-    function switchScreen(screenId, navEl) {
+    function switchScreen(screenId, navEl, faraIncarcare = false) {
         updateHeadUser();
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById('screen-' + screenId).classList.add('active');
         
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        if (navEl && navEl.classList) navEl.classList.add('active');
+        updateHeadUser();
+        marcheazaMeniu(screenId);
+        if (screenId === 'azi') renderAzi();
+        if (screenId === 'comenzi' && !faraIncarcare) loadComenzi();
+        if (screenId === 'mai') renderMaiMult();
+        if (screenId === 'inventar' && currentLocation && Object.keys(stocQueue).length === 0) loadInventarData(); // recepțiile și colegele pot schimba stocul între timp
         
         if (screenId === 'facturi') {
             const savedLoc = localStorage.getItem('rewind_location');
@@ -3503,11 +3715,7 @@
             }
         }
         
-        if (screenId === 'inventar' && currentLocation && inventarLoadedLoc && inventarLoadedLoc !== currentLocation) {
-            // Locația a fost schimbată din alt ecran (Numerar)
-            document.getElementById('select-locatie').value = currentLocation;
-            loadInventarData();
-        }
+        if (screenId === 'inventar' && currentLocation) document.getElementById('select-locatie').value = currentLocation;
 
         if (screenId === 'numerar') {
             const locSelect = document.getElementById('cash-select-locatie');
@@ -3659,24 +3867,32 @@
         expCont.classList.remove('hidden');
     }
 
+    // --- NUMĂRAREA DE SEARĂ: toate produsele, cât mai puține atingeri ---
+    let numarateAzi = new Set();       // produsele numărate azi la locația de pe ecran
+    let stocDoarRamase = false;
+    const stocDeschise = new Set();    // categoriile ținute deschise
+
     async function loadInventarData() {
         if (!currentLocation) return;
         const loc = currentLocation;
         const loaderEl = document.getElementById('inventar-loader');
         loaderEl.style.display = 'block';
-        document.getElementById('inventar-container').innerHTML = '';
-        document.getElementById('btn-finalizare').classList.add('hidden');
+        if (inventarLoadedLoc !== loc) {
+            document.getElementById('inventar-container').innerHTML = '';
+            document.getElementById('btn-finalizare').classList.add('hidden');
+        }
 
-        const [{ data, error }] = await Promise.all([
+        const [{ data, error }, resLog] = await Promise.all([
             supabaseClient.from('inventar').select('produs_id, stoc, necesar').eq('locatie', loc),
+            supabaseClient.from('inventar_log').select('produs_id').eq('locatie', loc).eq('data', todayLocalIso()),
             catalogReady
         ]);
 
         // Locația s-a schimbat între timp: încărcarea nouă e cea valabilă
         if (loc !== currentLocation) return;
 
-        if (error) {
-            console.error("Error fetching inventar", error);
+        if (error || resLog.error) {
+            console.error("Error fetching inventar", error || resLog.error);
             loaderEl.innerHTML = 'Stocul se încarcă imediat ce revine internetul.<br><button type="button" style="width:auto; margin-top:12px; padding:10px 18px;" onclick="retryLoadInventar()">Reîncarcă</button>';
             return;
         }
@@ -3685,9 +3901,16 @@
         data.forEach(item => {
             stateInventar[item.produs_id] = { stoc: item.stoc ?? '', necesar: item.necesar ?? '' };
         });
+        numarateAzi = new Set(resLog.data.map(l => l.produs_id));
         // Valorile tastate care își așteaptă încă salvarea rămân pe ecran
         Object.values(stocQueue).forEach(q => {
-            if (q.locatie === loc) stateInventar[q.produs_id] = { stoc: q.stoc, necesar: q.necesar };
+            if (q.locatie !== loc) return;
+            const s = stateInventar[q.produs_id] = stateInventar[q.produs_id] || { stoc: '', necesar: '' };
+            if (!q.campuri || q.campuri.includes('stoc')) {
+                s.stoc = q.stoc;
+                if (q.data === todayLocalIso() && nrStoc(q.stoc) !== null) numarateAzi.add(q.produs_id);
+            }
+            if (!q.campuri || q.campuri.includes('necesar')) s.necesar = q.necesar;
         });
         inventarLoadedLoc = loc;
         updateHeadUser();
@@ -3703,79 +3926,124 @@
         loadInventarData();
     }
 
+    function produseStoc() { return produseLocatie(inventarLoadedLoc); }
+
+    function filtreazaStoc(doarRamase) {
+        stocDoarRamase = doarRamase;
+        renderInventarUI();
+    }
+
+    function randStoc(p) {
+        const s = stateInventar[p.id] || { stoc: '', necesar: '' };
+        const numarat = numarateAzi.has(p.id);
+        const ultim = nrStoc(s.stoc);
+        return `<div class="product-row v10 ${numarat ? 'numarat' : ''}" id="stoc-r-${p.id}">
+            <div class="product-name">${escapeHtml(p.nume)}<small>${numarat ? '✓ numărat' : ultim !== null ? `ultimul: ${fmtCant(ultim)}` : 'de completat'} · ${escapeHtml(p.unitate || 'buc')}</small></div>
+            <button type="button" class="lafel" onclick="stocLaFel('${p.id}')" aria-label="La fel ca ultima numărare" ${!numarat && ultim === null ? 'disabled style="visibility:hidden;"' : ''}>${ic(numarat ? 'check' : 'equal')}</button>
+            <input type="text" inputmode="decimal" enterkeyhint="next" class="in-stoc" data-id="${p.id}" placeholder="${ultim !== null ? escapeHtml(String(s.stoc)) : '–'}" value="${numarat ? escapeHtml(String(s.stoc)) : ''}" oninput="stocTastat('${p.id}', this.value)" onkeydown="stocUrmatorul(event, this)" aria-label="Stoc ${escapeHtml(p.nume)}">
+            <input type="text" inputmode="decimal" class="in-nec" placeholder="–" value="${escapeHtml(String(s.necesar ?? ''))}" oninput="queueSave('${p.id}', 'necesar', this.value.replace(',', '.'))" aria-label="Necesar ${escapeHtml(p.nume)}">
+        </div>`;
+    }
+
     function renderInventarUI() {
-        if (!currentLocation) return;
+        if (!inventarLoadedLoc) return;
         const container = document.getElementById('inventar-container');
-        const searchTerm = document.getElementById('search-inventar').value.toLowerCase();
-        
-        // Filtram produsele pentru locatia curenta si cautare
-        const produseFiltrate = catalogProduse.filter(p => {
-            const hasLocation = p.locatii.includes(currentLocation) || p.locatii.includes(currentLocation.replace('Kaufland ', ''));
-            const matchesSearch = p.nume.toLowerCase().includes(searchTerm);
-            return hasLocation && matchesSearch;
-        });
-
-        // Grupăm pe categorii
+        const cauta = document.getElementById('search-inventar').value.toLowerCase().trim();
+        const toate = produseStoc();
         const categorii = {};
-        produseFiltrate.forEach(p => {
-            if (!categorii[p.categorie]) categorii[p.categorie] = [];
-            categorii[p.categorie].push(p);
+        toate.forEach(p => { (categorii[p.categorie] = categorii[p.categorie] || []).push(p); });
+
+        let html = '';
+        Object.entries(categorii).forEach(([cat, produse], i) => {
+            const vizibile = produse.filter(p => (!cauta || p.nume.toLowerCase().includes(cauta)) && (!stocDoarRamase || cauta || !numarateAzi.has(p.id)));
+            if (vizibile.length === 0) return;
+            const gata = produse.filter(p => numarateAzi.has(p.id)).length;
+            const deschis = cauta || stocDoarRamase || stocDeschise.has(cat);
+            const ramaseCuValoare = produse.filter(p => !numarateAzi.has(p.id) && nrStoc((stateInventar[p.id] || {}).stoc) !== null).length;
+            html += `<div class="accordion" data-cat="${escapeHtml(cat)}">
+                <div class="accordion-header ${deschis ? 'open' : ''}" onclick="comutaCategorie(this)"><span>${escapeHtml(cat)}</span><span class="nr ${gata === produse.length ? 'plin' : ''}">${gata}/${produse.length}</span><svg class="ic chev"><use href="#i-chevron-down"/></svg></div>
+                <div class="accordion-content ${deschis ? 'open' : ''}">
+                    <div class="cap-coloane"><span></span><span>la fel</span><span>stoc</span><span>necesar</span></div>
+                    ${vizibile.map(randStoc).join('')}
+                    ${!cauta ? `<button type="button" class="restul ${ramaseCuValoare ? '' : 'hidden'}" onclick="stocRestulLaFel(this)">Restul sunt la fel (${ramaseCuValoare})</button>` : ''}
+                </div></div>`;
         });
+        container.innerHTML = html || `<div class="gol-text">${cauta ? 'Niciun produs cu acest nume.' : 'Toate produsele sunt numărate.'}</div>`;
+        document.getElementById('stoc-f-toate').setAttribute('aria-pressed', !stocDoarRamase);
+        document.getElementById('stoc-f-ramase').setAttribute('aria-pressed', stocDoarRamase);
+        document.getElementById('btn-finalizare').classList.toggle('hidden', toate.length === 0);
+        updateProgress();
+    }
 
-        container.innerHTML = '';
-        
-        // Pentru calcul progres
-        let totalItems = produseFiltrate.length;
-        let completedItems = 0;
+    function comutaCategorie(header) {
+        const cat = header.parentElement.dataset.cat;
+        const open = header.classList.toggle('open');
+        header.nextElementSibling.classList.toggle('open', open);
+        if (open) stocDeschise.add(cat); else stocDeschise.delete(cat);
+    }
 
-        for (const [catName, produseCat] of Object.entries(categorii)) {
-            const accWrapper = document.createElement('div');
-            accWrapper.className = 'accordion';
+    function stocTastat(id, raw) {
+        const v = raw.trim().replace(',', '.');
+        const valid = nrStoc(v) !== null;
+        if (valid) numarateAzi.add(id); else numarateAzi.delete(id);
+        if (valid) queueSave(id, 'stoc', v);
+        actualizeazaRand(id);
+    }
 
-            const header = document.createElement('div');
-            header.className = 'accordion-header';
-            header.innerHTML = `<span>${catName} (${produseCat.length})</span> <svg class="ic chev"><use href="#i-chevron-down"/></svg>`;
-            
-            const content = document.createElement('div');
-            content.className = 'accordion-content';
-            // Deschide acordeonul automat dacă se face o căutare specifică
-            if (searchTerm.length > 1) { content.classList.add('open'); header.classList.add('open'); }
+    function stocLaFel(id) {
+        const s = stateInventar[id];
+        if (!s || nrStoc(s.stoc) === null) return;
+        numarateAzi.add(id);
+        queueSave(id, 'stoc', String(s.stoc));
+        const inp = document.querySelector(`.in-stoc[data-id="${id}"]`);
+        if (inp) inp.value = s.stoc;
+        actualizeazaRand(id);
+    }
 
-            header.onclick = () => {
-                content.classList.toggle('open');
-                header.classList.toggle('open', content.classList.contains('open'));
-            };
-
-            produseCat.forEach(p => {
-                const valStoc = String(stateInventar[p.id]?.stoc ?? '');
-                const valNecesar = String(stateInventar[p.id]?.necesar ?? '');
-                if (valStoc.trim() !== '') completedItems++;
-
-                const row = document.createElement('div');
-                row.className = 'product-row';
-                row.innerHTML = `
-                    <div class="product-name">${p.nume} <br><small style="color:#666">${p.unitate}</small></div>
-                    <input type="number" step="0.01" inputmode="decimal" placeholder="Stoc real" value="${valStoc}" oninput="queueSave('${p.id}', 'stoc', this.value)">
-                    <input type="number" step="0.01" inputmode="decimal" placeholder="Necesar" value="${valNecesar}" oninput="queueSave('${p.id}', 'necesar', this.value)">
-                `;
-                content.appendChild(row);
-            });
-
-            accWrapper.appendChild(header);
-            accWrapper.appendChild(content);
-            container.appendChild(accWrapper);
+    function stocRestulLaFel(btn) {
+        const cat = btn.closest('.accordion').dataset.cat;
+        const ramase = produseStoc().filter(p => p.categorie === cat && !numarateAzi.has(p.id) && nrStoc((stateInventar[p.id] || {}).stoc) !== null);
+        if (!btn.dataset.sigur) {
+            btn.dataset.sigur = '1';
+            btn.textContent = `Confirmi ${pl(ramase.length, 'produs neschimbat', 'produse neschimbate')}? Apasă din nou`;
+            setTimeout(() => { if (btn.isConnected && btn.dataset.sigur) { delete btn.dataset.sigur; btn.textContent = `Restul sunt la fel (${ramase.length})`; } }, 4000);
+            return;
         }
+        ramase.forEach(p => { numarateAzi.add(p.id); queueSave(p.id, 'stoc', String(stateInventar[p.id].stoc)); });
+        renderInventarUI();
+    }
 
-        // Actualizare progres
-        const progressPercent = totalItems === 0 ? 0 : (completedItems / totalItems) * 100;
-        document.getElementById('progress-bar').style.width = `${progressPercent}%`;
-        document.getElementById('progress-text').textContent = `${completedItems}/${totalItems} produse completate`;
+    function stocUrmatorul(ev, inp) {
+        if (ev.key !== 'Enter') return;
+        ev.preventDefault();
+        const toate = [...document.querySelectorAll('.accordion-content.open .in-stoc')];
+        const urm = toate[toate.indexOf(inp) + 1];
+        if (urm) { urm.focus(); urm.scrollIntoView({ block: 'center', behavior: 'smooth' }); } else inp.blur();
+    }
 
-        if (totalItems > 0) {
-            document.getElementById('btn-finalizare').classList.remove('hidden');
-        } else {
-            document.getElementById('btn-finalizare').classList.add('hidden');
+    // Rândul își schimbă starea fără să mute lista sub deget
+    function actualizeazaRand(id) {
+        const r = document.getElementById('stoc-r-' + id);
+        if (r) {
+            const numarat = numarateAzi.has(id);
+            const p = catalogProduse.find(x => x.id === id);
+            r.classList.toggle('numarat', numarat);
+            r.querySelector('.lafel').innerHTML = ic(numarat ? 'check' : 'equal');
+            r.querySelector('small').textContent = `${numarat ? '✓ numărat' : 'de completat'} · ${p.unitate || 'buc'}`;
+            const acc = r.closest('.accordion');
+            const produse = produseStoc().filter(x => x.categorie === acc.dataset.cat);
+            const gata = produse.filter(x => numarateAzi.has(x.id)).length;
+            const nr = acc.querySelector('.nr');
+            nr.textContent = `${gata}/${produse.length}`;
+            nr.classList.toggle('plin', gata === produse.length);
+            const restul = acc.querySelector('.restul');
+            if (restul) {
+                const ram = produse.filter(x => !numarateAzi.has(x.id) && nrStoc((stateInventar[x.id] || {}).stoc) !== null).length;
+                restul.textContent = `Restul sunt la fel (${ram})`;
+                restul.classList.toggle('hidden', ram === 0);
+            }
         }
+        updateProgress();
     }
 
     // --- SALVARE STOC ---
@@ -3818,9 +4086,14 @@
         saveModificariLocatie(inventarLoadedLoc, modificariSesiune);
 
         const acum = new Date();
-        stocQueue[`${inventarLoadedLoc}|${produsId}`] = {
+        const cheie = `${inventarLoadedLoc}|${produsId}`;
+        const anterior = stocQueue[cheie];
+        const campuri = new Set(anterior ? (anterior.campuri || ['stoc', 'necesar']) : []);
+        campuri.add(field);
+        stocQueue[cheie] = {
             produs_id: produsId,
             locatie: inventarLoadedLoc,
+            campuri: [...campuri].sort(), // doar ce s-a tastat se scrie; restul rămâne cum e în bază
             stoc: stateInventar[produsId].stoc,
             necesar: stateInventar[produsId].necesar,
             operator: operatorName,
@@ -3863,18 +4136,21 @@
     }
 
     async function writeStocRows(rows) {
-        const { error } = await supabaseClient.from('inventar').upsert(rows.map(q => ({
-            produs_id: q.produs_id,
-            locatie: q.locatie,
-            stoc: q.stoc,
-            necesar: q.necesar,
-            actualizat_de: q.operator || operatorName,
-            actualizat_la: q.ts
-        })), { onConflict: 'produs_id, locatie' });
-        if (error) return error;
+        const grupuri = {};
+        rows.forEach(q => {
+            const campuri = q.campuri || ['stoc', 'necesar'];
+            const rand = { produs_id: q.produs_id, locatie: q.locatie, actualizat_de: q.operator || operatorName, actualizat_la: q.ts };
+            campuri.forEach(c => { rand[c] = q[c]; });
+            (grupuri[campuri.join()] = grupuri[campuri.join()] || []).push(rand);
+        });
+        for (const grup of Object.values(grupuri)) {
+            const { error } = await supabaseClient.from('inventar').upsert(grup, { onConflict: 'produs_id, locatie' });
+            if (error) return error;
+        }
 
         const logRows = [];
         rows.forEach(q => {
+            if (q.campuri && !q.campuri.includes('stoc')) return;
             const valNum = parseFloat(String(q.stoc ?? '').replace(',', '.'));
             if (isNaN(valNum)) return;
             logRows.push({
@@ -3959,22 +4235,35 @@
     });
 
     function updateProgress() {
-        const searchTerm = document.getElementById('search-inventar').value.toLowerCase();
-        if(searchTerm.length > 0) return; // nu updatam cand e filtrat
-        let total = 0, completed = 0;
-        catalogProduse.forEach(p => {
-            if (p.locatii.includes(currentLocation)) {
-                total++;
-                if (stateInventar[p.id] && stateInventar[p.id].stoc !== null && stateInventar[p.id].stoc !== undefined && String(stateInventar[p.id].stoc).trim() !== '') completed++;
-            }
-        });
-        document.getElementById('progress-bar').style.width = `${total===0?0:(completed/total)*100}%`;
-        document.getElementById('progress-text').textContent = `${completed}/${total} produse completate`;
+        const toate = produseStoc();
+        const gata = toate.filter(p => numarateAzi.has(p.id)).length;
+        document.getElementById('progress-bar').style.width = `${toate.length === 0 ? 0 : gata / toate.length * 100}%`;
+        document.getElementById('progress-text').textContent = `${gata} din ${toate.length} numărate azi`;
+        document.getElementById('stoc-f-ramase').textContent = `Rămase (${toate.length - gata})`;
+        if (gata === toate.length) document.getElementById('stoc-ramase').classList.add('hidden');
+    }
+
+    // Înainte de trimitere spunem ce a rămas, pe categorii
+    let stocTrimiteAsa = false;
+    function verificaRamase() {
+        const ramase = produseStoc().filter(p => !numarateAzi.has(p.id));
+        const box = document.getElementById('stoc-ramase');
+        if (ramase.length === 0 || stocTrimiteAsa) { box.classList.add('hidden'); return true; }
+        const cat = {};
+        ramase.forEach(p => { cat[p.categorie] = (cat[p.categorie] || 0) + 1; });
+        const text = Object.entries(cat).map(([c, n]) => `${escapeHtml(c)} (${n})`);
+        box.innerHTML = `<b>Au rămas ${pl(ramase.length, 'produs nenumărat', 'produse nenumărate')}.</b><br>${text.slice(0, 5).join(', ')}${text.length > 5 ? ' și altele' : ''}
+            <div><button type="button" onclick="filtreazaStoc(true); window.scrollTo(0, 0);">Le număr acum</button><button type="button" class="btn-secondary" onclick="stocTrimiteAsa = true; document.getElementById('btn-finalizare').click();">Trimit așa</button></div>`;
+        box.classList.remove('hidden');
+        box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return false;
     }
 
     document.getElementById('btn-finalizare').addEventListener('click', async () => {
+        if (!verificaRamase()) return;
+        stocTrimiteAsa = false;
         const btn = document.getElementById('btn-finalizare');
-        const originalText = btn.textContent;
+        const originalText = 'Trimite stocul de azi';
         btn.textContent = 'Se salvează și se verifică...';
         btn.disabled = true;
         let notificareTrimisa = false;
@@ -4434,6 +4723,8 @@
                 citesteZi(selectedDateStr),
                 citesteZi(prevDateStr)
             ]);
+            const primit = {};
+            (await citesteReceptii(selectedDateStr, selectedDateStr)).forEach(r => { primit[cheieStoc(r.produs_id, r.locatie)] = (primit[cheieStoc(r.produs_id, r.locatie)] || 0) + Number(r.cantitate); });
             if (cerere !== consumCerere) return;
 
             if (errSel || errPrev) {
@@ -4472,7 +4763,7 @@
                         let isRestock = false;
 
                         if (stocPrev !== null && stocSel !== null) {
-                            diff = stocPrev - stocSel;
+                            diff = stocPrev + (primit[cheieStoc(p.id, l)] || 0) - stocSel;
                             if (diff < 0) {
                                 isRestock = true;
                             }
@@ -4486,7 +4777,7 @@
                             locatie: l,
                             stocPrev: stocPrev,
                             stocSel: stocSel,
-                            totalRestock: isRestock ? Math.abs(diff) : 0,
+                            totalRestock: isRestock ? Math.abs(diff) : (primit[cheieStoc(p.id, l)] || 0),
                             diff: diff !== null ? Math.round(diff * 100) / 100 : null,
                             isRestock: isRestock
                         });
@@ -4527,6 +4818,8 @@
                 return;
             }
 
+            const receptiiPer = await citesteReceptii(prevStartDateStr, endDateStr);
+            if (cerere !== consumCerere) return;
             const logsMap = {};
             (periodLogs || []).forEach(l => {
                 const locNorm = normalizeLocatieCode(l.locatie);
@@ -4552,7 +4845,10 @@
 
                         let totalRestock = 0;
                         for (let i = 1; i < prodLogs.length; i++) {
-                            const diffVal = prodLogs[i].stoc - prodLogs[i - 1].stoc;
+                            // Marfa primită între numărări; dacă stocul a crescut și peste ea, diferența e tot aprovizionare
+                            const venit = receptiiPer.filter(r => r.produs_id === p.id && normalizeLocatieCode(r.locatie) === l && r.data > prodLogs[i - 1].data && r.data <= prodLogs[i].data)
+                                .reduce((s, r) => s + Number(r.cantitate), 0);
+                            const diffVal = Math.max(venit, prodLogs[i].stoc - prodLogs[i - 1].stoc);
                             if (diffVal > 0) {
                                 totalRestock += Math.round(diffVal * 100) / 100;
                             }
@@ -5325,11 +5621,7 @@
     }
 
     function openConsumZilnicFromPuls() {
-        const container = document.getElementById('centralizator-consum-container');
-        if (container) {
-            container.classList.remove('hidden');
-            container.scrollIntoView({ behavior: 'smooth' });
-        }
+        deschideRaport('consum', 'Consum', `<button type="button" class="inapoi" onclick="mergiLa('mai')">${ic('chevron-left')} Mai mult</button>`, 'mai');
     }
 
     async function loadPulsKpi() {
@@ -6531,7 +6823,9 @@
     function updateHeadUser() {
         const el = document.getElementById('head-user');
         if (!el) return;
-        el.innerHTML = currentUser ? `${escapeHtml(currentUser.nume)}<small>${escapeHtml(currentLocation ? getLocatieLabel(currentLocation) : 'Alege locația')}</small>` : '';
+        const peLocatie = ['screen-inventar', 'screen-numerar', 'screen-ghid'].some(id => document.getElementById(id).classList.contains('active'));
+        const loc = currentUser && hasAdminAccess(currentUser) && !peLocatie ? 'Toate locațiile' : (currentLocation ? getLocatieLabel(currentLocation) : 'Alege locația');
+        el.innerHTML = currentUser ? `${escapeHtml(currentUser.nume)}<small>${escapeHtml(loc)}</small>` : '';
     }
 
     function toLocalIsoDate(d) {
@@ -7370,6 +7664,7 @@
 
     function switchAdminSection(sectionId, chipEl) {
         const sections = [
+            'admin-sec-incasari',
             'admin-sec-produse',
             'admin-sec-program',
             'admin-sec-salarizare',
@@ -7402,7 +7697,9 @@
 
     async function fetchAngajati() {
         if (angajatiList.length > 0) return;
-        const { data } = await supabaseClient.from('angajati').select('*').order('nume', { ascending: true });
+        const { data } = secureMode
+            ? await supabaseClient.rpc('app_angajati')
+            : await supabaseClient.from('angajati').select('*').order('nume', { ascending: true });
         if (data) angajatiList = data;
     }
 
@@ -9094,6 +9391,11 @@
             // Render Itemi/Checklists
             renderChecklistsUI();
             procLoader.style.display = 'none';
+            if (ghidDeDeschis) {
+                const acc = document.getElementById(`chk-accordion-${ghidDeDeschis}`);
+                ghidDeDeschis = null;
+                if (acc) { acc.classList.add('open'); acc.scrollIntoView({ block: 'start' }); }
+            }
 
             // Render Rețetar
             renderRetetarUI();
@@ -9172,22 +9474,9 @@
 
     function toggleAccordion(header) {
         const parent = header.parentElement;
-        const arrow = header.querySelector('.arrow');
         const isOpen = parent.classList.contains('open');
-        
-        // Închidem celelalte
-        document.querySelectorAll('.ghid-accordion').forEach(a => {
-            a.classList.remove('open');
-            const ar = a.querySelector('.arrow');
-            if (ar) ar.style.transform = 'rotate(0deg)';
-        });
-
-        if (!isOpen) {
-            parent.classList.add('open');
-            arrow.style.transform = 'rotate(180deg)';
-        } else {
-            arrow.style.transform = 'rotate(0deg)';
-        }
+        document.querySelectorAll('.ghid-accordion').forEach(a => a.classList.remove('open')); // unul singur deschis
+        if (!isOpen) parent.classList.add('open');
     }
 
     async function toggleBifa(itemId, isChecked) {
@@ -9759,6 +10048,7 @@
     let cashVoidState = { movementId: null, requiresReason: false };
     let cashRealtimeChannel = null;
     let cashRealtimeTimer = null;
+    let cashPollTimer = null;
     let cashReminderTimer = null;
     let cashToastTimers = {};
 
@@ -9875,6 +10165,16 @@
     }
 
     function setupCashRealtime() {
+        if (secureMode && !cashPollTimer) {
+            cashPollTimer = setInterval(() => {
+                if (document.visibilityState !== 'visible') return;
+                if (document.getElementById('modal-cash-overlay').style.display === 'block') return;
+                refreshCashSummaryAndBadges();
+                if (document.getElementById('screen-numerar').classList.contains('active')) loadBaristaCashScreen();
+                const live = document.getElementById('admin-sec-numerar-admin');
+                if (document.getElementById('screen-admin').classList.contains('active') && !live.classList.contains('hidden')) loadAdminCashDashboard();
+            }, 45000);
+        }
         if (cashRealtimeChannel || !supabaseClient || !supabaseClient.channel) return;
         try {
             cashRealtimeChannel = supabaseClient
@@ -10582,12 +10882,14 @@
         if (businessDate) {
             const dShort = businessDate.split('-').reverse().join('.');
             if (titleEl) titleEl.textContent = `Închid ziua de ieri (${dShort})`;
-            if (subEl) subEl.textContent = `Trece cele 3 sume pentru data de ${dShort}.`;
+            if (subEl) subEl.textContent = `Sumele pentru data de ${dShort}.`;
         } else {
             if (titleEl) titleEl.textContent = 'Închid ziua';
-            if (subEl) subEl.textContent = 'Trece cele 3 sume de la finalul turei.';
+            if (subEl) subEl.textContent = 'Totalul de pe Z și cele 3 sume de numerar.';
         }
 
+        document.getElementById('cash-close-total-wrap').classList.toggle('hidden', !secureMode);
+        document.getElementById('cash-close-total').value = draft && draft.total !== undefined ? String(draft.total) : '';
         document.getElementById('cash-close-z').value = draft && draft.z !== undefined ? String(draft.z) : '';
         document.getElementById('cash-close-tosafe').value = draft && draft.toSafe !== undefined ? String(draft.toSafe) : '';
         document.getElementById('cash-close-left').value = draft && draft.leftInTill !== undefined ? String(draft.leftInTill) : '';
@@ -10603,7 +10905,7 @@
         closeAllCashModals();
         document.getElementById('modal-cash-overlay').style.display = 'block';
         document.getElementById('modal-cash-close').style.display = 'block';
-        setTimeout(() => document.getElementById('cash-close-z')?.focus(), 80);
+        setTimeout(() => document.getElementById(secureMode ? 'cash-close-total' : 'cash-close-z')?.focus(), 80);
     }
 
     function hideCashCloseDiffWarn() {
@@ -10633,6 +10935,10 @@
             return showCashInlineError('cash-close-err', 'Sumele trebuie să fie numere pozitive.');
         }
 
+        const total = secureMode ? parseDecimalRo(document.getElementById('cash-close-total')?.value) : null;
+        if (secureMode && isNaN(total)) return showCashInlineError('cash-close-err', 'Scrie totalul de pe raportul Z, numerar + card.');
+        if (secureMode && total < zVal) return showCashInlineError('cash-close-err', 'Totalul Z include și numerarul, deci e cel puțin cât numerarul. Verifică cele două sume.');
+
         const btn = document.getElementById('btn-cash-close-submit');
         if (btn) { btn.disabled = true; btn.textContent = forceSave ? 'Se salvează...' : 'Se verifică...'; }
 
@@ -10648,9 +10954,11 @@
             p_note: note || null,
             p_preview: !forceSave
         };
+        if (secureMode) rpcArgs.p_z_total = total;
+        const fnInchidere = secureMode ? 'inchide_ziua' : 'cash_close_day';
 
         try {
-            const { data: res, error: rpcErr } = await supabaseClient.rpc('cash_close_day', rpcArgs);
+            const { data: res, error: rpcErr } = await supabaseClient.rpc(fnInchidere, rpcArgs);
             if (rpcErr) throw rpcErr;
 
             // Pas 1: verificare preview
@@ -10689,7 +10997,7 @@
             let finalRes = res;
             if (!forceSave) {
                 if (btn) btn.textContent = 'Se închide ziua...';
-                const { data: saveRes, error: saveErr } = await supabaseClient.rpc('cash_close_day', { ...rpcArgs, p_preview: false });
+                const { data: saveRes, error: saveErr } = await supabaseClient.rpc(fnInchidere, { ...rpcArgs, p_preview: false });
                 if (saveErr) throw saveErr;
                 finalRes = saveRes;
             }
@@ -10731,6 +11039,7 @@
 
     function openPayFromCloseDiff() {
         cashCloseDraft = {
+            total: document.getElementById('cash-close-total')?.value || '',
             z: document.getElementById('cash-close-z')?.value || '',
             toSafe: document.getElementById('cash-close-tosafe')?.value || '',
             leftInTill: document.getElementById('cash-close-left')?.value || '',
@@ -11236,11 +11545,7 @@
     // §6 ADMIN NUMERAR LIVE DASHBOARD
     // ==========================================
 
-    function openCashAdminFromPuls() {
-        switchScreen('admin', document.createElement('div'));
-        const btn = document.querySelector('#admin-dashboard .admin-menu-btn[onclick*="numerar-admin"]');
-        switchAdminSection('numerar-admin', btn);
-    }
+    function openCashAdminFromPuls() { deschideGrup('bani', 'numerar-admin'); }
 
     async function loadPulsCashMiniCard() {
         const totalEl = document.getElementById('puls-cash-mini-total');
@@ -11524,6 +11829,836 @@
                 }
             });
         }
+    }
+
+    // ==========================================================
+    // v10: AZI, COMENZI, RECEPȚIE, ÎNCASĂRI
+    // Are nevoie de 04_v10_tot_intr_un_fisier.sql
+    // ==========================================================
+
+    const LOCATII = ['Miroslava', 'Pacurari', 'Alexandru', 'Tudor'];
+    const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+    const cheieStoc = (produsId, loc) => `${produsId}_${normalizeLocatieCode(loc)}`;
+    const nrStoc = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
+    const fmtCant = n => Number(n || 0).toLocaleString('ro-RO', { maximumFractionDigits: 2 });
+    const pl = (n, unu, multe) => `${n} ${n === 1 ? unu : (n === 0 || (n % 100 >= 1 && n % 100 <= 19) ? multe : `de ${multe}`)}`;
+
+    function appToast(text) {
+        const el = document.getElementById('app-toast');
+        el.textContent = text;
+        el.classList.add('arata');
+        clearTimeout(appToast.t);
+        appToast.t = setTimeout(() => el.classList.remove('arata'), 3000);
+    }
+
+    function mesajEroare(err) {
+        const text = err && err.message ? err.message : String(err);
+        return /failed to fetch|networkerror|load failed/i.test(text) ? 'Internetul e slab. Apasă din nou, se salvează o singură dată.' : text;
+    }
+
+    function rpcEu(fn, params) {
+        return supabaseClient.rpc(fn, { p_user_id: currentUser.id, p_pin: currentUser.pin, ...params })
+            .then(({ data, error }) => { if (error) throw error; return data; });
+    }
+
+    // --- MENIUL DE JOS, pe roluri ---
+
+    const MENIU_BARISTA = [['azi', 'house', 'Azi'], ['inventar', 'package', 'Stoc'], ['numerar', 'banknote', 'Numerar'], ['program', 'calendar', 'Program'], ['cont', 'user', 'Cont']];
+    const MENIU_ADMIN = [['azi', 'house', 'Azi'], ['comenzi', 'shopping-cart', 'Comenzi'], ['bani', 'wallet', 'Bani'], ['echipa', 'users', 'Echipă'], ['mai', 'ellipsis', 'Mai mult']];
+    // Ecranele care stau sub un buton din meniu
+    const PARINTE = { ghid: 'azi', inventar: 'mai', numerar: 'mai', program: 'echipa', cont: 'mai', centralizator: 'mai', admin: 'mai' };
+
+    function renderMeniu() {
+        const items = hasAdminAccess(currentUser) ? MENIU_ADMIN : MENIU_BARISTA;
+        document.getElementById('main-bottom-nav').innerHTML = items.map(([id, icon, text]) => `
+            <div class="nav-item" data-tab="${id}" onclick="mergiLa('${id}')" style="position:relative;">
+                <span class="concediu-badge-count hidden" data-badge="${id}" style="position:absolute; top:-2px; right:calc(50% - 22px); min-width:17px; height:17px; font-size:11px;"></span>
+                ${ic(icon)}<span>${text}</span>
+            </div>`).join('');
+    }
+
+    function marcheazaMeniu(id) {
+        const areTab = id && document.querySelector(`.nav-item[data-tab="${id}"]`);
+        const tab = areTab ? id : (hasAdminAccess(currentUser) ? PARINTE[id] : 'azi');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
+    }
+
+    function mergiLa(id) {
+        if (id === 'bani') return deschideGrup('bani', 'incasari');
+        if (id === 'echipa') return deschideGrup('echipa', 'program');
+        switchScreen(id);
+    }
+
+    async function schimbaLocatia(loc) {
+        flushStocQueue();
+        currentLocation = normalizeLocatieCode(loc);
+        localStorage.setItem('rewind_location', currentLocation);
+        document.getElementById('select-locatie').value = currentLocation;
+        updateHeadUser();
+        renderAzi();
+        loadInventarData();
+    }
+
+    // --- GRUPURI ADMIN: Bani, Echipă, Mai mult ---
+
+    const GRUPURI = {
+        bani: { titlu: 'Bani', taburi: [['incasari', 'Încasări'], ['numerar-admin', 'Numerar'], ['facturi', 'Facturi']] },
+        echipa: { titlu: 'Echipă', taburi: [['program', 'Program'], ['concedii', 'Concedii'], ['salarizare', 'Salarii']] }
+    };
+    let grupCurent = null;
+
+    function taburiGrup(grup, activ) {
+        return `<div class="grup-taburi">${GRUPURI[grup].taburi.map(([id, text]) =>
+            `<button type="button" aria-pressed="${id === activ}" onclick="deschideGrup('${grup}', '${id}')">${text}</button>`).join('')}</div>`;
+    }
+
+    function deschideGrup(grup, sectiune) {
+        grupCurent = grup;
+        if (sectiune === 'facturi') return deschideRaport('facturi', 'Facturi', taburiGrup(grup, 'facturi'), grup);
+        switchScreen('admin');
+        document.querySelector('#screen-admin .screen-header-title').textContent = GRUPURI[grup].titlu;
+        document.getElementById('admin-dashboard').classList.add('in-grup');
+        document.getElementById('admin-cap').innerHTML = taburiGrup(grup, sectiune);
+        switchAdminSection(sectiune, null);
+        if (sectiune === 'incasari') loadIncasari();
+        marcheazaMeniu(grup);
+    }
+
+    function deschideSectiune(sectiune, titlu) {
+        switchScreen('admin');
+        document.querySelector('#screen-admin .screen-header-title').textContent = titlu;
+        document.getElementById('admin-dashboard').classList.add('in-grup');
+        document.getElementById('admin-cap').innerHTML = `<button type="button" class="inapoi" onclick="mergiLa('mai')">${ic('chevron-left')} Mai mult</button>`;
+        switchAdminSection(sectiune, null);
+        marcheazaMeniu('mai');
+    }
+
+    // Raportul vechi, facturile și consumul folosesc același ecran
+    function deschideRaport(sub, titlu, cap, tab) {
+        switchScreen('centralizator');
+        const scr = document.getElementById('screen-centralizator');
+        scr.classList.add('in-grup');
+        scr.querySelector('.screen-header-title').textContent = titlu;
+        document.getElementById('raport-cap').innerHTML = cap || '';
+        document.getElementById('centralizator-monor-container').style.display = 'none';
+        document.getElementById({ facturi: 'btn-centralizator-facturi', consum: 'btn-centralizator-consum', istoric: 'btn-istoric-sesiuni' }[sub]).click();
+        marcheazaMeniu(tab);
+    }
+
+    function deschideGhid(chip, checklistId) {
+        switchScreen('ghid');
+        document.getElementById('chip-' + chip).click();
+        if (checklistId) {
+            ghidDeDeschis = checklistId;
+        }
+    }
+    let ghidDeDeschis = null;
+
+    function renderMaiMult() {
+        const inapoi = `<button type="button" class="inapoi" onclick="mergiLa('mai')">${ic('chevron-left')} Mai mult</button>`;
+        window.__inapoiMai = inapoi;
+        const rand = (icon, titlu, sub, act) => `<button type="button" class="card-r" onclick="${act}"><div class="ico">${ic(icon)}</div><div class="tx"><b>${titlu}</b><span>${sub}</span></div>${ic('chevron-right')}</button>`;
+        document.getElementById('mai-continut').innerHTML = `
+            <div class="azi-h" style="margin-top:0;">În cafenele</div>
+            ${rand('package', 'Stoc pe locație', 'numără sau verifică orice locație', "mergiLa('inventar')")}
+            ${rand('banknote', 'Numerar pe locație', 'plăți, predări, închideri', "mergiLa('numerar')")}
+            ${rand('truck', 'A venit marfa', 'primește o livrare fără comandă', 'deschideMarfa()')}
+            ${rand('message-square', 'Notițe de tură', 'scrie sau rezolvă o notiță', "deschideGhid('notite')")}
+            ${rand('book-open', 'Proceduri și rețete', 'ce văd fetele în ghid', "deschideGhid('proceduri')")}
+            <div class="azi-h">Setări</div>
+            ${rand('tag', 'Produse și praguri', 'catalog, canale, roșu și galben', "deschideSectiune('produse', 'Produse')")}
+            ${rand('list-checks', 'Editează ghidul', 'checklist-uri, rețete, progres azi', "deschideSectiune('proceduri', 'Ghid')")}
+            <div class="azi-h">Rapoarte</div>
+            ${rand('chart-column', 'Consum', 'pe zi sau pe perioadă', "deschideRaport('consum', 'Consum', window.__inapoiMai, 'mai')")}
+            ${rand('zap', 'Puls', 'stocuri, consum și ore, pe scurt', "deschideSectiune('dashboard-owner', 'Puls')")}
+            ${rand('history', 'Liste vechi de aprovizionare', 'sesiunile salvate până la v10', "deschideRaport('istoric', 'Liste vechi', window.__inapoiMai, 'mai')")}
+            ${rand('scroll-text', 'Istoric notițe', 'toate locațiile', "deschideSectiune('notite-admin', 'Istoric notițe')")}
+            <div class="azi-h">Contul meu</div>
+            ${rand('user', 'Cont', 'notificări, fluturași, ieșire', "switchScreen('cont')")}`;
+    }
+
+    // ==========================================
+    // AZI
+    // ==========================================
+
+    let aziCerere = 0;
+    let aziLa = 0;
+    document.addEventListener('visibilitychange', () => {
+        // Când revii în aplicație, ecranul Azi se împrospătează singur
+        if (document.visibilityState === 'visible' && currentUser && Date.now() - aziLa > 60000
+            && document.getElementById('screen-azi').classList.contains('active')) renderAzi();
+    });
+
+    async function renderAzi() {
+        if (!currentUser) return;
+        const cerere = ++aziCerere;
+        aziLa = Date.now();
+        const admin = hasAdminAccess(currentUser);
+        const sel = document.getElementById('azi-locatie');
+        sel.classList.toggle('hidden', admin || !!currentLocation && !!currentUser.locatie_implicita && currentLocation === currentUser.locatie_implicita);
+        if (currentLocation) sel.value = currentLocation;
+        const box = document.getElementById('azi-continut');
+        if (!admin && !currentLocation) {
+            document.getElementById('azi-sub').textContent = 'Alege locația la care lucrezi azi.';
+            box.innerHTML = '';
+            return;
+        }
+        try {
+            const html = admin ? await htmlAziAdmin() : await htmlAziBarista(currentLocation);
+            if (cerere !== aziCerere) return;
+            document.getElementById('azi-sub').textContent = html.sub;
+            box.innerHTML = html.corp;
+            setBadge('azi', html.badge);
+        } catch (err) {
+            if (cerere !== aziCerere) return;
+            console.warn('Azi:', err);
+            box.innerHTML = `<div class="gol-text">Conexiune slabă.<button type="button" class="btn-mic" style="margin:12px auto 0; display:block;" onclick="renderAzi()">Reîncarcă</button></div>`;
+        }
+    }
+
+    function setBadge(tab, n) {
+        const el = document.querySelector(`[data-badge="${tab}"]`);
+        if (!el) return;
+        el.textContent = n || '';
+        el.classList.toggle('hidden', !n);
+    }
+
+    async function citesteComenziDeschise() {
+        const { data, error } = await supabaseClient.from('comenzi').select('*').eq('status', 'trimisa').order('creata_la', { ascending: false }).limit(50);
+        if (error || !data || data.length === 0) return [];
+        const { data: linii } = await fetchAllRows(() => supabaseClient.from('comenzi_linii').select('*').in('comanda_id', data.map(c => c.id)).order('produs_nume').order('id'));
+        return data.map(c => ({ ...c, linii: (linii || []).filter(l => l.comanda_id === c.id) }));
+    }
+
+    function produseLocatie(loc) {
+        return catalogProduse.filter(p => p.activ !== false && p.locatii && p.locatii.includes(loc));
+    }
+
+    function esteChecklistInchidere(c) { return /[ÎI]NCHIDERE/i.test(c.nume || ''); }
+
+    async function htmlAziBarista(loc) {
+        const azi = todayLocalIso();
+        await catalogReady;
+        const [resNotite, resChk, resItemi, resBifari, resLog, resTure, comenzi] = await Promise.all([
+            supabaseClient.from('notite_tura').select('*').in('locatie', getLocatieVariants(loc)).eq('status', 'activa').order('created_at', { ascending: false }),
+            supabaseClient.from('proceduri_checklists').select('*').eq('activ', true).order('ordine', { ascending: true }),
+            supabaseClient.from('proceduri_itemi').select('id, checklist_id').eq('activ', true),
+            supabaseClient.from('proceduri_bifari').select('item_id').eq('locatie', loc).eq('data', azi),
+            supabaseClient.from('inventar_log').select('produs_id').eq('locatie', loc).eq('data', azi),
+            supabaseClient.from('program_zile').select('ora_start, ora_sfarsit, locatie').eq('angajat_id', currentUser.id).eq('data', azi),
+            citesteComenziDeschise(),
+            refreshCashSummaryAndBadges()
+        ]);
+        const eroare = resNotite.error || resChk.error || resLog.error;
+        if (eroare) throw eroare;
+
+        const row = cashSummaryCache.find(r => r.location_id === loc) || {};
+        const inchisa = !!row.closed_today;
+        const produse = produseLocatie(loc);
+        const idProduse = new Set(produse.map(p => p.id));
+        const numarate = new Set((resLog.data || []).map(l => l.produs_id).filter(id => idProduse.has(id))).size;
+        const bifate = new Set((resBifari.data || []).map(b => b.item_id));
+        const checklists = (resChk.data || []).filter(c => (c.locatii || []).includes(loc)).map(c => {
+            const it = (resItemi.data || []).filter(i => i.checklist_id === c.id);
+            return { ...c, total: it.length, gata: it.filter(i => bifate.has(i.id)).length };
+        }).filter(c => c.total > 0);
+
+        let total = 0, gata = 0;
+        const card = ({ icon, titlu, sub, act, ok, cls = '', dreapta }) => {
+            total++; if (ok) gata++;
+            return `<button type="button" class="card-r ${ok ? 'gata' : ''}" onclick="${act}"><div class="ico ${ok ? 'ok' : cls}">${ic(ok ? 'check' : icon)}</div><div class="tx"><b>${titlu}</b><span>${sub}</span></div>${dreapta || ic('chevron-right')}</button>`;
+        };
+        const cardChk = c => card({
+            icon: 'list-checks', titlu: escapeHtml(c.nume), sub: `${c.gata} din ${c.total} pași`,
+            act: `deschideGhid('proceduri', '${c.id}')`, ok: c.gata >= c.total
+        });
+
+        const notite = (resNotite.data || []).map(n => `
+            <div class="card-r"><div class="ico w">${ic('message-square')}</div>
+                <div class="tx"><b style="font-size:15px; white-space:pre-wrap; overflow-wrap:anywhere;">${escapeHtml(n.text)}</b><span>${escapeHtml(n.autor || '')} · ${fmtCashTime(n.created_at)}</span></div>
+                <button type="button" class="btn-mic gol" onclick="rezolvaNotitaAzi('${n.id}', this)">Rezolvat</button></div>`).join('');
+
+        const marfa = comenzi.map(c => ({ c, linii: c.linii.filter(l => l.locatie === loc && l.primit === null) })).filter(x => x.linii.length > 0)
+            .map(({ c, linii }) => `
+            <div class="card-r"><div class="ico f">${ic('truck')}</div>
+                <div class="tx"><b>Vine marfă: ${escapeHtml(c.canal)}</b><span>${linii.slice(0, 3).map(l => `${escapeHtml(l.produs_nume)} ${fmtCant(l.cantitate)}`).join(', ')}${linii.length > 3 ? ` și încă ${linii.length - 3}` : ''}</span></div>
+                <button type="button" class="btn-mic" onclick="deschideMarfa('${c.id}')">Primesc</button></div>`).join('');
+
+        const names = {}; allAngajati.forEach(a => { names[a.id] = a.nume; });
+        const lista = checklists.filter(c => !esteChecklistInchidere(c)).map(cardChk).join('')
+            + card({
+                icon: 'package', titlu: 'Stocul de seară', cls: '',
+                sub: numarate === 0 ? `${pl(produse.length, 'produs', 'produse')} de numărat` : `${numarate} din ${produse.length} numărate`,
+                act: "mergiLa('inventar')", ok: produse.length > 0 && numarate >= produse.length
+            })
+            + checklists.filter(esteChecklistInchidere).map(cardChk).join('');
+
+        total++; if (inchisa) gata++;
+        const inchidere = inchisa
+            ? `<div class="card-r gata"><div class="ico ok">${ic('check')}</div><div class="tx"><b>Ziua e închisă</b><span>Seară frumoasă!</span></div></div>`
+            : `<button type="button" class="card-r neagra" onclick="inchidZiuaDinAzi()"><div class="ico">${ic('moon')}</div><div class="tx"><b>Închid ziua</b><span>cele 4 sume de pe Z, seif și casă</span></div></button>`;
+        const ieri = row.closed_yesterday === false && !inchisa && row.last_closing_date && row.last_closing_date < addDaysIso(azi, -1)
+            ? `<button type="button" class="card-r" onclick="mergiLa('numerar')"><div class="ico r">${ic('triangle-alert')}</div><div class="tx"><b>Închiderea de ieri lipsește</b><span>o completezi în Numerar</span></div>${ic('chevron-right')}</button>` : '';
+
+        const tura = (resTure.data || []).map(t => `${String(t.ora_start || '').slice(0, 5)} – ${String(t.ora_sfarsit || '').slice(0, 5)}`).join(', ');
+        return {
+            sub: `${tura ? `Tura ta: ${tura} · ` : ''}${gata} din ${total} gata`,
+            corp: `${ieri}${notite}${marfa}${lista}${inchidere}
+                <div class="azi-h">La îndemână</div>
+                <button type="button" class="card-r" onclick="plataDinAzi()"><div class="ico">${ic('receipt')}</div><div class="tx"><b>Am plătit ceva</b><span>lapte, fructe, facturi, bonuri</span></div>${ic('chevron-right')}</button>
+                <button type="button" class="card-r" onclick="deschideMarfa()"><div class="ico">${ic('truck')}</div><div class="tx"><b>A venit marfă</b><span>stocul crește singur</span></div>${ic('chevron-right')}</button>
+                <button type="button" class="card-r" onclick="deschideGhid('notite')"><div class="ico">${ic('message-square')}</div><div class="tx"><b>Las o notiță</b><span>pentru tura următoare sau altă locație</span></div>${ic('chevron-right')}</button>
+                <button type="button" class="card-r" onclick="deschideGhid('retetar')"><div class="ico">${ic('book-open')}</div><div class="tx"><b>Rețete</b><span>cantități și pași</span></div>${ic('chevron-right')}</button>`,
+            badge: 0
+        };
+    }
+
+    async function rezolvaNotitaAzi(id, btn) {
+        btn.disabled = true;
+        const { error } = await supabaseClient.from('notite_tura').update({ status: 'rezolvata', rezolvat_de: currentUser.nume, rezolvat_la: new Date().toISOString() }).eq('id', id);
+        if (error) { btn.disabled = false; return appToast(mesajEroare(error)); }
+        renderAzi();
+    }
+
+    async function plataDinAzi() {
+        mergiLa('numerar');
+        await loadBaristaCashScreen();
+        openCashPayModal();
+    }
+    async function inchidZiuaDinAzi() {
+        mergiLa('numerar');
+        await loadBaristaCashScreen();
+        openCashCloseModal();
+    }
+
+    async function htmlAziAdmin() {
+        const azi = todayLocalIso();
+        const acum = new Date();
+        const minute = acum.getHours() * 60 + acum.getMinutes();
+        await Promise.all([catalogReady, fetchAngajati()]);
+        const [base, resProgram, resLog, resPend, comenzi] = await Promise.all([
+            getPulsBase(true),
+            supabaseClient.from('program_zile').select('angajat_id, locatie, data, ora_start, ora_sfarsit').gte('data', azi).lte('data', addDaysIso(azi, 7)),
+            fetchAllRows(() => supabaseClient.from('inventar_log').select('produs_id, locatie').eq('data', azi).order('produs_id').order('locatie')),
+            supabaseClient.from('cash_movements').select('*').eq('type', 'ridicare_seif').is('confirmed_at', null).is('voided_at', null).order('created_at', { ascending: false }).limit(50),
+            citesteComenziDeschise(),
+            refreshCashSummaryAndBadges(),
+            loadConcediiAll()
+        ]);
+        if (resProgram.error) throw resProgram.error;
+        const nume = {}; allAngajati.forEach(a => { nume[a.id] = a.nume; });
+        const program = resProgram.data || [];
+        const peDrum = new Set(comenzi.flatMap(c => c.linii.filter(l => l.primit === null).map(l => cheieStoc(l.produs_id, l.locatie))));
+
+        const rand = (cls, icon, titlu, sub, buton) => `<div class="card-r"><div class="ico ${cls}">${ic(icon)}</div><div class="tx"><b>${titlu}</b><span>${sub}</span></div>${buton || ''}</div>`;
+        const de = [];
+
+        (resPend.data || []).filter(m => m.counterparty_id === currentUser.id && canUserConfirmHandover(m)).forEach(m => {
+            de.push(rand('w', 'handshake', `${escapeHtml(nume[m.created_by] || 'Coleg')} ți-a predat ${fmtLeiCash(m.amount)} lei`, `${escapeHtml(getLocatieLabel(m.location_id))} · ${fmtCashTime(m.created_at)}`,
+                `<button type="button" class="btn-mic" onclick="confirmaPredareAzi('${m.id}', this)">Confirm</button>`));
+        });
+
+        // Stoc sub roșu, grupat pe furnizor; ce e deja comandat iese din listă
+        const critice = {}; const peLoc = {};
+        LOCATII.forEach(l => { peLoc[l] = { critice: 0, atentie: 0 }; });
+        base.produse.forEach(p => (p.locatii || []).forEach(l => {
+            if (!peLoc[l]) return;
+            const s = base.stocMap[cheieStoc(p.id, l)];
+            if (s === undefined) return;
+            const galben = parseFloat(p.prag_galben) || 0;
+            if (isProductBelowMin(p, l, s)) {
+                peLoc[l].critice++;
+                if (!peDrum.has(cheieStoc(p.id, l))) {
+                    const canal = (catalogProduse.find(c => c.id === p.id) || {}).canal || 'Altele';
+                    ((critice[canal] = critice[canal] || {})[p.nume] = critice[canal][p.nume] || []).push(`${l === 'Pacurari' ? 'Păcurari' : l} ${fmtCant(s)}`);
+                }
+            } else if (galben > 0 && s < galben) peLoc[l].atentie++;
+        }));
+        Object.entries(critice).forEach(([canal, prod]) => {
+            const n = Object.keys(prod);
+            de.push(rand('r', 'shopping-cart', `${escapeHtml(canal)}: ${pl(n.length, 'produs', 'produse')} sub prag`,
+                n.slice(0, 2).map(x => `${escapeHtml(x)} (${prod[x].join(', ')})`).join(' · ') + (n.length > 2 ? ` · încă ${n.length - 2}` : ''),
+                `<button type="button" class="btn-mic" data-canal="${escapeHtml(canal)}" onclick="deschideComanda(this.dataset.canal)">Comandă</button>`));
+        });
+
+        allConcediiCache.filter(c => c.decizie === 'in_asteptare').forEach(c => {
+            de.push(rand('', 'tree-palm', `${escapeHtml(c.autor)}: ${escapeHtml(c.tip)}`, `${formatShortDateRo(c.data_start)}${c.data_sfarsit !== c.data_start ? ` – ${formatShortDateRo(c.data_sfarsit)}` : ''}${c.motiv ? ` · ${escapeHtml(c.motiv)}` : ''}`,
+                `<button type="button" class="btn-mic" onclick="deschideGrup('echipa', 'concedii')">Răspunde</button>`));
+        });
+
+        cashSummaryCache.forEach(r => {
+            if ('closed_today' in r && !r.closed_today && minute > getCloseMinutes(r.location_id, acum) + 30) {
+                de.push(rand('r', 'moon', `${escapeHtml(r.label)}: zi neînchisă`, 'au trecut 30 de minute de la ora închiderii'));
+            }
+            if (Number(r.seif_balance) >= Number(r.safe_pickup_threshold)) {
+                de.push(rand('w', 'vault', `Seif de ridicat: ${escapeHtml(r.label)}`, `${fmtLeiCash(r.seif_balance)} lei`,
+                    `<button type="button" class="btn-mic gol" onclick="deschideGrup('bani', 'numerar-admin')">Vezi</button>`));
+            }
+            const dif = [Number(r.seif_last_diff || 0), Number(r.casa_last_diff || 0)].find(d => Math.abs(d) > Number(r.cash_diff_threshold));
+            if (dif) de.push(rand('r', 'triangle-alert', `Diferență numerar: ${escapeHtml(r.label)}`, `${dif > 0 ? '+' : ''}${fmtLeiCash(dif)} lei la ultima numărare`,
+                `<button type="button" class="btn-mic gol" onclick="deschideGrup('bani', 'numerar-admin')">Vezi</button>`));
+        });
+
+        const goluri = {};
+        for (let i = 1; i <= 7; i++) {
+            const zi = addDaysIso(azi, i);
+            LOCATII.forEach(l => { if (!program.some(p => p.data === zi && normalizeLocatieCode(p.locatie) === l)) (goluri[zi] = goluri[zi] || []).push(l === 'Pacurari' ? 'Păcurari' : l); });
+        }
+        const zileGoale = Object.keys(goluri);
+        if (zileGoale.length > 0) {
+            de.push(rand('w', 'calendar', `Program de completat: ${pl(zileGoale.length, 'zi', 'zile')}`, `${formatShortDateRo(zileGoale[0])}: ${goluri[zileGoale[0]].join(', ')}${zileGoale.length > 1 ? ' și altele' : ''}`,
+                `<button type="button" class="btn-mic gol" onclick="deschideGrup('echipa', 'program')">Vezi</button>`));
+        }
+        if (base.notite.length > 0) {
+            const n = base.notite[0];
+            de.push(rand('', 'message-square', pl(base.notite.length, 'notiță activă', 'notițe active'), `${escapeHtml(getLocatieLabel(n.locatie))}: ${escapeHtml(String(n.text).slice(0, 60))}`,
+                `<button type="button" class="btn-mic gol" onclick="deschideSectiune('notite-admin', 'Istoric notițe')">Vezi</button>`));
+        }
+
+        const locuri = LOCATII.map(l => {
+            const r = cashSummaryCache.find(x => x.location_id === l) || {};
+            const inTura = program.filter(p => p.data === azi && normalizeLocatieCode(p.locatie) === l).map(p => nume[p.angajat_id] || '').filter(Boolean);
+            const totalP = produseLocatie(l).length;
+            const nr = new Set((resLog.data || []).filter(x => normalizeLocatieCode(x.locatie) === l).map(x => x.produs_id)).size;
+            const st = peLoc[l];
+            const cul = st.critice > 0 ? 'r' : st.atentie > 0 ? 'a' : 'g';
+            return `<button type="button" class="loc-card" onclick="openPulsLocationDetail('${l}')">
+                <b><span class="dot dot-${cul}"></span>${l === 'Pacurari' ? 'Păcurari' : l}</b>
+                <span class="r ${inTura.length ? '' : 'rau'}">${inTura.length ? `în tură: ${escapeHtml(inTura.join(', '))}` : 'fără tură azi'}</span>
+                <span class="r ${st.critice ? 'rau' : ''}">${st.critice ? `${pl(st.critice, 'produs critic', 'produse critice')}` : st.atentie ? `${st.atentie} spre prag` : 'stoc bun'}</span>
+                <span class="r">stoc numărat: ${nr}/${totalP}</span>
+                <span class="r">${r.closed_today ? 'zi închisă' : 'zi deschisă'}</span></button>`;
+        }).join('');
+
+        return {
+            sub: de.length ? `${pl(de.length, 'lucru', 'lucruri')} de rezolvat` : 'Totul e la zi',
+            corp: `${de.join('') || '<div class="gol-text">Totul e rezolvat. Bravo echipei!</div>'}
+                <div class="azi-h">Locații</div><div class="loc-grid">${locuri}</div>`,
+            badge: de.length
+        };
+    }
+
+    async function confirmaPredareAzi(id, btn) {
+        btn.disabled = true;
+        try {
+            await rpcEu('confirm_cash_pickup', { p_movement_id: id });
+            appToast('Suma e confirmată');
+        } catch (err) { appToast(mesajEroare(err)); }
+        renderAzi();
+    }
+
+    // ==========================================
+    // COMENZI
+    // ==========================================
+
+    let cmd = { canal: null, linii: {}, peDrum: [], ref: null, zile: Number(localStorage.getItem('rewind_cmd_zile')) || 3 };
+
+    // Consumul zilnic real: scăderea stocului între două numărări, plus marfa primită între ele
+    function calculeazaConsum(logs, receptii) {
+        const rec = {};
+        receptii.forEach(r => { (rec[cheieStoc(r.produs_id, r.locatie)] = rec[cheieStoc(r.produs_id, r.locatie)] || []).push(r); });
+        const serii = {};
+        logs.forEach(l => { (serii[cheieStoc(l.produs_id, l.locatie)] = serii[cheieStoc(l.produs_id, l.locatie)] || []).push({ data: l.data, stoc: nrStoc(l.stoc) }); });
+        const out = {};
+        Object.entries(serii).forEach(([key, s]) => {
+            const zile = {}; let total = 0;
+            for (let i = 1; i < s.length; i++) {
+                if (s[i].stoc === null || s[i - 1].stoc === null) continue;
+                const primit = (rec[key] || []).filter(r => r.data > s[i - 1].data && r.data <= s[i].data).reduce((a, r) => a + Number(r.cantitate), 0);
+                const c = Math.max(0, s[i - 1].stoc + primit - s[i].stoc);
+                zile[s[i].data] = c; total += c;
+            }
+            const interval = s.length > 1 ? Math.round((new Date(s[s.length - 1].data) - new Date(s[0].data)) / 86400000) : 0;
+            out[key] = { zile, total, medie: interval > 0 ? total / interval : 0 };
+        });
+        return out;
+    }
+
+    async function citesteReceptii(deLa, panaLa) {
+        const { data, error } = await fetchAllRows(() => supabaseClient.from('receptii_linii').select('produs_id, locatie, cantitate, data').gte('data', deLa).lte('data', panaLa).order('data').order('id'));
+        return error ? [] : data; // înainte de SQL-ul v10 tabelul lipsește
+    }
+
+    async function loadComenzi(canal) {
+        const box = document.getElementById('comenzi-continut');
+        box.innerHTML = '<div class="loader">Se calculează necesarul...</div>';
+        const azi = todayLocalIso();
+        const deLa = addDaysIso(azi, -14);
+        try {
+            await Promise.all([catalogReady, flushStocQueue()]);
+            const [resInv, resLog, receptii, deschise, resVechi] = await Promise.all([
+                fetchAllRows(() => supabaseClient.from('inventar').select('produs_id, locatie, stoc, necesar').order('produs_id').order('locatie')),
+                fetchAllRows(() => supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').gte('data', deLa).order('data').order('produs_id').order('locatie')),
+                citesteReceptii(deLa, azi),
+                citesteComenziDeschise(),
+                supabaseClient.from('comenzi').select('*').neq('status', 'trimisa').order('creata_la', { ascending: false }).limit(15)
+            ]);
+            if (resInv.error) throw resInv.error;
+            if (resVechi.error) throw resVechi.error;
+            cmd.inv = {}; resInv.data.forEach(r => { cmd.inv[cheieStoc(r.produs_id, r.locatie)] = r; });
+            cmd.consum = calculeazaConsum(resLog.data || [], receptii);
+            cmd.peDrum = deschise;
+            cmd.vechi = resVechi.data || [];
+            cmd.ref = generateCashUuid();
+            propuneComenzi();
+            const canale = Object.keys(cmd.linii);
+            cmd.canal = canal && cmd.linii[canal] ? canal : (cmd.linii[cmd.canal] ? cmd.canal : canale[0] || null);
+            renderComenzi();
+        } catch (err) {
+            box.innerHTML = `<div class="gol-text">${escapeHtml(/comenzi/.test(err.message || '') ? 'Comenzile pornesc după rularea fișierului SQL pentru v10.' : mesajEroare(err))}<button type="button" class="btn-mic" style="display:block; margin:12px auto 0;" onclick="loadComenzi()">Reîncarcă</button></div>`;
+        }
+    }
+
+    // Propunerea: ce a cerut locația; altfel ce e sub prag sau se termină în mai puțin de N zile
+    function propuneComenzi() {
+        cmd.linii = {};
+        const drum = new Set(cmd.peDrum.flatMap(c => c.linii.filter(l => l.primit === null).map(l => cheieStoc(l.produs_id, l.locatie))));
+        catalogProduse.forEach(p => (p.locatii || []).forEach(loc => {
+            const key = cheieStoc(p.id, loc);
+            const r = cmd.inv[key]; if (!r || !LOCATII.includes(loc)) return;
+            const stoc = nrStoc(r.stoc);
+            const cerut = nrStoc(r.necesar);
+            const medie = cmd.consum[key] ? cmd.consum[key].medie : 0;
+            const rosu = getProductMinThreshold(p, loc) || 0;
+            const galben = parseFloat(p.prag_galben) || 0;
+            let cant = 0, motiv = '';
+            if (cerut > 0) {
+                cant = cerut; motiv = `cerut de locație${stoc !== null ? ` · stoc ${fmtCant(stoc)}` : ''}`;
+            } else if (stoc !== null && !drum.has(key)) {
+                const subPrag = isProductBelowMin(p, loc, stoc) || (galben > 0 && stoc < galben);
+                const seTermina = medie > 0 && stoc < medie * cmd.zile;
+                if (subPrag || seTermina) {
+                    const tinta = Math.max(galben, rosu, rosu + medie * cmd.zile);
+                    cant = Math.max(1, Math.ceil(tinta - stoc));
+                    motiv = `stoc ${fmtCant(stoc)}${medie > 0 ? ` · consum ${fmtCant(Math.round(medie * 10) / 10)}/zi` : ''}`;
+                }
+            }
+            if (cant > 0) adaugaLinieComanda(p, loc, cant, motiv);
+        }));
+    }
+
+    function adaugaLinieComanda(p, loc, cant, motiv) {
+        const canal = p.canal || 'Altele';
+        const c = cmd.linii[canal] = cmd.linii[canal] || {};
+        const l = c[p.id] = c[p.id] || { nume: p.nume, unitate: p.unitate || 'buc', loc: {} };
+        l.loc[loc] = { cant, motiv };
+    }
+
+    function renderComenzi() {
+        const box = document.getElementById('comenzi-continut');
+        const canale = Object.keys(cmd.linii).sort((a, b) => canaleList.findIndex(c => c.nume === a) - canaleList.findIndex(c => c.nume === b));
+        const produse = cmd.canal ? Object.entries(cmd.linii[cmd.canal]) : [];
+        const chips = canale.map(c => `<div class="chip ${c === cmd.canal ? 'active' : ''}" data-canal="${escapeHtml(c)}" onclick="cmd.canal = this.dataset.canal; renderComenzi()">${escapeHtml(c)} (${Object.keys(cmd.linii[c]).length})</div>`).join('');
+        const linii = produse.map(([id, l]) => `
+            <div class="cmd-linie"><div class="nume"><span>${escapeHtml(l.nume)}</span><span id="cmd-tot-${id}" style="white-space:nowrap; color:var(--uv);">${totalLinie(l)}</span></div>
+            ${LOCATII.filter(x => l.loc[x]).map(x => `<label class="cmd-loc"><span>${x === 'Pacurari' ? 'Păcurari' : x}<small>${escapeHtml(l.loc[x].motiv)}</small></span>
+                <input type="text" inputmode="decimal" value="${String(l.loc[x].cant).replace('.', ',')}" oninput="schimbaCantitate('${id}', '${x}', this.value)" aria-label="Cantitate ${escapeHtml(l.nume)} ${x}"></label>`).join('')}</div>`).join('');
+        const deAdaugat = catalogProduse.slice().sort((a, b) => a.nume.localeCompare(b.nume, 'ro'));
+
+        const drum = cmd.peDrum.map(c => {
+            const loc = [...new Set(c.linii.map(l => l.locatie))];
+            return `<div class="card-r" style="flex-wrap:wrap;"><div class="ico f">${ic('truck')}</div><div class="tx"><b>${escapeHtml(c.canal)}</b><span>${fmtCashTime(c.creata_la)} · ${escapeHtml(c.creata_de_nume || '')}</span>
+                ${loc.map(l => { const primit = c.linii.filter(x => x.locatie === l).every(x => x.primit !== null); return `<span>${primit ? '✓ primită la' : 'așteaptă la'} ${l === 'Pacurari' ? 'Păcurari' : l}</span>`; }).join('')}</div>
+                <div style="display:flex; gap:8px; width:100%;"><button type="button" class="btn-mic gol" style="flex:1;" onclick="trimiteTextComanda('${c.id}')">Text WhatsApp</button><button type="button" class="btn-mic gol" style="flex:1;" onclick="inchideComanda('${c.id}', this)">Închide comanda</button></div></div>`;
+        }).join('');
+        const vechi = (cmd.vechi || []).map(c => `<div class="card-r"><div class="ico ${c.status === 'primita' ? 'ok' : ''}">${ic(c.status === 'primita' ? 'check' : 'x')}</div><div class="tx"><b>${escapeHtml(c.canal)}</b><span>${fmtCashTime(c.creata_la)} · ${c.status === 'primita' ? 'primită' : 'anulată'}</span></div></div>`).join('');
+
+        box.innerHTML = `
+            <div class="cmd-zile">Stoc pentru <input type="number" min="1" max="30" inputmode="numeric" value="${cmd.zile}" onchange="schimbaZile(this.value)" aria-label="Zile"> zile înainte</div>
+            ${chips ? `<div class="chips">${chips}</div>` : ''}
+            ${linii || '<div class="gol-text">Stocurile acoperă perioada aleasă. Poți adăuga produse mai jos.</div>'}
+            <select id="cmd-adauga" onchange="adaugaManual(this.value)"><option value="">+ Adaugă un produs...</option>${deAdaugat.map(p => `<option value="${p.id}">${escapeHtml(p.nume)} (${escapeHtml(p.canal || '')})</option>`).join('')}</select>
+            <div id="cmd-msg" class="cash-inline-err hidden" style="margin-top:10px;"></div>
+            ${produse.length ? `<button type="button" class="buton-mare" id="btn-cmd-trimite" onclick="trimiteComanda()">Trimite comanda ${escapeHtml(cmd.canal)}</button>` : ''}
+            ${drum ? `<div class="azi-h">Pe drum</div>${drum}` : ''}
+            ${vechi ? `<details style="margin-top:18px;"><summary style="font-weight:800; font-size:15px; padding:8px 0; cursor:pointer;">Comenzi încheiate</summary>${vechi}</details>` : ''}`;
+    }
+
+    function totalLinie(l) {
+        return `${fmtCant(Object.values(l.loc).reduce((a, x) => a + (Number(x.cant) || 0), 0))} ${escapeHtml(l.unitate)}`;
+    }
+    function schimbaCantitate(id, loc, raw) {
+        const l = cmd.linii[cmd.canal][id];
+        const v = raw.trim() === '' ? 0 : parseDecimalRo(raw);
+        l.loc[loc].cant = isNaN(v) ? 0 : v;
+        document.getElementById('cmd-tot-' + id).innerHTML = totalLinie(l);
+    }
+    function schimbaZile(v) {
+        cmd.zile = Math.min(30, Math.max(1, parseInt(v) || 3));
+        localStorage.setItem('rewind_cmd_zile', cmd.zile);
+        propuneComenzi();
+        if (!cmd.linii[cmd.canal]) cmd.canal = Object.keys(cmd.linii)[0] || null;
+        renderComenzi();
+    }
+    function adaugaManual(id) {
+        const p = catalogProduse.find(x => x.id === id);
+        if (!p) return;
+        const canal = p.canal || 'Altele';
+        const existente = cmd.linii[canal] && cmd.linii[canal][id] ? cmd.linii[canal][id].loc : {};
+        (p.locatii || []).filter(l => LOCATII.includes(l) && !existente[l]).forEach(l => {
+            const r = cmd.inv[cheieStoc(id, l)];
+            adaugaLinieComanda(p, l, 0, r && nrStoc(r.stoc) !== null ? `stoc ${fmtCant(nrStoc(r.stoc))}` : 'stoc necompletat');
+        });
+        cmd.canal = canal;
+        renderComenzi();
+        const inp = document.querySelector(`input[oninput*="${id}"]`);
+        if (inp) { inp.scrollIntoView({ block: 'center' }); inp.select(); }
+    }
+    async function deschideComanda(canal) {
+        switchScreen('comenzi', null, true);
+        await loadComenzi(canal);
+    }
+
+    function textComanda(canal, linii) {
+        const peProdus = {};
+        linii.forEach(l => { const p = peProdus[l.nume] = peProdus[l.nume] || { unitate: l.unitate, total: 0, loc: [] }; p.total += Number(l.cantitate); p.loc.push(`${l.locatie === 'Pacurari' ? 'Păcurari' : l.locatie} ${fmtCant(l.cantitate)}`); });
+        return `*Comandă Rewind Café: ${canal}*\n${new Date().toLocaleDateString('ro-RO')}\n\n`
+            + Object.entries(peProdus).map(([n, p]) => `${n}: *${fmtCant(p.total)} ${p.unitate}*\n   ${p.loc.join(', ')}`).join('\n');
+    }
+
+    async function trimiteComanda() {
+        const btn = document.getElementById('btn-cmd-trimite');
+        const msg = document.getElementById('cmd-msg');
+        msg.classList.add('hidden');
+        const canal = cmd.canal;
+        const linii = Object.entries(cmd.linii[canal]).flatMap(([id, l]) => Object.entries(l.loc).filter(([, x]) => Number(x.cant) > 0)
+            .map(([loc, x]) => ({ produs_id: id, locatie: loc, cantitate: Number(x.cant), nume: l.nume, unitate: l.unitate })));
+        if (linii.length === 0) { msg.textContent = 'Scrie cantitatea la cel puțin un produs.'; msg.classList.remove('hidden'); return; }
+        btn.disabled = true; btn.textContent = 'Se înregistrează...';
+        try {
+            await rpcEu('comanda_trimite', { p_canal: canal, p_linii: linii.map(({ produs_id, locatie, cantitate }) => ({ produs_id, locatie, cantitate })), p_client_ref: cmd.ref });
+            const url = `https://wa.me/?text=${encodeURIComponent(textComanda(canal, linii))}`;
+            [...new Set(linii.map(l => l.locatie))].forEach(loc => supabaseClient.functions.invoke('send-notification', {
+                body: { targetRole: 'staff', targetLocation: loc, title: `Vine marfă: ${canal}`, body: 'Când ajunge, deschide aplicația și apasă „Primesc".' }
+            }).catch(() => {}));
+            await loadComenzi();
+            document.getElementById('comenzi-continut').insertAdjacentHTML('afterbegin', `<div class="gol-text" style="border-color:#BFE3CC; background:#EFF8F2; color:var(--ink);"><b>Comanda ${escapeHtml(canal)} e înregistrată.</b><br>Trimite textul furnizorului:<a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="display:block; margin-top:12px; background:#1F8F4E; color:#fff; font-weight:800; font-size:16px; text-decoration:none; padding:15px; border-radius:14px;">Deschide WhatsApp</a></div>`);
+            window.scrollTo(0, 0);
+        } catch (err) {
+            msg.textContent = mesajEroare(err); msg.classList.remove('hidden');
+            btn.disabled = false; btn.textContent = `Trimite comanda ${canal}`;
+        }
+    }
+    function trimiteTextComanda(id) {
+        const c = cmd.peDrum.find(x => x.id === id);
+        window.open(`https://wa.me/?text=${encodeURIComponent(textComanda(c.canal, c.linii.map(l => ({ nume: l.produs_nume, unitate: l.unitate || 'buc', cantitate: l.cantitate, locatie: l.locatie }))))}`, '_blank');
+    }
+    async function inchideComanda(id, btn) {
+        if (!btn.dataset.sigur) {
+            btn.dataset.sigur = '1'; btn.textContent = 'Sigur? Apasă din nou';
+            setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sigur; btn.textContent = 'Închide comanda'; } }, 4000);
+            return;
+        }
+        btn.disabled = true;
+        try { await rpcEu('comanda_anuleaza', { p_comanda_id: id }); } catch (err) { appToast(mesajEroare(err)); }
+        loadComenzi();
+    }
+
+    // ==========================================
+    // A VENIT MARFA
+    // ==========================================
+
+    let marfa = null;
+
+    async function deschideMarfa(comandaId = null) {
+        const admin = hasAdminAccess(currentUser);
+        if (!currentLocation) {
+            if (!admin) return appToast('Alege întâi locația.');
+            currentLocation = 'Miroslava'; // adminul o schimbă din capul foii
+        }
+        await catalogReady;
+        const comenzi = await citesteComenziDeschise();
+        const loc = normalizeLocatieCode(currentLocation);
+        const c = comandaId ? comenzi.find(x => x.id === comandaId) : null;
+        if (comandaId && !c) { appToast('Comanda este deja închisă.'); return renderAzi(); }
+        marfa = { loc, comanda: c, platit: 'neplatit', ref: generateCashUuid(), poza: null, linii: {} };
+        if (c) c.linii.filter(l => l.locatie === loc && l.produs_id).forEach(l => { marfa.linii[l.produs_id] = { nume: l.produs_nume, unitate: l.unitate || 'buc', cant: Number(l.cantitate), comandat: Number(l.cantitate) }; });
+        document.getElementById('marfa-titlu').textContent = c ? `Marfă de la ${c.canal}` : 'A venit marfa';
+        document.getElementById('marfa-loc').innerHTML = admin && !c
+            ? `<select onchange="schimbaLocatiaMarfa(this.value)" aria-label="Locația" style="margin:6px 0 0; padding:9px;">${LOCATII.map(l => `<option value="${l}" ${l === loc ? 'selected' : ''}>${getLocatieLabel(l)}</option>`).join('')}</select>`
+            : escapeHtml(getLocatieLabel(loc));
+        const furnizori = canaleList.filter(x => x.activ).map(x => `<option value="${escapeHtml(x.nume)}">${escapeHtml(x.nume)}</option>`).join('');
+        document.getElementById('marfa-corp').innerHTML = `
+            ${c ? '<p class="azi-sub">Verifică și corectează cantitățile care diferă.</p>' : `<label class="et" for="marfa-furnizor">De la cine?</label><select id="marfa-furnizor" style="margin:0;"><option value="">Alege furnizorul...</option>${furnizori}</select>`}
+            <div class="et">Ce a venit?</div>
+            <div id="marfa-linii"></div>
+            <select id="marfa-adauga" onchange="adaugaMarfa(this.value)"><option value="">+ Adaugă un produs...</option>${produseLocatie(loc).slice().sort((a, b) => a.nume.localeCompare(b.nume, 'ro')).map(p => `<option value="${p.id}">${escapeHtml(p.nume)}</option>`).join('')}</select>
+            <div class="et">Factura (recomandat)</div>
+            <label id="marfa-poza-wrap" class="poza-btn"><span id="marfa-poza-text">${ic('camera')} Fă poza facturii</span><input id="marfa-poza" type="file" accept="image/*" onchange="pozaMarfa()"></label>
+            <label class="et" for="marfa-valoare">Total factură (lei)</label>
+            <input id="marfa-valoare" type="text" inputmode="decimal" placeholder="Ex: 245,50" style="margin:0;">
+            <div class="et">Ai plătit-o acum?</div>
+            <div class="trei">
+                <button type="button" aria-pressed="true" onclick="platitMarfa('neplatit', this)">Nu</button>
+                <button type="button" aria-pressed="false" onclick="platitMarfa('seif', this)">Din SEIF</button>
+                <button type="button" aria-pressed="false" onclick="platitMarfa('casa', this)">Din CASĂ</button>
+            </div>`;
+        randeazaLiniiMarfa();
+        mesajMarfa('');
+        const btn = document.getElementById('btn-marfa-salveaza');
+        btn.disabled = false; btn.textContent = 'Am primit marfa';
+        document.getElementById('modal-marfa').classList.add('deschisa');
+        document.body.style.overflow = 'hidden';
+    }
+    async function schimbaLocatiaMarfa(loc) {
+        await schimbaLocatia(loc);
+        deschideMarfa();
+    }
+    function inchideMarfa() {
+        marfa = null;
+        document.getElementById('modal-marfa').classList.remove('deschisa');
+        document.body.style.overflow = '';
+    }
+    function mesajMarfa(t) {
+        const el = document.getElementById('marfa-msg');
+        el.textContent = t; el.classList.toggle('hidden', !t);
+        if (t) el.scrollIntoView({ block: 'nearest' });
+    }
+    function randeazaLiniiMarfa() {
+        document.getElementById('marfa-linii').innerHTML = Object.entries(marfa.linii).map(([id, l]) => `
+            <label class="cmd-loc" style="padding:8px 0; border-bottom:1px solid var(--line);"><span>${escapeHtml(l.nume)}<small>${l.comandat !== undefined ? `comandat ${fmtCant(l.comandat)} ` : ''}${escapeHtml(l.unitate)}</small></span>
+            <input type="text" inputmode="decimal" value="${l.cant === '' ? '' : String(l.cant).replace('.', ',')}" oninput="marfa.linii['${id}'].cant = this.value" aria-label="Cantitate ${escapeHtml(l.nume)}"></label>`).join('');
+    }
+    function adaugaMarfa(id) {
+        const p = catalogProduse.find(x => x.id === id);
+        document.getElementById('marfa-adauga').value = '';
+        if (!p || marfa.linii[id]) return;
+        marfa.linii[id] = { nume: p.nume, unitate: p.unitate || 'buc', cant: '' };
+        randeazaLiniiMarfa();
+        const inputs = document.querySelectorAll('#marfa-linii input');
+        inputs[inputs.length - 1].focus();
+    }
+    function platitMarfa(v, btn) {
+        marfa.platit = v;
+        btn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    }
+    function pozaMarfa() {
+        const ok = document.getElementById('marfa-poza').files.length > 0;
+        marfa.poza = null;
+        document.getElementById('marfa-poza-wrap').classList.toggle('ok', ok);
+        document.getElementById('marfa-poza-text').innerHTML = ok ? `${ic('check')} Poza e pregătită` : `${ic('camera')} Fă poza facturii`;
+    }
+    async function salveazaMarfa() {
+        const m = marfa;
+        const furnizor = m.comanda ? m.comanda.canal : document.getElementById('marfa-furnizor').value;
+        const valRaw = document.getElementById('marfa-valoare').value.trim();
+        const valoare = valRaw === '' ? null : parseDecimalRo(valRaw);
+        const file = document.getElementById('marfa-poza').files[0];
+        const linii = [];
+        for (const [id, l] of Object.entries(m.linii)) {
+            const v = String(l.cant).trim() === '' ? 0 : parseDecimalRo(l.cant);
+            if (isNaN(v) || v < 0) return mesajMarfa(`Verifică cantitatea la ${l.nume}.`);
+            if (v > 0) linii.push({ produs_id: id, cantitate: v });
+        }
+        if (!furnizor) return mesajMarfa('Alege furnizorul.');
+        if (linii.length === 0) return mesajMarfa('Scrie cantitatea la cel puțin un produs.');
+        if (valoare !== null && (isNaN(valoare) || valoare < 0)) return mesajMarfa('Verifică totalul facturii.');
+        if (m.platit !== 'neplatit' && !(valoare > 0)) return mesajMarfa('Scrie totalul plătit.');
+        const btn = document.getElementById('btn-marfa-salveaza');
+        btn.disabled = true; btn.textContent = 'Se salvează...'; mesajMarfa('');
+        try {
+            await flushStocQueue();
+            if (file && !m.poza) {
+                const blob = await compressImage(file, 1600, 0.8);
+                const { data: up, error } = await supabaseClient.storage.from('facturi_imagini')
+                    .upload(`receptii/${m.loc}/${Date.now()}.jpg`, blob, { cacheControl: '3600', contentType: 'image/jpeg', upsert: false });
+                if (error) throw error;
+                m.poza = up.path;
+            }
+            await rpcEu('primeste_marfa', {
+                p_locatie: m.loc, p_linii: linii, p_comanda_id: m.comanda ? m.comanda.id : null, p_furnizor: furnizor,
+                p_valoare: valoare, p_platit: m.platit, p_poza_path: m.poza, p_client_ref: m.ref
+            });
+            const difera = m.comanda && Object.values(m.linii).some(l => l.comandat !== undefined && Math.abs((parseDecimalRo(l.cant) || 0) - l.comandat) > 0.001);
+            supabaseClient.functions.invoke('send-notification', {
+                body: { targetRole: 'admin', title: `Marfă primită: ${furnizor}`, body: `${currentUser.nume}, ${getLocatieLabel(m.loc)}: ${pl(linii.length, 'produs', 'produse')}${difera ? ', cu diferențe față de comandă' : ''}.` }
+            }).catch(() => {});
+            inchideMarfa();
+            appToast('Marfa e în stoc');
+            loadInventarData();
+            if (document.getElementById('screen-azi').classList.contains('active')) renderAzi();
+        } catch (err) {
+            console.warn('Marfă:', err);
+            mesajMarfa(mesajEroare(err));
+            btn.disabled = false; btn.textContent = 'Am primit marfa';
+        }
+    }
+
+    // ==========================================
+    // BANI → ÎNCASĂRI
+    // ==========================================
+
+    async function loadIncasari() {
+        const box = document.getElementById('admin-sec-incasari');
+        box.innerHTML = '<div class="loader">Se adună încasările...</div>';
+        const azi = todayLocalIso();
+        const deLa = addDaysIso(azi, -13);
+        await fetchAngajati();
+        const [resInc, resProg] = await Promise.all([
+            supabaseClient.from('incasari_zilnice').select('*').gte('data', deLa).order('data', { ascending: true }),
+            fetchAllRows(() => supabaseClient.from('program_zile').select('id, angajat_id, locatie, data, ora_start, ora_sfarsit, ore_suplimentare').gte('data', deLa).lte('data', azi).order('data').order('id'))
+        ]);
+        if (resInc.error) {
+            box.innerHTML = `<div class="gol-text">${/incasari/.test(resInc.error.message || '') ? 'Încasările pornesc după rularea fișierului SQL pentru v10.' : escapeHtml(mesajEroare(resInc.error))}</div>`;
+            return;
+        }
+        const inc = resInc.data || [];
+        const suma = (loc, a, b) => inc.filter(i => (!loc || i.locatie === loc) && i.data >= a && i.data <= b).reduce((s, i) => s + Number(i.total), 0);
+        const s0 = addDaysIso(azi, -6), p0 = addDaysIso(azi, -13), p1 = addDaysIso(azi, -7);
+
+        // Costul orelor: tarif × ore din program, doar în zilele cu încasări trecute; asociații și salariile fixe rămân separat
+        const emp = {}; angajatiList.forEach(a => { emp[a.id] = a; });
+        const cuIncasare = new Set(inc.map(i => `${i.locatie}|${i.data}`));
+        const cost = {};
+        (resProg.data || []).forEach(t => {
+            const a = emp[t.angajat_id]; const loc = normalizeLocatieCode(t.locatie);
+            if (!a || a.salariu_fix || ['alina', 'alexandru'].includes(String(a.nume).toLowerCase())) return;
+            if (t.data < s0 || !cuIncasare.has(`${loc}|${t.data}`)) return;
+            cost[loc] = (cost[loc] || 0) + calcProgramEntryHours(t, true, a.nume) * parseFloat(a.tarif_orar || 16.5);
+        });
+
+        const linie = (eticheta, loc) => {
+            const s = suma(loc, s0, azi), p = suma(loc, p0, p1);
+            const ieri = inc.find(i => i.locatie === loc && i.data === addDaysIso(azi, -1));
+            const zi = loc ? (ieri ? fmtLeiCash(Math.round(ieri.total)) : '–') : fmtLeiCash(Math.round(suma(null, addDaysIso(azi, -1), addDaysIso(azi, -1))));
+            const dif = p > 0 && s > 0 ? Math.round((s - p) / p * 100) : null;
+            const c = loc ? cost[loc] || 0 : Object.values(cost).reduce((x, y) => x + y, 0);
+            return `<tr ${loc ? '' : 'style="background:var(--uv-soft);"'}><td>${eticheta}</td><td>${zi}</td><td>${s > 0 ? fmtLeiCash(Math.round(s)) : '–'}${dif !== null ? `<br><small style="color:${dif >= 0 ? '#1F7A45' : '#B3261E'};">${dif > 0 ? '+' : ''}${dif}%</small>` : ''}</td><td>${s > 0 && c > 0 ? `${Math.round(c / s * 100)}%` : '–'}</td></tr>`;
+        };
+        const zile = Array.from({ length: 14 }, (_, i) => addDaysIso(deLa, i));
+        const peZi = zile.map(z => suma(null, z, z));
+        const max = Math.max(...peZi, 1);
+        const lipsa = [];
+        for (let i = 1; i <= 7; i++) LOCATII.forEach(l => { const z = addDaysIso(azi, -i); if (inc.length && z >= inc[0].data && !cuIncasare.has(`${l}|${z}`)) lipsa.push(`${formatShortDateRo(z)} ${l === 'Pacurari' ? 'Păcurari' : l}`); });
+
+        box.innerHTML = `
+            ${inc.length === 0 ? '<div class="gol-text">Prima închidere cu totalul Z aduce cifrele aici. Poți completa și zilele trecute, mai jos.</div>' : `
+            <table class="bani-tab"><thead><tr><th>Locație</th><th>Ieri</th><th>7 zile</th><th>Cost ore</th></tr></thead>
+            <tbody>${LOCATII.map(l => linie(l === 'Pacurari' ? 'Păcurari' : l, l)).join('')}${linie('Total', null)}</tbody></table>
+            <p class="azi-sub" style="margin:8px 2px 0;">Lei, cu TVA, de pe Z. Procentul mic: față de cele 7 zile dinainte. Cost ore: tarif × ore din program, fără asociați și salarii fixe.</p>
+            <div class="azi-h">Ultimele 14 zile, toate locațiile</div>
+            <div class="bare">${zile.map((z, i) => `<div title="${z}: ${fmtLeiCash(peZi[i])} lei"><i style="height:${Math.round(peZi[i] / max * 100)}px;"></i>${Number(z.slice(8))}</div>`).join('')}</div>
+            ${lipsa.length ? `<p class="azi-sub">De completat: ${lipsa.slice(0, 6).join(', ')}${lipsa.length > 6 ? ` și încă ${lipsa.length - 6}` : ''}</p>` : ''}`}
+            <div class="azi-h">Completează sau corectează o zi</div>
+            <div class="admin-product" style="padding:14px;">
+                <select id="inc-loc" style="margin:0 0 8px;">${LOCATII.map(l => `<option value="${l}">${getLocatieLabel(l)}</option>`).join('')}</select>
+                <input id="inc-data" type="date" max="${azi}" value="${addDaysIso(azi, -1)}" style="margin:0 0 8px;">
+                <input id="inc-total" type="text" inputmode="decimal" placeholder="Total Z, numerar + card (lei)" style="margin:0 0 8px;">
+                <div id="inc-msg" class="cash-inline-err hidden"></div>
+                <button type="button" onclick="salveazaIncasare(this)" style="margin:0;">Salvează</button>
+            </div>`;
+    }
+    async function salveazaIncasare(btn) {
+        const msg = document.getElementById('inc-msg'); msg.classList.add('hidden');
+        const total = parseDecimalRo(document.getElementById('inc-total').value);
+        const arata = t => { msg.textContent = t; msg.classList.remove('hidden'); };
+        if (isNaN(total)) return arata('Scrie totalul de pe raportul Z.');
+        btn.disabled = true;
+        try {
+            await rpcEu('incasare_seteaza', { p_locatie: document.getElementById('inc-loc').value, p_data: document.getElementById('inc-data').value, p_total: total });
+            appToast('Ziua e salvată');
+            loadIncasari();
+        } catch (err) { btn.disabled = false; arata(mesajEroare(err)); }
     }
 
 </script>
