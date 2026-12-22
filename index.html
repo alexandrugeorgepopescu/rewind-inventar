@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Rewind Inventar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#5B3FA6">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Syne:wght@800;900&display=swap');
 
         :root {
             --cloud-dancer: #F0EEE9;
@@ -18,7 +18,7 @@
             --gray-text: #6c757d;
             --error: #dc3545;
             --success: #198754;
-            --ultraviolet: #7332e6;
+            --ultraviolet: var(--uv);
         }
 
         .screen-header-title {
@@ -27,7 +27,7 @@
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: #7332e6;
+            color: var(--uv);
             margin: 0 0 15px 0;
             text-align: center;
             display: block;
@@ -156,10 +156,10 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
         .admin-menu-btn.active {
-            background: #7332e6; /* ultraviolet */
+            background: var(--uv); /* ultraviolet */
             color: white;
-            border-color: #7332e6;
-            box-shadow: 0 4px 15px rgba(115, 50, 230, 0.25);
+            border-color: var(--uv);
+            box-shadow: 0 4px 15px rgba(91, 63, 166, 0.25);
         }
         
         .admin-sub-menu {
@@ -294,10 +294,10 @@
             transition: stroke 0.2s ease;
         }
         .nav-item.active { 
-            color: #7332e6; /* ultraviolet */
+            color: var(--uv); /* ultraviolet */
         }
         .nav-item.active svg {
-            stroke: #7332e6;
+            stroke: var(--uv);
         }
 
         .sticky-top-controls {
@@ -598,8 +598,8 @@
             color: #ffffff !important;
         }
         .excel-prog-table td.is-today {
-            background: rgba(115, 50, 230, 0.05);
-            box-shadow: inset 0 0 0 1.5px rgba(115, 50, 230, 0.35);
+            background: rgba(91, 63, 166, 0.05);
+            box-shadow: inset 0 0 0 1.5px rgba(91, 63, 166, 0.35);
         }
         .excel-prog-table th.is-other-month,
         .excel-prog-table td.is-other-month {
@@ -842,7 +842,7 @@
             overflow: hidden;
         }
         .cash-pocket-card.seif {
-            border-color: #7332e6;
+            border-color: var(--uv);
             background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
         }
         .cash-pocket-card.casa {
@@ -915,7 +915,7 @@
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.16);
         }
         .cash-reminder-banner {
-            background: linear-gradient(135deg, #7332e6 0%, #5b21b6 100%);
+            background: linear-gradient(135deg, var(--uv) 0%, var(--uv-dark) 100%);
             color: white;
             border-radius: 14px;
             padding: 12px 14px;
@@ -924,7 +924,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            box-shadow: 0 4px 14px rgba(115, 50, 230, 0.28);
+            box-shadow: 0 4px 14px rgba(91, 63, 166, 0.28);
         }
         .cash-timeline-item {
             background: white;
@@ -937,7 +937,7 @@
         }
         .cash-timeline-item.inflow { border-left-color: #16a34a; }
         .cash-timeline-item.outflow { border-left-color: #dc2626; }
-        .cash-timeline-item.count { border-left-color: #7332e6; }
+        .cash-timeline-item.count { border-left-color: var(--uv); }
         .cash-timeline-item.pending-pickup { border-left-color: #f59e0b; background: #fffdf5; }
         .cash-admin-table-wrap {
             overflow-x: auto;
@@ -989,7 +989,7 @@
         .cash-big-btn .cash-big-title { font-size: 16px; font-weight: 900; line-height: 1.2; }
         .cash-big-btn .cash-big-sub { font-size: 12px; font-weight: 600; opacity: 0.85; margin-top: 2px; line-height: 1.25; }
         .cash-big-btn.pay { background: white; color: var(--black-night); border-color: #fecaca; }
-        .cash-big-btn.handover { background: #faf8ff; color: #4c1d95; border-color: #ddd6fe; }
+        .cash-big-btn.handover { background: #faf8ff; color: var(--uv-dark); border-color: #ddd6fe; }
         .cash-big-btn.close-day { background: var(--black-night); color: var(--yellow-coffee); }
         .cash-big-btn.closed-done { background: #f0fdf4; color: #166534; border-color: #86efac; }
         .cash-chip-grid {
@@ -1034,9 +1034,9 @@
             box-shadow: none;
         }
         .cash-pocket-pick button.active.seif {
-            background: #7332e6;
+            background: var(--uv);
             color: white;
-            border-color: #5b21b6;
+            border-color: var(--uv-dark);
         }
         .cash-pocket-pick button.active.casa {
             background: #f59e0b;
@@ -1120,6 +1120,140 @@
             animation: pulse 1.6s infinite;
         }
         .bottom-nav .nav-item { font-size: 10px; gap: 3px; }
+        /* ==========================================================
+           TEMA REWIND — culori, tipografie și componente comune
+           ========================================================== */
+        :root {
+            --uv: #5B3FA6; --uv-dark: #43307C; --uv-soft: #EFEBF8; --uv-line: #D9D0EE;
+            --ultraviolet: var(--uv);
+            --ink: #1D1B22; --muted: #5F5B68; --line: #E3E0DA; --page: #F5F3EF; --card: #FFFFFF;
+            --black-night: var(--ink); --gray-text: var(--muted); --alb-cald: var(--card);
+            --primary: var(--uv); --on-primary: #FFFFFF;
+            --head-bg: #FFFFFF; --head-ink: var(--ink); --nav-bg: #FFFFFF; --nav-ink: #77727F; --nav-on: var(--uv);
+            --ico-bg: var(--uv-soft); --ico-ink: var(--uv);
+            --close-bg: var(--uv); --close-ink: #FFFFFF; --close-ico: rgba(255,255,255,0.16);
+            --r: 14px;
+        }
+        body, button, input, select, textarea { font-family: 'Manrope', 'Lato', system-ui, sans-serif; }
+        body { background: var(--page); color: var(--ink); padding-bottom: 92px; -webkit-font-smoothing: antialiased; }
+
+        .ic { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+        .dot-r { background: #D13438; } .dot-a { background: #E0A100; } .dot-g { background: #2E8B57; }
+
+        /* Antet compact: logo + cine lucrează */
+        header { background: var(--head-bg); color: var(--head-ink); padding: calc(8px + env(safe-area-inset-top)) 16px 8px; box-shadow: none; border-bottom: 1px solid var(--line); }
+        .header-content { flex-direction: row; justify-content: space-between; max-width: 800px; margin: 0 auto; }
+        .header-content img { height: 46px !important; width: auto !important; margin: 0 !important; display: block; }
+        #head-user { text-align: right; font-size: 14px; font-weight: 700; line-height: 1.25; }
+        #head-user small { display: block; font-size: 12px; font-weight: 500; opacity: 0.75; }
+
+        .container { padding: 16px; }
+        .screen-header-title { font-family: 'Manrope', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.4px; text-transform: none; color: var(--ink); text-align: left !important; margin: 2px 0 14px; }
+
+        input, select, textarea { background: var(--card); border: 1px solid #CFCBC4; border-radius: 12px; box-shadow: none; color: var(--ink); }
+        input:focus, select:focus, textarea:focus { border-color: var(--uv); box-shadow: 0 0 0 3px var(--uv-line); }
+
+        button { background-color: var(--primary); color: var(--on-primary); border-radius: 12px; box-shadow: none !important; font-weight: 700; font-size: 15px; }
+        button:hover, .admin-menu-btn:hover, .accordion-header:hover { transform: none; box-shadow: none; }
+        button.btn-secondary { background-color: var(--card); color: var(--ink); border: 1px solid #CFCBC4; }
+        button.btn-whatsapp { background-color: #1F8F4E; }
+
+        /* Bara de jos */
+        .bottom-nav { background: var(--nav-bg); border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
+        .nav-item, .bottom-nav .nav-item { color: var(--nav-ink); font-size: 11.5px; font-weight: 600; gap: 3px; }
+        .nav-item svg { width: 23px; height: 23px; stroke-width: 1.9; }
+        .nav-item.active, .bottom-nav .nav-item.active { color: var(--nav-on); font-weight: 800; }
+        .nav-item.active svg { stroke: var(--nav-on); }
+
+        /* Carduri */
+        .admin-product, .report-item, .cash-timeline-item, .ghid-accordion, .recipe-card, #admin-auth { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; }
+        .cash-timeline-item { border-left-width: 1px; padding: 13px 14px; }
+
+        /* Stoc */
+        #input-operator { display: none; }
+        .sticky-top-controls { top: 63px; background: var(--page); backdrop-filter: none; padding: 4px 0 12px; }
+        .sticky-top-controls .screen-header-title { display: none; }
+        .sticky-top-controls select, .sticky-top-controls input { margin: 4px 0; }
+        .progress-text { font-size: 13px; font-weight: 600; text-align: left; }
+        .progress-bar-container { height: 6px; box-shadow: none; background: #E3E0DA; }
+        .progress-bar { background: var(--uv); }
+        #stoc-save-status { text-align: left !important; min-height: 0 !important; }
+        .accordion { margin-top: 10px; }
+        .accordion-header { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; font-weight: 700; margin-bottom: 0; }
+        .accordion-content { padding: 0; }
+        .accordion-content.open { margin-top: -10px; padding-top: 10px; background: var(--card); border: 1px solid var(--line); border-top: none; border-radius: 0 0 var(--r) var(--r); }
+        .product-row { background: none; border: none; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; margin: 0; padding: 11px 14px; grid-template-columns: 1.6fr 1fr 1fr; gap: 10px; }
+        .product-row:hover { box-shadow: none; }
+        .product-name { font-size: 15px; font-weight: 600; }
+        .product-row input { padding: 11px 4px; font-size: 16px; font-weight: 700; }
+        .product-row input::placeholder { font-size: 13px; font-weight: 500; color: #8A8590; }
+
+        /* Taburi și butoane de secțiune */
+        .chip { background: var(--card); border: 1px solid #CFCBC4; box-shadow: none; font-weight: 600; }
+        .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); transform: none; box-shadow: none; }
+        .admin-grid-menu { gap: 8px; }
+        .admin-menu-btn { background: var(--card) !important; border: 1px solid var(--line) !important; color: var(--ink) !important; box-shadow: none; font-weight: 700 !important; font-size: 14px; min-height: 48px; }
+        .admin-menu-btn.active { background: var(--primary) !important; border-color: var(--primary) !important; color: var(--on-primary) !important; box-shadow: none; }
+
+        /* Numerar */
+        .cash-info-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; }
+        .cash-info-strip .sep { display: none; }
+        .cash-info-strip > span { padding: 12px 14px; font-size: 13px; font-weight: 500; color: var(--muted); line-height: 1.3; }
+        .cash-info-strip > span:last-child { border-left: 1px solid var(--line); }
+        .cash-info-strip strong { display: block; font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.4px; margin-top: 2px; }
+        .cash-info-strip .ic { display: none; }
+        .cash-big-stack { gap: 10px; }
+        .cash-big-btn { border: 1px solid var(--line) !important; border-radius: 16px; min-height: 76px; background: var(--card) !important; color: var(--ink) !important; }
+        .cash-big-btn .cash-big-ico { width: 46px; height: 46px; border-radius: 13px; background: var(--ico-bg); color: var(--ico-ink); display: flex; align-items: center; justify-content: center; font-size: 21px; }
+        .cash-big-btn .cash-big-title { font-size: 17px; font-weight: 800; }
+        .cash-big-btn .cash-big-sub { font-size: 13px; font-weight: 500; opacity: 1; color: var(--muted); }
+        .cash-big-btn.close-day { background: var(--close-bg) !important; color: var(--close-ink) !important; border-color: var(--close-bg) !important; }
+        .cash-big-btn.close-day .cash-big-ico { background: var(--close-ico); color: var(--close-ink); }
+        .cash-big-btn.close-day .cash-big-sub { color: inherit; opacity: 0.85; }
+        .cash-big-btn.closed-done { background: #EFF8F2 !important; border-color: #BFE3CC !important; }
+        .cash-big-btn.closed-done .cash-big-ico { background: #D6EFDF; color: #1F7A45; }
+        .cash-pocket-pick button.active.seif, .cash-pocket-pick button.active.casa, .cash-chip-btn.active, .prog-view-btn.active { background: var(--primary) !important; color: var(--on-primary) !important; border-color: var(--primary) !important; }
+        .cash-reminder-banner { background: var(--uv-soft); color: var(--uv-dark); border: 1px solid var(--uv-line); box-shadow: none; }
+        .cash-pickup-alert { background: #FFF8E6; border: 1px solid #EBCB79; box-shadow: none; }
+        .cash-admin-table th { background: #F0EDE7; color: var(--muted); letter-spacing: 0; text-transform: none; font-size: 12px; }
+        .concediu-trigger-bar { background: var(--card) !important; border: 1px solid var(--line) !important; box-shadow: none !important; border-radius: var(--r); }
+
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+        :root { --page:#F7F5FB; --head-bg:#5B3FA6; --head-ink:#fff; --line:#E4DFF0; --ico-bg:#5B3FA6; --ico-ink:#fff; --close-bg:#1D1B22; --close-ink:#FBE485; --close-ico:rgba(251,228,133,0.16); --r:18px; }
+        header { border-color:#5B3FA6; }
+        .header-content img { height:52px !important; }
+        .sticky-top-controls { top:69px; }
+        .cash-big-btn { border-radius:22px; } .cash-big-btn .cash-big-ico { border-radius:50%; }
+        button, input, select { border-radius:16px; }
+
+        /* Finisaje */
+        input, select { min-width: 0; }
+        #btn-program-prev, #btn-program-next { color: var(--ink); border-color: #CFCBC4 !important; }
+        button[style*="background:var(--black-night)"], button[style*="background: var(--black-night)"], .cash-submit { background: var(--uv) !important; color: #fff !important; }
+        #chip-proceduri, #chip-retetar, #chip-notite { border-radius: 14px !important; min-height: 44px; }
+        button[onclick*="'corectie'"] { background: var(--card) !important; color: var(--ink) !important; border: 1px solid #CFCBC4 !important; }
+        [style*="border: 2px solid var(--black-night)"], [style*="border: 2px solid #cbd5e1"], [style*="border: 2px solid var(--yellow-coffee)"], [style*="border: 2px solid var(--cloud-dancer)"] { border: 1px solid var(--line) !important; }
+        [style*="border-left: 4px solid var(--black-night)"], [style*="border-left: 4px solid #22c55e"], [style*="border-left: 4px solid #e11d48"], .cash-timeline-item { border-left: 1px solid var(--line) !important; }
+        .paper-toggle { grid-template-columns: 1fr 1fr 1fr !important; }
+        .paper-toggle .prog-view-btn { padding-left: 4px; padding-right: 4px; }
+        .prog-view-toggle { background: var(--card); border: 1px solid var(--line); box-shadow: none; border-radius: 14px; }
+        .prog-view-btn { min-height: 42px; }
+        input[type="file"] { padding: 8px !important; font-size: 13px; color: var(--muted); }
+        input[type="file"]::file-selector-button { font: inherit; font-weight: 700; color: var(--uv-dark); background: var(--uv-soft); border: none; border-radius: 10px; padding: 10px 14px; margin-right: 10px; }
+        .cash-chip-btn { background: var(--card); border: 1px solid #CFCBC4; color: var(--ink); min-height: 42px; font-weight: 700; }
+        .cash-pocket-pick button { background: var(--card); border: 1px solid #CFCBC4; color: var(--ink); }
+        .chev { width: 20px; height: 20px; transition: transform .2s; color: var(--muted); }
+        .open > .chev, .ghid-accordion.open .chev { transform: rotate(180deg); }
+        .concediu-trigger-bar div[style*="#78350f"] { color: var(--ink) !important; } .concediu-trigger-bar div[style*="#92400e"] { color: var(--muted) !important; }
+        .report-title { border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 800; }
+        .report-loc { justify-content: flex-start; margin-left: 0; border-left: none; padding-left: 0; font-weight: 500 !important; }
+        .report-loc .ic { display: none; }
+        .link-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-bottom: 20px; }
+        .admin-menu-btn { justify-content: flex-start; padding: 12px 14px; gap: 10px; text-align: left; }
+        .admin-menu-btn .ic { color: var(--uv); font-size: 18px; } .admin-menu-btn.active .ic { color: #fff; }
+        #admin-sec-dashboard-owner h4 { text-transform: none !important; letter-spacing: 0 !important; font-size: 17px !important; font-weight: 800 !important; }
+        table tr[style*="background:#f3e8ff"], table tr[style*="background:#f3e8ff"] td { background: var(--uv-soft) !important; border-color: var(--uv-line) !important; }
     </style>
 
 
@@ -1128,7 +1262,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.20')
+          navigator.serviceWorker.register('sw.js?v=9.0')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update().catch(() => {});
@@ -1140,7 +1274,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.20 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v9.0 detectată. Se reîncarcă pagina...');
                                     const reincarca = () => {
                                         const fundal = document.getElementById('modal-cash-overlay');
                                         if (fundal && fundal.style.display === 'block') setTimeout(reincarca, 3000); // lăsăm formularul de numerar să se termine
@@ -1186,10 +1320,11 @@
 
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M4.929 4.929 19.07 19.071" /></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol><symbol id="i-calendar-off" viewBox="0 0 24 24"><path d="M16 2v3" /><path d="m2 2 20 20" /><path d="M21 9h-5.5" /><path d="M3 9h6" /><path d="M3.586 3.586A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.414-.586" /><path d="M8.656 3H19a2 2 0 0 1 2 2v10.344" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" /><path d="M15 3v5a1 1 0 0 0 1 1h5" /></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M3 9h18" /><path d="M9 3v18" /><rect x="3" y="3" width="18" height="18" rx="2" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-tree-palm" viewBox="0 0 24 24"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol><symbol id="i-vault" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /><path d="m7.9 7.9 2.7 2.7" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /><path d="m13.4 10.6 2.7-2.7" /><circle cx="7.5" cy="16.5" r=".5" fill="currentColor" /><path d="m7.9 16.1 2.7-2.7" /><circle cx="16.5" cy="16.5" r=".5" fill="currentColor" /><path d="m13.4 13.4 2.7 2.7" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></defs></svg>
 
 <header>
     <div class="header-content">
-        <img src="images/logo1.png?v=2" alt="Rewind Logo" style="width: 220px; height: auto; margin-bottom: 5px; margin-top: 5px;">
+        <img src="images/logo3.png" alt="Rewind. Coffee. Music. Vibe."><div id="head-user"></div>
         <h2 id="alt-logo" style="display:none; color: var(--yellow-coffee);">REWIND</h2>
     </div>
 </header>
@@ -1208,7 +1343,7 @@
 
     <div id="screen-inventar" class="screen">
         <div class="sticky-top-controls">
-            <h3 class="screen-header-title" style="text-align: center;">STOC</h3>
+            <h3 class="screen-header-title" style="text-align: center;">Stoc</h3>
             <select id="select-locatie">
                 <option value="" disabled selected>Alege locația...</option>
                 <option value="Miroslava">Miroslava</option>
@@ -1236,7 +1371,7 @@
     
     <!-- ECRAN 2: CENTRALIZATOR -->
     <div id="screen-centralizator" class="screen">
-        <h3 class="screen-header-title" style="text-align: center;">RAPORT</h3>
+        <h3 class="screen-header-title" style="text-align: center;">Raport</h3>
         <div id="centralizator-monor-container" class="admin-product hidden" style="border: 2px solid var(--cloud-dancer); margin-bottom: 20px;">
             <h4 style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
                 Stoc Lapte Monor 
@@ -1279,8 +1414,8 @@
         <!-- SUB-ECRAN FACTURI (Mutat în Centralizator) -->
         <div id="centralizator-facturi-container" class="hidden" style="margin-top: 15px;">
             <h3 style="text-align: center; margin-bottom: 10px;">Încărcare Facturi</h3>
-            <div style="background:#f5f3ff; border:1px solid #ddd6fe; color:#4c1d95; border-radius:11px; padding:10px 12px; margin-bottom:12px; font-size:12px; font-weight:700; line-height:1.4;">
-                ℹ️ Aici pui facturile plătite prin bancă sau neplătite încă. Ce plătești cu bani treci la <strong>Numerar → Am plătit ceva</strong>.
+            <div style="background:#f5f3ff; border:1px solid #ddd6fe; color:var(--uv-dark); border-radius:11px; padding:10px 12px; margin-bottom:12px; font-size:12px; font-weight:700; line-height:1.4;">
+                Aici pui facturile plătite prin bancă sau neplătite încă. Ce plătești cu bani treci la <strong>Numerar → Am plătit ceva</strong>.
             </div>
             <select id="factura-furnizor" style="margin-bottom: 10px;">
                 <option value="" disabled selected>Alege furnizorul...</option>
@@ -1356,7 +1491,7 @@
             
             <div id="consum-summary-bar" class="hidden" style="background: var(--cloud-dancer); padding: 10px 14px; border-radius: 10px; margin-bottom: 15px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 8px;">
                 <span id="consum-info-text" style="font-weight: bold; color: var(--black-night);"></span>
-                <button id="btn-whatsapp-consum" style="margin:0; padding:6px 12px; font-size:12px; background:#25D366; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:5px;"> Trimite pe WhatsApp</button>
+                <button id="btn-whatsapp-consum" style="margin:0; padding:6px 12px; font-size:12px; background:#1F8F4E; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:5px;"> Trimite pe WhatsApp</button>
             </div>
 
             <div id="consum-tabel-container"></div>
@@ -1365,18 +1500,18 @@
 
     <!-- ECRAN 3: ADMIN -->
     <div id="screen-admin" class="screen">
-        <h3 class="screen-header-title" style="text-align: center;">ADMIN</h3>
+        <h3 class="screen-header-title" style="text-align: center;">Admin</h3>
         
         <div id="admin-dashboard">
             <div class="admin-grid-menu">
-                <div class="admin-menu-btn active" onclick="switchAdminSection('produse', this)">Produse</div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('program', this)">Program</div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('salarizare', this)">Salarii</div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('proceduri', this)">Ghid & Proceduri</div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('notite-admin', this)">Notițe Tură</div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('concedii', this)" style="position:relative;">🏖️ Concedii <span id="badge-admin-concedii-menu" class="concediu-badge-count hidden">0</span></div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('numerar-admin', this)" style="position:relative; background:#f5f3ff; border-color:#ddd6fe; color:#5b21b6;">💰 Numerar Live <span id="badge-admin-numerar-menu" class="concediu-badge-count hidden" style="background:#f59e0b;">0</span></div>
-                <div class="admin-menu-btn" onclick="switchAdminSection('dashboard-owner', this)" style="background:var(--yellow-coffee); color:var(--black-night); font-weight:bold;">⚡ Puls Owner</div>
+                <div class="admin-menu-btn active" onclick="switchAdminSection('produse', this)"><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg>Produse</div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('program', this)"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Program</div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('salarizare', this)"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg>Salarii</div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('proceduri', this)"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Ghid & Proceduri</div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('notite-admin', this)"><svg class="ic" aria-hidden="true"><use href="#i-sticky-note"/></svg>Notițe Tură</div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('concedii', this)" style="position:relative;"><svg class="ic" aria-hidden="true"><use href="#i-tree-palm"/></svg> Concedii <span id="badge-admin-concedii-menu" class="concediu-badge-count hidden">0</span></div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('numerar-admin', this)" style="position:relative; background:#f5f3ff; border-color:#ddd6fe; color:var(--uv-dark);"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> Numerar Live <span id="badge-admin-numerar-menu" class="concediu-badge-count hidden" style="background:#f59e0b;">0</span></div>
+                <div class="admin-menu-btn" onclick="switchAdminSection('dashboard-owner', this)" style="background:var(--yellow-coffee); color:var(--black-night); font-weight:bold;"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Puls Owner</div>
             </div>
             
 
@@ -1443,20 +1578,20 @@
                         <h4 style="margin: 0;">Editor Program</h4>
                         <span style="font-size:11px; color:var(--gray-text); font-weight:700;" id="admin-prog-hint">Atinge orice celulă pentru editare</span>
                     </div>
-                    <button type="button" onclick="deschideAutoGeneratorProgram()" style="width:auto; margin:0; padding:8px 12px; font-size:12px; font-weight:900; background:linear-gradient(135deg, #7332e6 0%, #5b21b6 100%); color:white; border-radius:10px; box-shadow:0 3px 10px rgba(115,50,230,0.25);">⚡ Generează Automat</button>
+                    <button type="button" onclick="deschideAutoGeneratorProgram()" style="width:auto; margin:0; padding:8px 12px; font-size:12px; font-weight:900; background:linear-gradient(135deg, var(--uv) 0%, var(--uv-dark) 100%); color:white; border-radius:10px; box-shadow:0 3px 10px rgba(91,63,166,0.25);"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Generează Automat</button>
                 </div>
 
                 <!-- Toggle Vizualizare: Tabel Excel vs Lista pe locatie -->
                 <div class="prog-view-toggle">
-                    <button type="button" id="btn-admin-prog-excel" class="prog-view-btn active" onclick="setAdminProgramView('excel')">📊 Tabel (Excel)</button>
-                    <button type="button" id="btn-admin-prog-list" class="prog-view-btn" onclick="setAdminProgramView('list')">📋 Listă pe locație</button>
+                    <button type="button" id="btn-admin-prog-excel" class="prog-view-btn active" onclick="setAdminProgramView('excel')"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg> Tabel (Excel)</button>
+                    <button type="button" id="btn-admin-prog-list" class="prog-view-btn" onclick="setAdminProgramView('list')"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Listă pe locație</button>
                 </div>
 
                 <!-- Navigare Luna -->
                 <div class="prog-month-nav">
-                    <button type="button" onclick="schimbaLunaAdminProgram(-1)" title="Luna anterioară">◀</button>
+                    <button type="button" onclick="schimbaLunaAdminProgram(-1)" title="Luna anterioară"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
                     <input type="month" id="admin-prog-luna">
-                    <button type="button" onclick="schimbaLunaAdminProgram(1)" title="Luna următoare">▶</button>
+                    <button type="button" onclick="schimbaLunaAdminProgram(1)" title="Luna următoare"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
                 </div>
 
                 <!-- Selector Locatie (vizibil doar in modul Lista pe locatie) -->
@@ -1483,7 +1618,7 @@
                             <h3 id="modal-prog-title" style="margin:0; font-size:17px; color:var(--black-night);">Adaugă Tură</h3>
                             <div id="modal-prog-subtitle" style="font-size:12px; color:var(--gray-text); margin-top:2px; font-weight:700;"></div>
                         </div>
-                        <button type="button" onclick="inchideModalProgram()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+                        <button type="button" onclick="inchideModalProgram()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
                     </div>
 
                     <!-- Ture existente in celula curenta -->
@@ -1492,14 +1627,14 @@
                     <!-- Asignare rapida 1-tap cu orar standard -->
                     <div id="modal-prog-quick-wrap" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed #e2e8f0;">
                         <div style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
-                            ⚡ Asignare rapidă (<span id="modal-prog-default-hours">program standard</span>)
+                            <svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Asignare rapidă (<span id="modal-prog-default-hours">program standard</span>)
                         </div>
                         <div id="modal-prog-quick-grid" class="quick-barista-grid"></div>
                     </div>
 
                     <!-- Programare personalizata (ore custom / suplimentare) -->
                     <details id="modal-prog-custom-details">
-                        <summary style="cursor:pointer; font-size:12px; font-weight:800; color:var(--ultraviolet); margin-bottom:10px; user-select:none;">🕒 Program personalizat (ore custom / suplimentare)</summary>
+                        <summary style="cursor:pointer; font-size:12px; font-weight:800; color:var(--ultraviolet); margin-bottom:10px; user-select:none;"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Program personalizat (ore custom / suplimentare)</summary>
                         <div style="margin-bottom:10px;">
                             <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:5px; color:var(--gray-text);">Angajat</label>
                             <select id="modal-prog-angajat" style="width:100%; margin:0; padding:10px;"></select>
@@ -1538,13 +1673,13 @@
                 <div id="modal-autogen-program" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:18px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1051; width:95%; max-width:520px; max-height:90vh; overflow-y:auto;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
                         <div>
-                            <h3 style="margin:0; font-size:17px; color:var(--black-night);">⚡ Generator Automat de Ture</h3>
+                            <h3 style="margin:0; font-size:17px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Generator Automat de Ture</h3>
                             <div id="autogen-subtitle" style="font-size:11.5px; color:#64748b; margin-top:2px; font-weight:700;">Continuă automat ritmul din turele anterioare (1-1-2-2 / 5+2)</div>
                         </div>
-                        <button type="button" onclick="inchideAutoGeneratorProgram()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+                        <button type="button" onclick="inchideAutoGeneratorProgram()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
                     </div>
 
-                    <div id="autogen-history-note" style="background:#f5f3ff; border:1px solid #ddd6fe; color:#5b21b6; border-radius:10px; padding:8px 10px; font-size:11.5px; font-weight:700; margin-bottom:12px;">
+                    <div id="autogen-history-note" style="background:#f5f3ff; border:1px solid #ddd6fe; color:var(--uv-dark); border-radius:10px; padding:8px 10px; font-size:11.5px; font-weight:700; margin-bottom:12px;">
                         Se analizează istoricul din săptămânile anterioare...
                     </div>
 
@@ -1567,17 +1702,17 @@
                     <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px; font-size:12px;">
                         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; color:var(--black-night); margin-bottom:6px;">
                             <input type="checkbox" id="autogen-keep-existing" checked style="width:17px; height:17px; margin:0;">
-                            🛡️ Păstrează turele deja salvate (completează doar zilele goale)
+                            <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Păstrează turele deja salvate (completează doar zilele goale)
                         </label>
                         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; color:var(--black-night);">
                             <input type="checkbox" id="autogen-skip-holidays" checked style="width:17px; height:17px; margin:0;">
-                            🎄 Lasă liber automat pe 25 Decembrie și 1 Ianuarie (ÎNCHIS)
+                            <svg class="ic" aria-hidden="true"><use href="#i-calendar-off"/></svg> Lasă liber automat pe 25 Decembrie și 1 Ianuarie (ÎNCHIS)
                         </label>
                     </div>
 
                     <div style="display:flex; gap:8px; margin-bottom:12px;">
-                        <button type="button" onclick="previzualizeazaAutoProgram()" style="flex:1; margin:0; padding:11px; font-size:13px; background:var(--yellow-coffee); color:var(--black-night);">👁️ Previzualizează</button>
-                        <button type="button" id="btn-autogen-apply" onclick="aplicaAutoProgram()" disabled style="flex:1.2; margin:0; padding:11px; font-size:13px; background:var(--black-night); color:white; opacity:0.45;">✅ Aplică în Program</button>
+                        <button type="button" onclick="previzualizeazaAutoProgram()" style="flex:1; margin:0; padding:11px; font-size:13px; background:var(--yellow-coffee); color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Previzualizează</button>
+                        <button type="button" id="btn-autogen-apply" onclick="aplicaAutoProgram()" disabled style="flex:1.2; margin:0; padding:11px; font-size:13px; background:var(--black-night); color:white; opacity:0.45;"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Aplică în Program</button>
                     </div>
 
                     <!-- Previzualizare rezultat -->
@@ -1717,14 +1852,14 @@
             <!-- SECTIUNE: CONCEDII & ZILE LIBERE (ADMIN) -->
             <div id="admin-sec-concedii" class="hidden">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <h4 style="margin:0;">🏖️ Cereri Concediu & Zile Libere</h4>
+                    <h4 style="margin:0;"><svg class="ic" aria-hidden="true"><use href="#i-tree-palm"/></svg> Cereri Concediu & Zile Libere</h4>
                     <button type="button" onclick="openCerereConcediuModal()" style="width:auto; margin:0; padding:7px 12px; font-size:12px; background:var(--black-night); color:var(--yellow-coffee); border-radius:10px;">+ Cerere nouă</button>
                 </div>
 
                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
-                    <button type="button" class="prog-view-btn active" id="btn-concedii-filter-in_asteptare" onclick="setAdminConcediiFilter('in_asteptare')" style="flex:1; min-width:85px; background:white; border:1px solid #e2e8f0;">⏳ În așteptare</button>
-                    <button type="button" class="prog-view-btn" id="btn-concedii-filter-aprobat" onclick="setAdminConcediiFilter('aprobat')" style="flex:1; min-width:75px; background:white; border:1px solid #e2e8f0;">✅ Aprobate</button>
-                    <button type="button" class="prog-view-btn" id="btn-concedii-filter-respins" onclick="setAdminConcediiFilter('respins')" style="flex:1; min-width:75px; background:white; border:1px solid #e2e8f0;">❌ Respinse</button>
+                    <button type="button" class="prog-view-btn active" id="btn-concedii-filter-in_asteptare" onclick="setAdminConcediiFilter('in_asteptare')" style="flex:1; min-width:85px; background:white; border:1px solid #e2e8f0;"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg> În așteptare</button>
+                    <button type="button" class="prog-view-btn" id="btn-concedii-filter-aprobat" onclick="setAdminConcediiFilter('aprobat')" style="flex:1; min-width:75px; background:white; border:1px solid #e2e8f0;"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Aprobate</button>
+                    <button type="button" class="prog-view-btn" id="btn-concedii-filter-respins" onclick="setAdminConcediiFilter('respins')" style="flex:1; min-width:75px; background:white; border:1px solid #e2e8f0;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> Respinse</button>
                     <button type="button" class="prog-view-btn" id="btn-concedii-filter-toate" onclick="setAdminConcediiFilter('toate')" style="flex:1; min-width:65px; background:white; border:1px solid #e2e8f0;">Toate</button>
                 </div>
 
@@ -1737,9 +1872,9 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:8px;">
                         <span class="live-dot"></span>
-                        <h4 style="margin:0;">💰 Numerar Live — Toate Locațiile</h4>
+                        <h4 style="margin:0;"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> Numerar Live — Toate Locațiile</h4>
                     </div>
-                    <button type="button" onclick="loadAdminCashDashboard()" style="width:auto; margin:0; padding:6px 12px; font-size:12px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;">🔄 Actualizează</button>
+                    <button type="button" onclick="loadAdminCashDashboard()" style="width:auto; margin:0; padding:6px 12px; font-size:12px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Actualizează</button>
                 </div>
 
                 <!-- Total General Mare -->
@@ -1747,8 +1882,8 @@
                     <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#cbd5e1; font-weight:800;">Total Numerar Rewind (toate locațiile)</div>
                     <div id="admin-cash-total-val" style="font-size:32px; font-weight:900; color:var(--yellow-coffee); margin:4px 0 10px 0;">— lei</div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; font-size:13px;">
-                        <div>🔐 Total Seif: <strong id="admin-cash-seif-total" style="color:white;">— lei</strong></div>
-                        <div style="text-align:right;">💵 Total Casă: <strong id="admin-cash-casa-total" style="color:white;">— lei</strong></div>
+                        <div><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg> Total Seif: <strong id="admin-cash-seif-total" style="color:white;">— lei</strong></div>
+                        <div style="text-align:right;"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> Total Casă: <strong id="admin-cash-casa-total" style="color:white;">— lei</strong></div>
                     </div>
                 </div>
 
@@ -1760,10 +1895,10 @@
 
                 <!-- Actiuni Rapide Admin -->
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
-                    <button type="button" onclick="openCashActionModal('ridicare_seif')" style="margin:0; padding:11px 10px; font-size:12.5px; background:#7332e6; color:white; border-radius:11px;">🤝 Ridicare din Seif</button>
-                    <button type="button" onclick="openCashActionModal('numarare')" style="margin:0; padding:11px 10px; font-size:12.5px; background:white; color:var(--black-night); border:1.5px solid #cbd5e1; border-radius:11px; box-shadow:none;">🧮 Am numărat</button>
-                    <button type="button" onclick="openCashActionModal('fond_casa')" style="margin:0; padding:11px 10px; font-size:12.5px; background:white; color:var(--black-night); border:1.5px solid #cbd5e1; border-radius:11px; box-shadow:none;">💵 + Fond casă</button>
-                    <button type="button" onclick="openCashActionModal('corectie')" style="margin:0; padding:11px 10px; font-size:12.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:11px;">🛠️ Corecție Admin</button>
+                    <button type="button" onclick="openCashActionModal('ridicare_seif')" style="margin:0; padding:11px 10px; font-size:12.5px; background:var(--uv); color:white; border-radius:11px;"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg> Ridicare din Seif</button>
+                    <button type="button" onclick="openCashActionModal('numarare')" style="margin:0; padding:11px 10px; font-size:12.5px; background:white; color:var(--black-night); border:1.5px solid #cbd5e1; border-radius:11px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg> Am numărat</button>
+                    <button type="button" onclick="openCashActionModal('fond_casa')" style="margin:0; padding:11px 10px; font-size:12.5px; background:white; color:var(--black-night); border:1.5px solid #cbd5e1; border-radius:11px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> + Fond casă</button>
+                    <button type="button" onclick="openCashActionModal('corectie')" style="margin:0; padding:11px 10px; font-size:12.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:11px;"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg> Corecție Admin</button>
                 </div>
 
                 <!-- Tabel LIVE pe locatii -->
@@ -1791,15 +1926,15 @@
 
                 <!-- Praguri Alerte Editabile per Locatie -->
                 <details style="background:white; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:14px;">
-                    <summary style="cursor:pointer; font-weight:900; font-size:13px; color:var(--black-night); user-select:none;">⚙️ Praguri Alerte Push per Locație (Diferență / Ridicare Seif)</summary>
+                    <summary style="cursor:pointer; font-weight:900; font-size:13px; color:var(--black-night); user-select:none;"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg> Praguri Alerte Push per Locație (Diferență / Ridicare Seif)</summary>
                     <div id="admin-cash-thresholds-list" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
                 </details>
 
                 <!-- Timeline cu Filtre & Export CSV -->
                 <div style="background:white; border:1px solid #e2e8f0; border-radius:14px; padding:14px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-                        <h5 style="margin:0; font-size:14px; color:var(--black-night);">📜 Timeline Mișcări Numerar</h5>
-                        <button type="button" onclick="exportCashTimelineCSV()" style="width:auto; margin:0; padding:6px 12px; font-size:11.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:8px;">📥 Export CSV</button>
+                        <h5 style="margin:0; font-size:14px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg> Timeline Mișcări Numerar</h5>
+                        <button type="button" onclick="exportCashTimelineCSV()" style="width:auto; margin:0; padding:6px 12px; font-size:11.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:8px;"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Export CSV</button>
                     </div>
 
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
@@ -1812,12 +1947,12 @@
                         </select>
                         <select id="admin-cash-filter-type" onchange="loadAdminCashTimeline()" style="margin:0; padding:8px; font-size:12.5px;">
                             <option value="Toate">Toate tipurile</option>
-                            <option value="plata">🧾 Plată (Seif / Casă)</option>
-                            <option value="ridicare_seif">🤝 Predare bani</option>
-                            <option value="numarare">🌙 Numărare / Închidere</option>
+                            <option value="plata">Plată (Seif / Casă)</option>
+                            <option value="ridicare_seif">Predare bani</option>
+                            <option value="numarare">Numărare / Închidere</option>
                             <option value="incasare_numerar">Încasare numerar (Z)</option>
                             <option value="mutare_casa_seif">Mutare casă → seif</option>
-                            <option value="mutare_seif_casa">💵 Rest din seif</option>
+                            <option value="mutare_seif_casa">Rest din seif</option>
                             <option value="fond_casa">Fond casă</option>
                             <option value="corectie">Corecție admin</option>
                         </select>
@@ -1838,10 +1973,10 @@
             <div id="admin-sec-dashboard-owner" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid var(--cloud-dancer); padding-bottom: 8px;">
                     <div>
-                        <h3 style="margin: 0; color: #7332e6; font-family: 'DJ Forma', 'Montserrat', sans-serif; font-weight: 900; letter-spacing: 1px;">PULS REWIND</h3>
+                        <h3 style="margin:0; font-size:20px; font-weight:800;">Puls</h3>
                         <div id="puls-timestamp" style="font-size: 11px; color: var(--gray-text);">actualizat la --:--</div>
                     </div>
-                    <button class="btn-secondary" onclick="loadOwnerDashboard()" style="margin:0; padding:6px 14px; font-size:12px; font-weight:bold;">Actualizează</button>
+                    <button class="btn-secondary" onclick="loadOwnerDashboard()" style="width:auto; margin:0; padding:6px 14px; font-size:12px; font-weight:bold;">Actualizează</button>
                 </div>
 
                 <!-- 1. HERO: STAREA DE AZI (3 CARDURI SEMAFOR) -->
@@ -1853,7 +1988,7 @@
                         </div>
                         <div style="text-align:right;">
                             <div id="puls-cash-mini-total" style="font-size:20px; font-weight:900; color:var(--yellow-coffee);">— lei</div>
-                            <div style="font-size:10.5px; color:#a78bfa; font-weight:800;">Deschide Raport ➔</div>
+                            <div style="font-size:10.5px; color:#a78bfa; font-weight:800;">Deschide Raport →</div>
                         </div>
                     </div>
                     <h4 style="margin: 0 0 10px 0; font-size: 13px; color: var(--black-night); font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px;">1. Starea de azi</h4>
@@ -1870,7 +2005,7 @@
                         <div class="admin-product" onclick="openConsumZilnicFromPuls()" style="border: 2px solid var(--yellow-coffee); background: white; cursor: pointer;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                                 <h5 style="margin: 0; font-size: 13px; color: var(--black-night); font-weight: bold;">Top 5 Consum Azi</h5>
-                                <span style="font-size: 11px; color: #7332e6; font-weight: bold;">Consum Zilnic ➔</span>
+                                <span style="font-size: 11px; color: var(--uv); font-weight: bold;">Consum Zilnic →</span>
                             </div>
                             <div id="puls-kpi-consum-list" style="font-size: 12px;">
                                 <div class="loader">Se încarcă...</div>
@@ -1947,7 +2082,7 @@
 
     <!-- ECRAN NOU: NUMERAR SIMPLIFICAT (3 BUTOANE, BARISTĂ) -->
     <div id="screen-numerar" class="screen">
-        <h3 class="screen-header-title" style="text-align: center;">NUMERAR</h3>
+        <h3 class="screen-header-title" style="text-align: center;">Numerar</h3>
 
         <select id="cash-select-locatie" onchange="onCashLocationChange(this.value)" style="margin-bottom: 12px; font-weight: 800;">
             <option value="" disabled selected>Alege locația...</option>
@@ -1959,13 +2094,13 @@
 
         <!-- Banner: Închiderea de ieri lipsește -->
         <div id="cash-yesterday-banner" class="cash-pickup-alert hidden" style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff7ed; border-color:#fb923c;">
-            <div style="font-size:12.5px; font-weight:900; color:#9a3412;">⚠️ Închiderea de ieri lipsește</div>
+            <div style="font-size:12.5px; font-weight:900; color:#9a3412;"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Închiderea de ieri lipsește</div>
             <button type="button" onclick="openCashCloseModal({ businessDate: getYesterdayIsoDate() })" style="width:auto; margin:0; padding:8px 11px; font-size:11.5px; background:#ea580c; color:white; border-radius:9px; white-space:nowrap;">Închid ziua de ieri</button>
         </div>
 
         <!-- Memento închidere (dacă nu s-a închis ziua aproape de închidere) -->
         <div id="cash-closing-reminder" class="cash-reminder-banner hidden">
-            <div style="font-size:12.5px; font-weight:800; line-height:1.35;">🔔 Închide ziua înainte să pleci!</div>
+            <div style="font-size:12.5px; font-weight:800; line-height:1.35;"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> Închide ziua înainte să pleci!</div>
             <button type="button" onclick="openCashCloseModal()" style="width:auto; margin:0; padding:7px 11px; font-size:11.5px; background:var(--yellow-coffee); color:var(--black-night); border-radius:9px; white-space:nowrap;">Închid ziua</button>
         </div>
 
@@ -1977,15 +2112,15 @@
 
         <!-- Un singur rând de informare (suma așteptată în casă rămâne necunoscută înainte de numărare) -->
         <div class="cash-info-strip" id="cash-info-strip">
-            <span>🔐 În seif: <strong id="cash-seif-balance">— lei</strong></span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg> În seif: <strong id="cash-seif-balance">— lei</strong></span>
             <span class="sep">·</span>
-            <span>💵 Casă la ultima închidere: <strong id="cash-casa-last-count">— lei</strong></span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> Casă la ultima închidere: <strong id="cash-casa-last-count">— lei</strong></span>
         </div>
 
         <!-- 3 butoane mari pe toată lățimea (min 64px) -->
         <div class="cash-big-stack">
             <button type="button" class="cash-big-btn pay" onclick="openCashPayModal()">
-                <span class="cash-big-ico">🧾</span>
+                <span class="cash-big-ico"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></span>
                 <div>
                     <div class="cash-big-title">Am plătit ceva</div>
                     <div class="cash-big-sub">lapte, fructe, facturi, bonuri</div>
@@ -1993,7 +2128,7 @@
             </button>
 
             <button type="button" class="cash-big-btn handover" onclick="openCashHandoverModal()">
-                <span class="cash-big-ico">🤝</span>
+                <span class="cash-big-ico"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></span>
                 <div>
                     <div class="cash-big-title">Am predat bani</div>
                     <div class="cash-big-sub">lui Alexandru, Alinei sau Ionelei</div>
@@ -2002,7 +2137,7 @@
 
             <div id="cash-close-day-slot">
                 <button type="button" class="cash-big-btn close-day" onclick="openCashCloseModal()">
-                    <span class="cash-big-ico">🌙</span>
+                    <span class="cash-big-ico"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span>
                     <div>
                         <div class="cash-big-title">Închid ziua</div>
                         <div class="cash-big-sub">o dată, seara, după raportul Z</div>
@@ -2013,45 +2148,45 @@
 
         <!-- Scurtătură Admin (doar pentru admini) -->
         <div id="cash-admin-shortcut-wrap" class="hidden" style="margin-bottom:14px;">
-            <button type="button" onclick="openCashAdminFromPuls()" style="margin:0; padding:10px; font-size:12.5px; background:#f5f3ff; color:#5b21b6; border:1px solid #ddd6fe; border-radius:11px; box-shadow:none;">📊 Vezi toate locațiile (Admin → Numerar Live)</button>
+            <button type="button" onclick="openCashAdminFromPuls()" style="margin:0; padding:10px; font-size:12.5px; background:#f5f3ff; color:var(--uv-dark); border:1px solid #ddd6fe; border-radius:11px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg> Vezi toate locațiile (Admin → Numerar Live)</button>
         </div>
 
         <!-- Ultimele mișcări pe locația curentă -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <h4 style="margin:0; font-size:14px; color:var(--black-night);">Ultimele mișcări</h4>
-            <button type="button" onclick="loadBaristaCashScreen()" style="width:auto; margin:0; padding:5px 10px; font-size:11px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;">🔄 Reîncarcă</button>
+            <button type="button" onclick="loadBaristaCashScreen()" style="width:auto; margin:0; padding:5px 10px; font-size:11px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Reîncarcă</button>
         </div>
         <div id="cash-barista-loader" class="loader hidden">Se încarcă registrul...</div>
         <div id="cash-barista-history"></div>
 
         <!-- Link discret la final: Rest din seif în casă -->
         <div style="text-align:center; margin:18px 0 6px 0;">
-            <button type="button" onclick="openCashChangeModal()" style="width:auto; display:inline-block; margin:0; padding:8px 14px; background:transparent; color:#64748b; font-size:12.5px; font-weight:800; text-decoration:underline; box-shadow:none;">💵 Iau rest din seif în casă</button>
+            <button type="button" onclick="openCashChangeModal()" style="width:auto; display:inline-block; margin:0; padding:8px 14px; background:transparent; color:#64748b; font-size:12.5px; font-weight:800; text-decoration:underline; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> Iau rest din seif în casă</button>
         </div>
     </div>
 
     <!-- ECRAN 5: PROGRAM -->
     <div id="screen-program" class="screen">
-        <h3 class="screen-header-title" style="text-align: center;">PROGRAM</h3>
+        <h3 class="screen-header-title" style="text-align: center;">Program</h3>
 
         <!-- Badge Cerere Concediu / Zi Libera (pentru toti: bariste + admini) -->
         <div class="concediu-trigger-bar" onclick="openCerereConcediuModal()">
             <div style="display:flex; align-items:center; gap:9px;">
-                <span style="font-size:20px;">🏖️</span>
+                <span style="font-size:20px;"><svg class="ic" aria-hidden="true"><use href="#i-tree-palm"/></svg></span>
                 <div>
                     <div style="font-weight:900; font-size:13px; color:#78350f;">Cerere Concediu / Zi Liberă</div>
                     <div style="font-size:11px; color:#92400e;" id="prog-concediu-sub">Trimite o cerere către admini</div>
                 </div>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
-                <span id="prog-concediu-my-badge" class="concediu-badge-count hidden" style="background:#7332e6;">0</span>
+                <span id="prog-concediu-my-badge" class="concediu-badge-count hidden" style="background:var(--uv);">0</span>
                 <span style="background:#212529; color:#FBE485; font-size:11px; font-weight:900; padding:6px 10px; border-radius:8px; white-space:nowrap;">+ Cere</span>
             </div>
         </div>
 
         <div class="prog-view-toggle">
-            <button type="button" id="btn-pub-prog-excel" class="prog-view-btn active" onclick="setPublicProgramView('excel')">📊 Tabel Toate Locațiile</button>
-            <button type="button" id="btn-pub-prog-loc" class="prog-view-btn" onclick="setPublicProgramView('loc')">📍 Pe locație</button>
+            <button type="button" id="btn-pub-prog-excel" class="prog-view-btn active" onclick="setPublicProgramView('excel')"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg> Tabel Toate Locațiile</button>
+            <button type="button" id="btn-pub-prog-loc" class="prog-view-btn" onclick="setPublicProgramView('loc')"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg> Pe locație</button>
         </div>
 
         <select id="program-locatie" class="hidden" style="margin-bottom: 15px;">
@@ -2063,12 +2198,12 @@
         </select>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-            <button id="btn-program-prev" style="width: auto; margin: 0; padding: 10px 15px; background: var(--alb-cald); border: 1px solid rgba(0,0,0,0.1);">◀</button>
+            <button id="btn-program-prev" style="width: auto; margin: 0; padding: 10px 15px; background: var(--alb-cald); border: 1px solid rgba(0,0,0,0.1);"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
             <div style="text-align: center;">
                 <h4 id="program-week-label" style="margin: 0; font-size: 15px;">Săptămâna curentă</h4>
                 <div style="font-size: 12px; color: var(--gray-text);" id="program-dates-label">...</div>
             </div>
-            <button id="btn-program-next" style="width: auto; margin: 0; padding: 10px 15px; background: var(--alb-cald); border: 1px solid rgba(0,0,0,0.1);">▶</button>
+            <button id="btn-program-next" style="width: auto; margin: 0; padding: 10px 15px; background: var(--alb-cald); border: 1px solid rgba(0,0,0,0.1);"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
         </div>
 
         <div id="program-list" style="margin-bottom: 20px;">
@@ -2077,7 +2212,7 @@
     </div>
 
     <div id="screen-cont" class="screen">
-        <h3 class="screen-header-title">CONT</h3>
+        <h3 class="screen-header-title">Cont</h3>
         
         <div style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px 16px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--cloud-dancer); box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
             <div style="font-weight: 900; font-size: 16px; color: var(--black-night);" id="cont-nume-display"></div>
@@ -2088,38 +2223,38 @@
         </div>
 
         <!-- Card Trimitere / Copiere Link Aplicație Mobil -->
-        <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 16px; border-radius: 14px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.1);">
+        <div class="link-card">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
                 <div style="font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px;">
-                    📲 Trimitere Link Aplicație
+                    <svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg> Trimitere Link Aplicație
                 </div>
-                <span style="background: var(--yellow-coffee); color: var(--black-night); font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 10px; text-transform: uppercase;">Mobil / PWA</span>
+                <span style="background: var(--yellow-coffee); color: var(--black-night); font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 10px; display:none;">Mobil / PWA</span>
             </div>
-            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px; line-height: 1.4;">Trimite pe WhatsApp sau copiază link-ul direct al aplicației pentru adăugare pe ecran (Safari / Chrome).</p>
+            <p style="font-size: 12px; color: var(--gray-text); margin-bottom: 12px; line-height: 1.4;">Trimite pe WhatsApp sau copiază link-ul direct al aplicației pentru adăugare pe ecran (Safari / Chrome).</p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button onclick="partajeazaLinkAplicatie()" class="btn" style="flex: 1; min-width: 130px; background: var(--yellow-coffee); color: var(--black-night); font-weight: bold; margin: 0; font-size: 13px; padding: 10px 14px; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                    📤 Trimite pe WhatsApp
+                <button onclick="partajeazaLinkAplicatie()" class="btn" style="flex: 1; min-width: 130px; background: #1F8F4E; color: white; font-weight: bold; margin: 0; font-size: 13px; padding: 10px 14px; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                    <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Trimite pe WhatsApp
                 </button>
-                <button onclick="copiazaLinkAplicatie()" class="btn" style="flex: 1; min-width: 130px; background: rgba(255,255,255,0.15); color: white; font-weight: bold; margin: 0; font-size: 13px; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; gap: 6px;">
-                    📋 Copiază Link
+                <button onclick="copiazaLinkAplicatie()" class="btn" style="flex: 1; min-width: 130px; background: white; color: var(--black-night); font-weight: bold; margin: 0; font-size: 13px; padding: 10px 14px; border-radius: 8px; border: 1px solid #CFCBC4; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                    <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Copiază Link
                 </button>
             </div>
-            <div id="app-share-feedback" style="font-size: 12px; font-weight: bold; color: var(--yellow-coffee); margin-top: 10px; text-align: center; display: none;"></div>
+            <div id="app-share-feedback" style="font-size: 12px; font-weight: bold; color: #1F7A45; margin-top: 10px; text-align: center; display: none;"></div>
         </div>
 
         <div id="push-settings-card" class="admin-product hidden" style="border: 2px solid #cbd5e1; background: #ffffff; margin-bottom: 20px; text-align: center; border-radius: 12px; padding: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);">
             <h4 id="push-card-title" style="margin-bottom: 6px; color: var(--black-night); font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                🔔 Notificări Push
+                <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> Notificări Push
             </h4>
             <p id="push-status-text" style="font-size: 13px; color: var(--gray-text); margin-bottom: 12px; line-height: 1.4;">Se verifică statusul notificărilor pe acest dispozitiv...</p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                <button id="btn-enable-push" type="button" class="btn" onclick="requestPushPermission(true)" style="flex: 1; min-width: 150px; background: var(--black-night); color: var(--yellow-coffee); margin: 0; padding: 11px 14px; font-weight: 800; font-size: 13px; border-radius: 10px;">🔔 Activează notificările</button>
-                <button id="btn-test-push" type="button" class="btn" onclick="sendTestPushFromUI()" style="flex: 1; min-width: 150px; background: #7332e6; color: white; margin: 0; padding: 11px 14px; font-weight: 800; font-size: 13px; border-radius: 10px; display: none;">✉️ Trimite notificare test</button>
+                <button id="btn-enable-push" type="button" class="btn" onclick="requestPushPermission(true)" style="flex: 1; min-width: 150px; background: var(--black-night); color: var(--yellow-coffee); margin: 0; padding: 11px 14px; font-weight: 800; font-size: 13px; border-radius: 10px;"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> Activează notificările</button>
+                <button id="btn-test-push" type="button" class="btn" onclick="sendTestPushFromUI()" style="flex: 1; min-width: 150px; background: var(--uv); color: white; margin: 0; padding: 11px 14px; font-weight: 800; font-size: 13px; border-radius: 10px; display: none;"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Trimite notificare test</button>
             </div>
             <div id="push-error-text" style="color: #b91c1c; font-size: 12px; margin-top: 10px; font-weight: bold;"></div>
             
             <details style="font-size:11px; color:#64748b; text-align:left; margin-top:12px; border-top:1px dashed #e2e8f0; padding-top:8px; line-height:1.45;">
-                <summary style="cursor:pointer; font-weight:800; color:#475569; user-select:none;">💡 Ghid depanare notificări (Android / iOS)</summary>
+                <summary style="cursor:pointer; font-weight:800; color:#475569; user-select:none;"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg> Ghid depanare notificări (Android / iOS)</summary>
                 <div style="margin-top:6px;">
                     • Asigură-te că permisiunile de notificare sunt active în telefon pentru browser (Chrome/Safari) și pentru aplicația REWIND (Settings → Apps → REWIND → Notifications → Allow).<br>
                     • Dezactivează „Battery Saver” sau optimizarea bateriei pentru REWIND, altfel sistemul blochează notificările în fundal.<br>
@@ -2133,7 +2268,7 @@
         <div class="admin-product" style="border: 2px solid #fde68a; background: #fffdf5; margin-bottom: 20px; border-radius: 14px; padding: 15px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
                 <div style="font-weight:900; font-size:15px; color:var(--black-night); display:flex; align-items:center; gap:6px;">
-                    🏖️ Concedii & Zile Libere
+                    <svg class="ic" aria-hidden="true"><use href="#i-tree-palm"/></svg> Concedii & Zile Libere
                 </div>
                 <button type="button" onclick="openCerereConcediuModal()" style="width:auto; margin:0; padding:7px 12px; font-size:12px; background:var(--black-night); color:var(--yellow-coffee); border-radius:9px;">+ Cerere nouă</button>
             </div>
@@ -2149,11 +2284,11 @@
 
     <!-- ECRAN GHID -->
     <div id="screen-ghid" class="screen">
-        <h3 class="screen-header-title">GHID</h3>
+        <h3 class="screen-header-title">Ghid</h3>
         
         <!-- Toggle Chips: Proceduri / Notițe / Rețetar -->
         <div style="display: flex; gap: 6px; margin-bottom: 15px;">
-            <button id="chip-proceduri" class="btn" style="flex: 1; margin: 0; padding: 10px 4px; font-size: 12px; background: var(--black-night); color: white;">️ Proceduri</button>
+            <button id="chip-proceduri" class="btn" style="flex: 1; margin: 0; padding: 10px 4px; font-size: 12px; background: var(--black-night); color: white;">Proceduri</button>
             <button id="chip-notite" class="btn" style="flex: 1; margin: 0; padding: 10px 4px; font-size: 12px; background: var(--cloud-dancer); color: var(--black-night); position: relative;">
                  Notițe
                 <span id="badge-notite-unread" class="hidden" style="position: absolute; top: -3px; right: -3px; background: #e11d48; color: white; font-size: 10px; font-weight: bold; border-radius: 10px; padding: 1px 5px; min-width: 12px; text-align: center;">0</span>
@@ -2172,7 +2307,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                 <h4 style="margin: 0; color: var(--black-night);">Notițe de Tură</h4>
                 <div style="display: inline-flex; align-items: center; gap: 4px; background: var(--alb-cald); border: 1px solid var(--yellow-coffee); border-radius: 20px; padding: 4px 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
-                    <span style="font-size: 13px;">📍</span>
+                    <span style="font-size: 13px;"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
                     <select id="select-notite-locatie" onchange="onNotiteLocatieChange(this.value)" style="border: none; background: transparent; font-size: 13px; font-weight: bold; color: var(--black-night); outline: none; cursor: pointer; padding: 2px 0;">
                         <option value="Miroslava">Miroslava</option>
                         <option value="Pacurari">Kaufland Păcurari</option>
@@ -2263,8 +2398,8 @@
 <!-- 1. MODAL: AM PLĂTIT CEVA (§2) -->
 <div id="modal-cash-pay" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1121; width:94%; max-width:410px; max-height:92vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0; font-size:18px; color:var(--black-night);">🧾 Am plătit ceva</h3>
-        <button type="button" onclick="closeAllCashModals()" style="width:32px; height:32px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+        <h3 style="margin:0; font-size:18px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Am plătit ceva</h3>
+        <button type="button" onclick="closeAllCashModals()" style="width:32px; height:32px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
 
     <div id="cash-pay-err" class="cash-inline-err hidden"></div>
@@ -2277,8 +2412,8 @@
     <div style="margin-bottom:12px;">
         <label style="display:block; font-size:12px; font-weight:900; color:var(--black-night); margin-bottom:4px;">2. De unde ai luat banii? *</label>
         <div class="cash-pocket-pick">
-            <button type="button" id="cash-pay-btn-seif" onclick="selectCashPayPocket('seif')">🔐 SEIF</button>
-            <button type="button" id="cash-pay-btn-casa" onclick="selectCashPayPocket('casa')">💵 CASĂ</button>
+            <button type="button" id="cash-pay-btn-seif" onclick="selectCashPayPocket('seif')"><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg> SEIF</button>
+            <button type="button" id="cash-pay-btn-casa" onclick="selectCashPayPocket('casa')"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> CASĂ</button>
         </div>
     </div>
 
@@ -2289,9 +2424,9 @@
 
     <div style="margin-bottom:12px;">
         <label style="display:block; font-size:12px; font-weight:900; color:var(--black-night); margin-bottom:4px;">4. Ce hârtie ai?</label>
-        <div class="prog-view-toggle" style="margin-bottom:0;">
-            <button type="button" id="cash-pay-doc-factura" class="prog-view-btn" onclick="selectCashPayDoc('factura')">📄 Factură</button>
-            <button type="button" id="cash-pay-doc-bon" class="prog-view-btn active" onclick="selectCashPayDoc('bon')">🧾 Bon</button>
+        <div class="prog-view-toggle paper-toggle" style="margin-bottom:0;">
+            <button type="button" id="cash-pay-doc-factura" class="prog-view-btn" onclick="selectCashPayDoc('factura')"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg> Factură</button>
+            <button type="button" id="cash-pay-doc-bon" class="prog-view-btn active" onclick="selectCashPayDoc('bon')"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Bon</button>
             <button type="button" id="cash-pay-doc-fara" class="prog-view-btn" onclick="selectCashPayDoc('fara')">Fără</button>
         </div>
     </div>
@@ -2302,7 +2437,7 @@
     </div>
 
     <div id="cash-pay-photo-wrap" style="margin-bottom:12px;">
-        <label id="cash-pay-photo-label" style="display:block; font-size:12px; font-weight:900; color:var(--black-night); margin-bottom:4px;">📷 Poză bon (recomandat)</label>
+        <label id="cash-pay-photo-label" style="display:block; font-size:12px; font-weight:900; color:var(--black-night); margin-bottom:4px;"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Poză bon (recomandat)</label>
         <input type="file" id="cash-pay-photo-file" accept="image/*" capture="environment" style="margin:0; padding:8px; font-size:12.5px;">
     </div>
 
@@ -2329,8 +2464,8 @@
 <!-- 2. MODAL: ÎNCHID ZIUA (§3) -->
 <div id="modal-cash-close" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1121; width:94%; max-width:410px; max-height:92vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="cash-close-title" style="margin:0; font-size:18px; color:var(--black-night);">🌙 Închid ziua</h3>
-        <button type="button" onclick="closeAllCashModals()" style="width:32px; height:32px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+        <h3 id="cash-close-title" style="margin:0; font-size:18px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> Închid ziua</h3>
+        <button type="button" onclick="closeAllCashModals()" style="width:32px; height:32px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <p id="cash-close-sub" style="font-size:12px; color:#64748b; margin:0 0 12px 0; line-height:1.4;">Trece cele 3 sume de la finalul turei.</p>
 
@@ -2353,7 +2488,7 @@
     </div>
 
     <details id="cash-close-safe-details" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:10px 12px; margin-bottom:12px;">
-        <summary style="cursor:pointer; font-size:12.5px; font-weight:800; color:#475569; user-select:none;">🔐 Am numărat și seiful (opțional)</summary>
+        <summary style="cursor:pointer; font-size:12.5px; font-weight:800; color:#475569; user-select:none;"><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg> Am numărat și seiful (opțional)</summary>
         <div style="margin-top:8px;">
             <div style="font-size:11px; color:#64748b; margin-bottom:4px;">Total numărat în seif, <b>după</b> ce ai pus banii de azi.</div>
             <input type="text" inputmode="decimal" id="cash-close-safe-counted" oninput="hideCashCloseDiffWarn()" placeholder="Lasă gol dacă nu ai numărat seiful" style="margin:0; padding:10px; font-size:16px; font-weight:900; text-align:center;">
@@ -2380,8 +2515,8 @@
 <!-- 3. MODAL: AM PREDAT BANI (§4) -->
 <div id="modal-cash-handover" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1121; width:94%; max-width:400px; max-height:92vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:18px; color:var(--black-night);">🤝 Am predat bani</h3>
-        <button type="button" onclick="closeAllCashModals()" style="width:32px; height:32px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+        <h3 style="margin:0; font-size:18px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg> Am predat bani</h3>
+        <button type="button" onclick="closeAllCashModals()" style="width:32px; height:32px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <p style="font-size:12px; color:#64748b; margin:0 0 12px 0;">Banii pleacă din SEIF. Persoana care i-a primit va confirma suma.</p>
 
@@ -2404,15 +2539,15 @@
 
     <div style="display:flex; gap:10px; margin-top:6px;">
         <button type="button" onclick="closeAllCashModals()" style="flex:1; margin:0; padding:13px; background:var(--cloud-dancer); color:var(--black-night); box-shadow:none;">Renunță</button>
-        <button type="button" id="btn-cash-handover-submit" onclick="submitCashHandoverModal()" style="flex:1.6; margin:0; padding:13px; background:#7332e6; color:white; font-size:15px;">Salvează</button>
+        <button type="button" id="btn-cash-handover-submit" onclick="submitCashHandoverModal()" style="flex:1.6; margin:0; padding:13px; background:var(--uv); color:white; font-size:15px;">Salvează</button>
     </div>
 </div>
 
 <!-- 4. MODAL: REST DIN SEIF ÎN CASĂ (§1 link discret) -->
 <div id="modal-cash-change" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1121; width:92%; max-width:380px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:17px; color:var(--black-night);">💵 Rest din seif în casă</h3>
-        <button type="button" onclick="closeAllCashModals()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+        <h3 style="margin:0; font-size:17px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> Rest din seif în casă</h3>
+        <button type="button" onclick="closeAllCashModals()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <p style="font-size:12px; color:#64748b; margin:0 0 12px 0;">Scade suma din SEIF și o adaugă în CASĂ (sertar).</p>
     <div id="cash-change-err" class="cash-inline-err hidden"></div>
@@ -2429,8 +2564,8 @@
 <!-- 5. MODAL: ANULEAZĂ MIȘCARE (§5) -->
 <div id="modal-cash-void" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1121; width:92%; max-width:390px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:17px; color:#991b1b;">🗑️ Anulează înregistrarea</h3>
-        <button type="button" onclick="closeAllCashModals()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+        <h3 style="margin:0; font-size:17px; color:#991b1b;"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg> Anulează înregistrarea</h3>
+        <button type="button" onclick="closeAllCashModals()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <p id="cash-void-summary" style="font-size:12.5px; color:#334155; background:#f8fafc; padding:10px; border-radius:10px; margin:0 0 12px 0; line-height:1.4;"></p>
     <div id="cash-void-err" class="cash-inline-err hidden"></div>
@@ -2447,8 +2582,8 @@
 <!-- 6. MODAL ADMIN: NUMĂRARE / FOND CASĂ / RIDICARE SEIF / CORECȚIE -->
 <div id="modal-cash-action" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 18px 45px rgba(0,0,0,0.35); z-index:1121; width:93%; max-width:400px; max-height:90vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="modal-cash-title" style="margin:0; font-size:17px; color:var(--black-night);">💰 Operațiune Admin</h3>
-        <button type="button" onclick="closeAllCashModals()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+        <h3 id="modal-cash-title" style="margin:0; font-size:17px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> Operațiune Admin</h3>
+        <button type="button" onclick="closeAllCashModals()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <p id="modal-cash-desc" style="font-size:12px; color:var(--gray-text); margin-bottom:12px; line-height:1.4;"></p>
     <div id="modal-cash-admin-err" class="cash-inline-err hidden"></div>
@@ -2466,16 +2601,16 @@
     <div id="modal-cash-pocket-wrap" class="hidden" style="margin-bottom:10px;">
         <label style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Unde?</label>
         <div class="prog-view-toggle" style="margin-bottom:0;">
-            <button type="button" id="btn-cash-pocket-seif" class="prog-view-btn active" onclick="setCashModalPocket('seif')">🔐 SEIF</button>
-            <button type="button" id="btn-cash-pocket-casa" class="prog-view-btn" onclick="setCashModalPocket('casa')">💵 CASĂ (Sertar)</button>
+            <button type="button" id="btn-cash-pocket-seif" class="prog-view-btn active" onclick="setCashModalPocket('seif')"><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg> SEIF</button>
+            <button type="button" id="btn-cash-pocket-casa" class="prog-view-btn" onclick="setCashModalPocket('casa')"><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg> CASĂ (Sertar)</button>
         </div>
     </div>
 
     <div id="modal-cash-sign-wrap" class="hidden" style="margin-bottom:10px;">
         <label style="display:block; font-size:11.5px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Sens corecție</label>
         <div class="prog-view-toggle" style="margin-bottom:0;">
-            <button type="button" id="btn-cash-sign-plus" class="prog-view-btn active" onclick="setCashModalSign(1)">➕ Intrare (+)</button>
-            <button type="button" id="btn-cash-sign-minus" class="prog-view-btn" onclick="setCashModalSign(-1)">➖ Ieșire (-)</button>
+            <button type="button" id="btn-cash-sign-plus" class="prog-view-btn active" onclick="setCashModalSign(1)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Intrare (+)</button>
+            <button type="button" id="btn-cash-sign-minus" class="prog-view-btn" onclick="setCashModalSign(-1)"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg> Ieșire (-)</button>
         </div>
     </div>
 
@@ -2511,18 +2646,18 @@
 <div id="modal-concediu-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.55); z-index:1100;" onclick="closeCerereConcediuModal()"></div>
 <div id="modal-cerere-concediu" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,0.35); z-index:1101; width:92%; max-width:390px; max-height:90vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0; font-size:17px; color:var(--black-night);">🏖️ Cerere Concediu / Zi Liberă</h3>
-        <button type="button" onclick="closeCerereConcediuModal()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;">✕</button>
+        <h3 style="margin:0; font-size:17px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-tree-palm"/></svg> Cerere Concediu / Zi Liberă</h3>
+        <button type="button" onclick="closeCerereConcediuModal()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f5f9; color:#334155; font-size:15px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <p style="font-size:12px; color:var(--gray-text); margin-bottom:12px;">Cererea va apărea imediat în panoul Admin (cu notificare) pentru aprobare.</p>
 
     <div style="margin-bottom:10px;">
         <label style="display:block; font-size:12px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Tip cerere</label>
         <select id="concediu-tip" style="margin:0; padding:11px; font-size:14px;">
-            <option value="Concediu de odihnă">🏖️ Concediu de odihnă</option>
-            <option value="Zi liberă">📅 Zi liberă</option>
-            <option value="Concediu medical">🏥 Concediu medical</option>
-            <option value="Eveniment / Alt motiv">📝 Eveniment / Alt motiv</option>
+            <option value="Concediu de odihnă">Concediu de odihnă</option>
+            <option value="Zi liberă">Zi liberă</option>
+            <option value="Concediu medical">Concediu medical</option>
+            <option value="Eveniment / Alt motiv">Eveniment / Alt motiv</option>
         </select>
     </div>
 
@@ -2537,7 +2672,7 @@
         </div>
     </div>
 
-    <div id="concediu-days-preview" style="font-size:12px; font-weight:800; color:#7332e6; background:#f5f3ff; border-radius:8px; padding:7px 10px; margin-bottom:10px; text-align:center;"></div>
+    <div id="concediu-days-preview" style="font-size:12px; font-weight:800; color:var(--uv); background:#f5f3ff; border-radius:8px; padding:7px 10px; margin-bottom:10px; text-align:center;"></div>
 
     <div style="margin-bottom:14px;">
         <label style="display:block; font-size:12px; font-weight:800; color:var(--black-night); margin-bottom:4px;">Observații (opțional)</label>
@@ -2810,33 +2945,33 @@
         if (state === 'active') {
             card.style.border = '2px solid #bbf7d0';
             card.style.background = '#f0fdf4';
-            if (titleEl) { titleEl.textContent = '🔔 Notificări Push: Active'; titleEl.style.color = '#15803d'; }
+            if (titleEl) { titleEl.textContent = 'Notificări Push: Active'; titleEl.style.color = '#15803d'; }
             if (statusEl) { statusEl.textContent = statusMsg || 'Primești alerte de stoc și facturi pe acest dispozitiv.'; statusEl.style.color = '#166534'; }
             if (btnEnable) {
                 btnEnable.style.display = 'inline-block';
                 btnEnable.style.background = 'var(--black-night)';
                 btnEnable.style.color = 'var(--yellow-coffee)';
-                btnEnable.textContent = '🔄 Reactivează notificările';
+                btnEnable.textContent = 'Reactivează notificările';
                 btnEnable.disabled = false;
             }
             if (btnTest) btnTest.style.display = 'inline-block';
         } else if (state === 'unsupported') {
             card.style.border = '2px solid #fde68a';
             card.style.background = '#fffbeb';
-            if (titleEl) { titleEl.textContent = '🔔 Notificări Push indisponibile aici'; titleEl.style.color = '#92400e'; }
+            if (titleEl) { titleEl.textContent = 'Notificări Push indisponibile aici'; titleEl.style.color = '#92400e'; }
             if (statusEl) { statusEl.textContent = statusMsg || 'Pe iPhone, adaugă aplicația pe Ecranul Principal (Share → Add to Home Screen) și deschide-o de acolo pentru a activa notificările.'; statusEl.style.color = '#78350f'; }
             if (btnEnable) btnEnable.style.display = 'none';
             if (btnTest) btnTest.style.display = 'none';
         } else {
             card.style.border = '2px solid #fecaca';
             card.style.background = '#fff5f5';
-            if (titleEl) { titleEl.textContent = '⚠️ Notificările sunt oprite'; titleEl.style.color = '#b91c1c'; }
+            if (titleEl) { titleEl.textContent = 'Notificările sunt oprite'; titleEl.style.color = '#b91c1c'; }
             if (statusEl) { statusEl.textContent = statusMsg || 'Apasă butonul de mai jos pentru a le activa pe acest dispozitiv.'; statusEl.style.color = '#7f1d1d'; }
             if (btnEnable) {
                 btnEnable.style.display = 'inline-block';
                 btnEnable.style.background = '#b91c1c';
                 btnEnable.style.color = 'white';
-                btnEnable.textContent = '🔔 Activează notificările';
+                btnEnable.textContent = 'Activează notificările';
                 btnEnable.disabled = false;
             }
             if (btnTest) btnTest.style.display = 'none';
@@ -2950,7 +3085,7 @@
             const { data, error } = await supabaseClient.functions.invoke('send-notification', {
                 body: {
                     targetUserId: currentUser ? currentUser.id : undefined,
-                    title: '🔔 Test Notificare REWIND',
+                    title: 'Test Notificare REWIND',
                     body: 'Notificările push funcționează perfect pe acest dispozitiv!'
                 }
             });
@@ -2968,7 +3103,7 @@
         } finally {
             if (btnTest) {
                 btnTest.disabled = false;
-                btnTest.textContent = '✉️ Trimite notificare test';
+                btnTest.textContent = 'Trimite notificare test';
             }
         }
     }
@@ -3121,24 +3256,24 @@
                 const pRosu = prodMonor && prodMonor.prag_minim !== null ? parseFloat(prodMonor.prag_minim) : 20;
                 const pGalben = prodMonor && prodMonor.prag_galben !== null ? parseFloat(prodMonor.prag_galben) : 35;
 
-                let culoare = 'var(--green-matcha)';
+                let culoare = '#1F7A45';
                 let bg = 'rgba(164, 198, 57, 0.1)';
                 if (stoc < pRosu) {
-                    culoare = 'red';
+                    culoare = '#B3261E';
                     bg = 'rgba(255, 0, 0, 0.1)';
                 } else if (stoc < pGalben) {
-                    culoare = '#e6a800'; // dark yellow/orange for better visibility
+                    culoare = '#8A6100'; // dark yellow/orange for better visibility
                     bg = 'rgba(255, 193, 7, 0.1)';
                 }
 
                 html += `
                     <div style="display:flex; justify-content:space-between; align-items:center; padding: 10px; margin-bottom: 5px; border-radius: 8px; background: ${bg}; border-left: 4px solid ${culoare};">
                         <div>
-                            <div style="font-weight: bold; color: var(--black-night);">${loc}</div>
+                            <div style="font-weight: bold; color: var(--black-night);">${getLocatieLabel(loc)}</div>
                             <div style="font-size: 11px; color: var(--gray-text);">Ultimul: ${dataInv}</div>
                         </div>
                         <div style="font-size: 20px; font-weight: bold; color: ${culoare};">
-                            ${stoc} <span style="font-size:12px; font-weight:normal;">buc</span>
+                            ${stoc} <span style="font-size:12px; font-weight:normal;">L</span>
                         </div>
                     </div>
                 `;
@@ -3241,7 +3376,7 @@
 
         let html = `
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:2px solid var(--cloud-dancer); padding-bottom:6px;">
-                <h4 style="margin:0; font-size:15px; color:var(--black-night);">💰 Fluturași de Salariu</h4>
+                <h4 style="margin:0; font-size:15px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> Fluturași de Salariu</h4>
                 <span style="font-size:10px; font-weight:800; color:var(--gray-text);">${sortedYMs.length} ${sortedYMs.length === 1 ? 'lună' : 'luni'}</span>
             </div>
         `;
@@ -3293,16 +3428,16 @@
             if (isCurrentMonth && !staticSlip) {
                 const netPanaAzi = isSalariuFix ? (salariuFixSuma + sumBonus) : (orePanaAzi * tarifOrar + sumBonus);
                 html += `
-                <div class="report-item" style="margin-bottom: 14px; border: 1.5px dashed #7332e6; background: #faf8ff; border-radius: 12px;">
+                <div class="report-item" style="margin-bottom: 14px; border: 1.5px dashed var(--uv); background: #faf8ff; border-radius: 12px;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom: 8px;">
                         <div>
                             <strong style="font-size:15px; color:var(--black-night);">${numeLuna}</strong>
                             <div style="margin-top:3px;">
-                                <span style="display:inline-block; font-size:10px; font-weight:800; padding:2px 8px; border-radius:10px; background:#ede9fe; color:#6d28d9;">⏳ Lună în curs</span>
+                                <span style="display:inline-block; font-size:10px; font-weight:800; padding:2px 8px; border-radius:10px; background:#ede9fe; color:var(--uv-dark);"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg> Lună în curs</span>
                             </div>
                         </div>
                         <div style="text-align:right;">
-                            <div style="font-weight:900; color:#7332e6; font-size: 18px;">${fmtLei(netPanaAzi)} lei</div>
+                            <div style="font-weight:900; color:var(--uv); font-size: 18px;">${fmtLei(netPanaAzi)} lei</div>
                             <div style="font-size:10px; color:var(--gray-text);">acumulat până azi</div>
                         </div>
                     </div>
@@ -3311,14 +3446,14 @@
                         <div style="text-align:right;">Bonusuri: <strong>${fmtLei(bonusDisplay)} lei</strong></div>
                         ${oreTotale > orePanaAzi ? `<div style="grid-column:span 2; color:#475569; border-top:1px dashed #e2e8f0; padding-top:5px;">Estimat toată luna (${fmtHours(oreTotale)}h · ${zileTotale} ture): <strong>~${fmtLei(netDisplay)} lei</strong></div>` : ''}
                     </div>
-                    <div style="margin-top: 8px; font-size: 11px; color: #6b21a8; font-weight: 700;">
-                        📅 Se închide automat la finalul lunii → plata pe ${dataPlatii}
+                    <div style="margin-top: 8px; font-size: 11px; color: var(--uv-dark); font-weight: 700;">
+                        <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Se închide automat la finalul lunii → plata pe ${dataPlatii}
                     </div>
                 </div>`;
             } else {
                 // Lună trecută încheiată automat (sau închisă manual)
                 const isPaidLikely = todayIso >= `${nextYear}-${String(nextMonthIdx + 1).padStart(2, '0')}-15`;
-                const badgeText = staticSlip ? '✅ Închis oficial' : (isPaidLikely ? '✅ Închis · Plătit' : '✅ Închis automat');
+                const badgeText = staticSlip ? 'Închis oficial' : (isPaidLikely ? 'Închis · Plătit' : 'Închis automat');
                 const badgeBg = isPaidLikely ? '#dcfce7' : '#fef3c7';
                 const badgeColor = isPaidLikely ? '#166534' : '#92400e';
 
@@ -3339,10 +3474,10 @@
                     <div style="font-size: 12.5px; color: #334155; display:grid; grid-template-columns: 1fr 1fr; gap: 6px; background:#f8fafc; padding:9px 10px; border-radius:9px;">
                         <div>Ore lucrate: <strong>${fmtHours(oreDisplay)}h</strong>${zileTotale > 0 ? ` <span style="color:var(--gray-text); font-size:11px;">(${zileTotale} ture)</span>` : ''}</div>
                         <div style="text-align:right;">Bonusuri: <strong>${fmtLei(bonusDisplay)} lei</strong></div>
-                        ${bonusMotive.length > 0 ? `<div style="grid-column:span 2; font-size:11px; color:#64748b; border-top:1px dashed #e2e8f0; padding-top:4px;">🎁 ${escapeHtml(bonusMotive.join(', '))}</div>` : ''}
+                        ${bonusMotive.length > 0 ? `<div style="grid-column:span 2; font-size:11px; color:#64748b; border-top:1px dashed #e2e8f0; padding-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> ${escapeHtml(bonusMotive.join(', '))}</div>` : ''}
                     </div>
                     <div style="margin-top: 8px; font-size: 12px; color: var(--success); font-weight: 700;">
-                        📅 Data plății: ${dataPlatii}
+                        <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Data plății: ${dataPlatii}
                     </div>
                 </div>`;
             }
@@ -3352,6 +3487,7 @@
     }
 
     function switchScreen(screenId, navEl) {
+        updateHeadUser();
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById('screen-' + screenId).classList.add('active');
         
@@ -3389,6 +3525,7 @@
             loadProgramData();
             loadConcediiAll();
         }
+        if (screenId === 'admin') renderAdminProducts();
         if (screenId === 'cont' || screenId === 'admin') {
             loadConcediiAll();
         }
@@ -3553,6 +3690,7 @@
             if (q.locatie === loc) stateInventar[q.produs_id] = { stoc: q.stoc, necesar: q.necesar };
         });
         inventarLoadedLoc = loc;
+        updateHeadUser();
         modificariSesiune = getModificariLocatie(loc);
         renderInventarUI();
         updateStocSaveStatus();
@@ -3596,16 +3734,16 @@
 
             const header = document.createElement('div');
             header.className = 'accordion-header';
-            header.innerHTML = `<span>${catName} (${produseCat.length})</span> <span>▼</span>`;
+            header.innerHTML = `<span>${catName} (${produseCat.length})</span> <svg class="ic chev"><use href="#i-chevron-down"/></svg>`;
             
             const content = document.createElement('div');
             content.className = 'accordion-content';
             // Deschide acordeonul automat dacă se face o căutare specifică
-            if (searchTerm.length > 1) content.classList.add('open');
+            if (searchTerm.length > 1) { content.classList.add('open'); header.classList.add('open'); }
 
             header.onclick = () => {
                 content.classList.toggle('open');
-                header.querySelector('span:last-child').textContent = content.classList.contains('open') ? '▲' : '▼';
+                header.classList.toggle('open', content.classList.contains('open'));
             };
 
             produseCat.forEach(p => {
@@ -3802,7 +3940,7 @@
         if (!el) return;
         const n = Object.keys(stocQueue).length;
         if (n > 0 && stocLastError) {
-            el.textContent = `⏳ ${n} ${n === 1 ? 'produs așteaptă' : 'produse așteaptă'} internetul. Sunt păstrate pe telefon și se trimit singure.`;
+            el.textContent = `${n} ${n === 1 ? 'produs așteaptă' : 'produse așteaptă'} internetul. Sunt păstrate pe telefon și se trimit singure.`;
             el.style.color = '#b45309';
         } else if (n > 0) {
             el.textContent = 'Se salvează...';
@@ -3848,7 +3986,7 @@
             const totSalvat = await flushStocQueue() || await flushStocQueue();
             if (!totSalvat) {
                 btn.disabled = false;
-                btn.textContent = '⏳ Așteaptă internetul — apasă din nou';
+                btn.textContent = 'Așteaptă internetul — apasă din nou';
                 btn.style.background = '#b45309';
                 btn.style.color = 'white';
                 setTimeout(() => {
@@ -3882,9 +4020,9 @@
                         const pRosuM = prodMonor && prodMonor.prag_minim != null ? parseFloat(prodMonor.prag_minim) : 20;
                         const pGalbenM = prodMonor && prodMonor.prag_galben != null ? parseFloat(prodMonor.prag_galben) : 35;
                         if (stocM < pRosuM) {
-                            monorAlertStr = `🔴 Lapte Monor Critic: ${stocM} L (prag ${pRosuM})`;
+                            monorAlertStr = `Lapte Monor Critic: ${stocM} L (prag ${pRosuM})`;
                         } else if (stocM < pGalbenM) {
-                            monorAlertStr = `🟡 Lapte Monor Atenție: ${stocM} L (prag ${pGalbenM})`;
+                            monorAlertStr = `Lapte Monor Atenție: ${stocM} L (prag ${pGalbenM})`;
                         }
                     }
                 }
@@ -4065,7 +4203,7 @@
                 if (dataLoc) {
                     const hasNecesar = dataLoc.necesar !== '—' && dataLoc.necesar !== '';
                     locHTML += `<div class="report-loc ${hasNecesar ? 'has-necesar' : ''}">
-                        📍 ${loc}: Stoc ${dataLoc.stoc} &rarr; Necesar ${dataLoc.necesar}
+                        <svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg> ${loc}: Stoc ${dataLoc.stoc} &rarr; Necesar ${dataLoc.necesar}
                     </div>`;
                 }
             }
@@ -4073,7 +4211,7 @@
             item.innerHTML = `
                 <div class="report-item-header">
                     <span> ${p.nume} <small>(${p.canal})</small></span>
-                    <span style="color:var(--error);">TOTAL: ${totalDisplay} ${p.unitate}</span>
+                    <span style="white-space:nowrap; font-weight:800; color:var(--uv);">${totalDisplay} ${p.unitate}</span>
                 </div>
                 ${locHTML}
             `;
@@ -4111,7 +4249,7 @@
                 for (const loc of ['Miroslava', 'Pacurari', 'Alexandru', 'Tudor']) {
                     const dataLoc = p.locatii[loc];
                     if (dataLoc && dataLoc.necesar !== '—' && dataLoc.necesar !== '') {
-                        text += `   📍 ${loc}: Stoc ${dataLoc.stoc} -> Necesar ${dataLoc.necesar}\n`;
+                        text += `   ${loc}: Stoc ${dataLoc.stoc} -> Necesar ${dataLoc.necesar}\n`;
                     }
                 }
             }
@@ -4145,8 +4283,8 @@
         if (activeBtn) {
             activeBtn.className = '';
             if (activeBtnId === 'btn-centralizator-consum') {
-                activeBtn.style.background = 'var(--yellow-coffee)';
-                activeBtn.style.color = 'var(--black-night)';
+                activeBtn.style.background = 'var(--uv)';
+                activeBtn.style.color = 'white';
             }
         }
     }
@@ -4460,7 +4598,7 @@
         } else {
             const sVal = document.getElementById('consum-data-start')?.value || '';
             const eVal = document.getElementById('consum-data-end')?.value || '';
-            dateInfoStr = `perioada ${sVal} ➔ ${eVal}`;
+            dateInfoStr = `perioada ${sVal} → ${eVal}`;
         }
 
         let items = dateConsumCache.filter(item => {
@@ -4514,8 +4652,8 @@
             const catItems = grouped[cat];
             html += `
                 <tr style="background:#f3e8ff; border-top:2px solid #d8b4fe; border-bottom:1px solid #d8b4fe;">
-                    <td colspan="${loc === 'Toate' ? 5 : 4}" style="padding:8px 12px; font-weight:bold; color:#7332e6; font-size:12px; letter-spacing:0.5px;">
-                        📂 ${escapeHtml(cat.toUpperCase())} (${catItems.length})
+                    <td colspan="${loc === 'Toate' ? 5 : 4}" style="padding:8px 12px; font-weight:bold; color:var(--uv); font-size:12px; letter-spacing:0.5px;">
+                        <svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> ${escapeHtml(cat.toUpperCase())} (${catItems.length})
                     </td>
                 </tr>
             `;
@@ -4567,10 +4705,10 @@
         } else {
             const sVal = document.getElementById('consum-data-start')?.value || '';
             const eVal = document.getElementById('consum-data-end')?.value || '';
-            dateHeader = ` Perioadă: ${sVal} ➔ ${eVal}`;
+            dateHeader = ` Perioadă: ${sVal} → ${eVal}`;
         }
 
-        let text = ` *RAPORT CONSUM REWIND*\n📍 Locație: ${loc}\n${dateHeader}\n-----------------------------------\n`;
+        let text = ` *RAPORT CONSUM REWIND*\nLocație: ${loc}\n${dateHeader}\n-----------------------------------\n`;
         
         let count = 0;
         dateConsumCache.forEach(item => {
@@ -4850,7 +4988,7 @@
             html += `
                 <div style="background: white; border-left: 4px solid ${isActive ? '#e11d48' : '#22c55e'}; border-radius: 8px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); font-size: 13px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-weight: bold; color: var(--black-night);">📍 ${escapeHtml(n.locatie)}</span>
+                        <span style="font-weight: bold; color: var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg> ${escapeHtml(n.locatie)}</span>
                         <span style="font-size: 11px; font-weight: bold; background: ${isActive ? '#ffe4e6' : '#e6f4ea'}; color: ${isActive ? '#e11d48' : '#137333'}; padding: 2px 8px; border-radius: 10px;">${isActive ? 'În așteptare' : 'Rezolvată'}</span>
                     </div>
                     <div style="margin-bottom: 8px; white-space: pre-wrap; color: var(--black-night);">${escapeHtml(n.text)}</div>
@@ -5010,11 +5148,11 @@
             const dayLabel = dObj.toLocaleDateString('ro-RO', { weekday: 'narrow', day: 'numeric' });
             const val = dailyVals[idx];
             const pct = Math.max(8, Math.round((val / maxVal) * 100));
-            const barColor = val > 0 ? 'linear-gradient(180deg, #7332e6 0%, #a855f7 100%)' : '#e2e8f0';
+            const barColor = val > 0 ? 'linear-gradient(180deg, var(--uv) 0%, var(--uv) 100%)' : '#e2e8f0';
 
             html += `
                 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
-                    <div style="font-size: 10px; font-weight: bold; color: ${val > 0 ? '#7332e6' : 'var(--gray-text)'}; margin-bottom: 4px;">${val > 0 ? val : ''}</div>
+                    <div style="font-size: 10px; font-weight: bold; color: ${val > 0 ? 'var(--uv)' : 'var(--gray-text)'}; margin-bottom: 4px;">${val > 0 ? val : ''}</div>
                     <div style="width: 100%; max-width: 24px; height: ${pct}%; background: ${barColor}; border-radius: 4px 4px 0 0; transition: height 0.3s;" title="${dStr}: ${val} ${unitate}"></div>
                     <div style="font-size: 10px; color: var(--gray-text); margin-top: 6px; font-weight: bold; text-align: center;">${dayLabel}</div>
                 </div>
@@ -5072,10 +5210,10 @@
                 <div>
                     <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
                         <span style="font-weight:bold; color:var(--black-night);">${escapeHtml(emp.nume)}</span>
-                        <span style="font-weight:bold; color:#7332e6;">${emp.totalOre} ore</span>
+                        <span style="font-weight:bold; color:var(--uv);">${emp.totalOre} ore</span>
                     </div>
                     <div style="background:#f1f5f9; height:8px; border-radius:4px; overflow:hidden;">
-                        <div style="background:linear-gradient(90deg, #7332e6 0%, #3b82f6 100%); width:${pct}%; height:100%; border-radius:4px; transition:width 0.3s;"></div>
+                        <div style="background:linear-gradient(90deg, var(--uv) 0%, #3b82f6 100%); width:${pct}%; height:100%; border-radius:4px; transition:width 0.3s;"></div>
                     </div>
                 </div>
             `;
@@ -5152,16 +5290,16 @@
 
             let borderStyle = '2px solid #22c55e';
             let bgStyle = '#f0fdf4';
-            let statusBadge = '<span style="background:#dcfce7; color:#15803d; font-weight:bold; font-size:11px; padding:2px 8px; border-radius:10px;">🟢 Stoc OK</span>';
+            let statusBadge = '<span style="background:#dcfce7; color:#15803d; font-weight:bold; font-size:11px; padding:2px 8px; border-radius:10px;"><span class="dot dot-g"></span>Stoc OK</span>';
 
             if (criticeCount > 0) {
                 borderStyle = '2px solid #ef4444';
                 bgStyle = '#fef2f2';
-                statusBadge = `<span style="background:#fee2e2; color:#b91c1c; font-weight:bold; font-size:11px; padding:2px 8px; border-radius:10px;">🔴 ${criticeCount} critice</span>`;
+                statusBadge = `<span style="background:#fee2e2; color:#b91c1c; font-weight:bold; font-size:11px; padding:2px 8px; border-radius:10px;"><span class="dot dot-r"></span>${criticeCount} critice</span>`;
             } else if (atentionariCount > 0) {
                 borderStyle = '2px solid #f59e0b';
                 bgStyle = '#fffbeb';
-                statusBadge = `<span style="background:#fef3c7; color:#b45309; font-weight:bold; font-size:11px; padding:2px 8px; border-radius:10px;">🟡 ${atentionariCount} atenționări</span>`;
+                statusBadge = `<span style="background:#fef3c7; color:#b45309; font-weight:bold; font-size:11px; padding:2px 8px; border-radius:10px;"><span class="dot dot-a"></span>${atentionariCount} atenționări</span>`;
             }
 
             html += `
@@ -5170,14 +5308,14 @@
                         <h4 style="margin: 0; font-weight: bold; font-size: 15px; color: var(--black-night);">${escapeHtml(locLabel)}</h4>
                         <div style="display: flex; gap: 6px; align-items: center;">
                             ${statusBadge}
-                            ${notiteCount > 0 ? `<span style="background:#e11d48; color:white; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:10px;">🔴 ${notiteCount}</span>` : ''}
+                            ${notiteCount > 0 ? `<span style="background:#e11d48; color:white; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:10px;">${notiteCount} ${notiteCount === 1 ? 'notiță' : 'notițe'}</span>` : ''}
                         </div>
                     </div>
                     <div style="font-size: 12px; color: var(--black-night); margin-bottom: 6px;">
                         ${staffStr}
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--gray-text); margin-top: 8px; border-top: 1px dashed rgba(0,0,0,0.1); padding-top: 6px;">
-                        <span>Tap pentru detalii stoc & notițe ➔</span>
+                        <span>Detalii stoc și notițe →</span>
                     </div>
                 </div>
             `;
@@ -5280,11 +5418,11 @@
             let badge = '<span style="color:var(--gray-text);">necompletat</span>';
             if (val !== undefined) {
                 if (val < pragRosuMonor) {
-                    badge = `<span style="background:#fee2e2; color:#b91c1c; font-weight:bold; padding:1px 6px; border-radius:8px;">🔴 ${val} L</span>`;
+                    badge = `<span style="background:#fee2e2; color:#b91c1c; font-weight:bold; padding:1px 6px; border-radius:8px;"><span class="dot dot-r"></span>${val} L</span>`;
                 } else if (val < pragGalbenMonor) {
-                    badge = `<span style="background:#fef3c7; color:#b45309; font-weight:bold; padding:1px 6px; border-radius:8px;">🟡 ${val} L</span>`;
+                    badge = `<span style="background:#fef3c7; color:#b45309; font-weight:bold; padding:1px 6px; border-radius:8px;"><span class="dot dot-a"></span>${val} L</span>`;
                 } else {
-                    badge = `<span style="background:#dcfce7; color:#15803d; font-weight:bold; padding:1px 6px; border-radius:8px;">🟢 ${val} L</span>`;
+                    badge = `<span style="background:#dcfce7; color:#15803d; font-weight:bold; padding:1px 6px; border-radius:8px;"><span class="dot dot-g"></span>${val} L</span>`;
                 }
             }
 
@@ -5449,7 +5587,7 @@
             html += `
                 <div style="background:white; padding:8px 12px; border-radius:8px; border:1px solid #fecdd3; font-size:12px; display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                        <span style="font-weight:bold; color:var(--black-night);">🔴 ${escapeHtml(item.nume)}</span>
+                        <span style="font-weight:bold; color:var(--black-night);"><span class="dot dot-r"></span>${escapeHtml(item.nume)}</span>
                         <div style="font-size:11px; color:var(--gray-text); margin-top:2px;">Sub prag critic la: ${locsText}</div>
                     </div>
                     <span style="font-size:11px; font-weight:bold; background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:6px; white-space:nowrap;">prag: ${item.prag} ${item.unitate}</span>
@@ -5463,7 +5601,7 @@
             const hoursOld = Math.round((now - created) / (1000 * 60 * 60));
             html += `
                 <div style="background:white; padding:8px 12px; border-radius:8px; border:1px solid #fecdd3; font-size:12px; display:flex; align-items:center; gap:8px;">
-                    <span>📌</span>
+                    <span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
                     <div style="color:var(--black-night); flex:1;">
                         <b>${getLocatieLabel(n.locatie)}</b>: Notiță de ${hoursOld}h ("${escapeHtml(n.text.substring(0, 40))}...")
                     </div>
@@ -5475,7 +5613,7 @@
         scheduleGaps.forEach(g => {
             html += `
                 <div style="background:white; padding:8px 12px; border-radius:8px; border:1px solid #fecdd3; font-size:12px; display:flex; align-items:center; gap:8px;">
-                    <span>📅</span>
+                    <span><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span>
                     <div style="color:var(--black-night); flex:1;">
                         <b>${getLocatieLabel(g.locCode)}</b> neacoperită ${g.dateLabel} (fără personal asignat)
                     </div>
@@ -5487,7 +5625,7 @@
         missingInventories.forEach(locCode => {
             html += `
                 <div style="background:white; padding:8px 12px; border-radius:8px; border:1px solid #fecdd3; font-size:12px; display:flex; align-items:center; gap:8px;">
-                    <span>⏰</span>
+                    <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
                     <div style="color:var(--black-night); flex:1;">
                         <b>${getLocatieLabel(locCode)}</b>: Inventarul de azi nu este completat (trecut de ora de închidere)
                     </div>
@@ -5510,7 +5648,7 @@
                 <div style="background: white; border-radius: 16px; width: 90%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--cloud-dancer); padding-bottom: 10px;">
                         <h3 id="modal-puls-detalii-titlu" style="margin: 0; color: var(--black-night);">Detalii Locație</h3>
-                        <button onclick="closePulsDetailModal()" style="background: var(--cloud-dancer); border: none; border-radius: 50%; width: 32px; height: 32px; font-weight: bold; cursor: pointer;">✕</button>
+                        <button onclick="closePulsDetailModal()" style="background: var(--cloud-dancer); border: none; border-radius: 50%; width: 32px; height: 32px; font-weight: bold; cursor: pointer;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
                     </div>
                     <div id="modal-puls-detalii-content"></div>
                 </div>
@@ -5522,7 +5660,7 @@
         const titlu = document.getElementById('modal-puls-detalii-titlu');
         const content = document.getElementById('modal-puls-detalii-content');
 
-        if (titlu) titlu.textContent = `📍 ${getLocatieLabel(locCode)}`;
+        if (titlu) titlu.textContent = `${getLocatieLabel(locCode)}`;
         if (content) content.innerHTML = '<div class="loader">Se încarcă detaliile...</div>';
         modal.classList.remove('hidden');
 
@@ -5550,7 +5688,7 @@
 
         html += '<h4 style="margin:0 0 10px 0; font-size:13px; color:var(--black-night);">Produse sub prag</h4>';
         if (subPrag.length === 0) {
-            html += '<p style="color:var(--success); font-size:12px; background:#dcfce7; padding:8px; border-radius:8px; text-align:center;">🟢 Niciun produs sub prag la această locație.</p>';
+            html += '<p style="color:var(--success); font-size:12px; background:#dcfce7; padding:8px; border-radius:8px; text-align:center;"><span class="dot dot-g"></span>Niciun produs sub prag la această locație.</p>';
         } else {
             html += '<div style="display:flex; flex-direction:column; gap:6px; margin-bottom:15px;">';
             subPrag.forEach(item => {
@@ -5741,7 +5879,7 @@
             let locHTML = '';
             for (const [loc, data] of Object.entries(l.distributie)) {
                 if (data.necesar && data.necesar !== '—') {
-                    locHTML += `<div style="font-size:12px; color:#555; margin-left:25px;">📍 ${loc}: Stoc ${data.stoc} &rarr; Necesar ${data.necesar}</div>`;
+                    locHTML += `<div style="font-size:12px; color:#555; margin-left:25px;"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg> ${loc}: Stoc ${data.stoc} &rarr; Necesar ${data.necesar}</div>`;
                 }
             }
 
@@ -5870,7 +6008,7 @@
             if (canal === 'Metro' || canal === 'Online') {
                 for (const [loc, data] of Object.entries(l.distributie)) {
                     if (data.necesar && data.necesar !== '—') {
-                        text += `   📍 ${loc}: Stoc ${data.stoc} -> Necesar ${data.necesar}\n`;
+                        text += `   ${loc}: Stoc ${data.stoc} -> Necesar ${data.necesar}\n`;
                     }
                 }
             }
@@ -6051,7 +6189,7 @@
 
                 const d = new Date(f.creat_la);
                 const dataStr = d.toLocaleDateString('ro-RO') + ' ' + d.toLocaleTimeString('ro-RO', {hour:'2-digit', minute:'2-digit'});
-                const locatieText = f.locatie ? `📍 ${escapeHtml(f.locatie)}` : '📍 (fără locație)';
+                const locatieText = f.locatie ? `${escapeHtml(f.locatie)}` : '(fără locație)';
 
                 const div = document.createElement('div');
                 div.style.cssText = 'background: white; border-radius: 8px; padding: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);';
@@ -6135,7 +6273,7 @@
                             ${p.activ ? 'Dezactivează' : 'Activează'}
                         </button>
                         <button style="width:auto; padding:4px 8px; margin:0; font-size:11px; background:#ef4444; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;" onclick="deleteProductPermanently('${p.id}', '${escapeHtml(p.nume).replace(/'/g, "\\'")}')">
-                            🗑️ Șterge
+                            <svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg> Șterge
                         </button>
                     </div>
                 </div>
@@ -6170,7 +6308,7 @@
                     <label style="cursor:pointer; display:flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleProductLocation('${p.id}', 'Tudor', this.checked)" ${pLocs.includes('Tudor') ? 'checked' : ''}> Tudor</label>
                 </div>
                 <details style="margin-top:8px; padding-top:6px; border-top:1px dashed #e2e8f0; font-size:11.5px;">
-                    <summary style="cursor:pointer; font-weight:800; color:#475569; user-select:none;">🎯 Prag minim pe locație (opțional — suprascrie pragul general)</summary>
+                    <summary style="cursor:pointer; font-weight:800; color:#475569; user-select:none;"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Prag minim pe locație (opțional — suprascrie pragul general)</summary>
                     <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:6px;">
                         ${['Miroslava','Pacurari','Alexandru','Tudor'].map(lc => {
                             const shortN = lc === 'Miroslava' ? 'Mir' : lc === 'Pacurari' ? 'Păc' : lc === 'Alexandru' ? 'Alx' : 'Tud';
@@ -6328,7 +6466,7 @@
     // ==========================================
 
     const EXCEL_LOCATII = [
-        { code: 'Pacurari',  code3: 'PĂC', shortLabel: 'PĂCURARI',     fullLabel: 'Kaufland Păcurari',  color: '#7332e6' },
+        { code: 'Pacurari',  code3: 'PĂC', shortLabel: 'PĂCURARI',     fullLabel: 'Kaufland Păcurari',  color: 'var(--uv)' },
         { code: 'Miroslava', code3: 'MIR', shortLabel: 'MIROSLAVA',    fullLabel: 'Miroslava',          color: '#10b981' },
         { code: 'Alexandru', code3: 'ALX', shortLabel: 'K. ALEXANDRU', fullLabel: 'Kaufland Alexandru', color: '#f59e0b' },
         { code: 'Tudor',     code3: 'TUD', shortLabel: 'K. TUDOR',     fullLabel: 'Kaufland Tudor',     color: '#0ea5e9' }
@@ -6363,7 +6501,7 @@
     }
 
     const BARISTA_PALETTE = {
-        'alina':     { bg: '#f3e8ff', text: '#6b21a8', dot: '#9333ea' },
+        'alina':     { bg: '#f3e8ff', text: 'var(--uv-dark)', dot: '#9333ea' },
         'florina':   { bg: '#d1fae5', text: '#065f46', dot: '#10b981' },
         'carina':    { bg: '#fef3c7', text: '#92400e', dot: '#f59e0b' },
         'ionela':    { bg: '#e0f2fe', text: '#075985', dot: '#0284c7' },
@@ -6377,7 +6515,7 @@
         { bg: '#fce7f3', text: '#9d174d', dot: '#ec4899' },
         { bg: '#ecfccb', text: '#3f6212', dot: '#84cc16' },
         { bg: '#cffafe', text: '#155e75', dot: '#06b6d4' },
-        { bg: '#ede9fe', text: '#5b21b6', dot: '#8b5cf6' },
+        { bg: '#ede9fe', text: 'var(--uv-dark)', dot: '#8b5cf6' },
         { bg: '#fee2e2', text: '#991b1b', dot: '#ef4444' }
     ];
 
@@ -6387,6 +6525,13 @@
         let hash = 0;
         for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash) + key.charCodeAt(i);
         return BARISTA_FALLBACK_COLORS[Math.abs(hash) % BARISTA_FALLBACK_COLORS.length];
+    }
+
+    // Antet: cine e conectat și la ce locație lucrează
+    function updateHeadUser() {
+        const el = document.getElementById('head-user');
+        if (!el) return;
+        el.innerHTML = currentUser ? `${escapeHtml(currentUser.nume)}<small>${escapeHtml(currentLocation ? getLocatieLabel(currentLocation) : 'Alege locația')}</small>` : '';
     }
 
     function toLocalIsoDate(d) {
@@ -6498,10 +6643,10 @@
                         let subParts = [];
                         if (isNonStandard) subParts.push(`${s}-${sf}`);
                         if (extraH > 0) subParts.push(`+${extraH}h`);
-                        if (conflictMap[`${e.data}_${empKey}`]) subParts.push('⚠️');
+                        if (conflictMap[`${e.data}_${empKey}`]) subParts.push('2 locații');
 
                         const shortName = getBaristaShortName(empName);
-                        const extraBorder = isMine ? `box-shadow: 0 0 0 2px #7332e6;` : '';
+                        const extraBorder = isMine ? `box-shadow: 0 0 0 2px var(--uv);` : '';
                         pillsHtml += `<div class="excel-pill" style="background:${style.bg}; color:${style.text}; ${extraBorder}" title="${escapeHtml(empName)} (${s}-${sf})">
                             <span class="excel-name-short">${escapeHtml(shortName)}</span>
                             <span class="excel-name-full">${escapeHtml(empName)}</span>
@@ -6669,7 +6814,7 @@
         const fmtH = myHours % 1 === 0 ? myHours : myHours.toFixed(1).replace('.0', '').replace('.', ',');
         return `<div class="my-hours-card">
             <div>
-                <div style="font-size:11px; color:#cbd5e1; font-weight:700; text-transform:uppercase; letter-spacing:0.6px;">⏱️ Orele tale în această săptămână</div>
+                <div style="font-size:11px; color:#cbd5e1; font-weight:700; text-transform:uppercase; letter-spacing:0.6px;"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Orele tale în această săptămână</div>
                 <div style="font-size:13px; color:white; font-weight:800; margin-top:2px;">${escapeHtml(myName)} · ${myEntries.length} ${myEntries.length === 1 ? 'tură' : 'ture'}</div>
             </div>
             <div style="background:var(--yellow-coffee); color:var(--black-night); padding:7px 14px; border-radius:20px; font-weight:900; font-size:16px; white-space:nowrap;">
@@ -6870,10 +7015,10 @@
             preview.textContent = 'Selectează un interval valid.';
             preview.style.color = '#b91c1c';
         } else {
-            preview.style.color = '#7332e6';
+            preview.style.color = 'var(--uv)';
             preview.textContent = days === 1
-                ? `📅 1 zi (${formatShortDateRo(startVal)})`
-                : `📅 ${days} zile (${formatShortDateRo(startVal)} – ${formatShortDateRo(endVal)})`;
+                ? `1 zi (${formatShortDateRo(startVal)})`
+                : `${days} zile (${formatShortDateRo(startVal)} – ${formatShortDateRo(endVal)})`;
         }
     }
 
@@ -6922,7 +7067,7 @@
         supabaseClient.functions.invoke('send-notification', {
             body: {
                 targetRole: 'admin',
-                title: `🏖️ Cerere concediu: ${currentUser.nume}`,
+                title: `Cerere concediu: ${currentUser.nume}`,
                 body: `${tip} (${perioadaStr} · ${zile} ${zile === 1 ? 'zi' : 'zile'})${motiv ? ' — ' + motiv : ''}`
             }
         }).catch(e => console.warn('Push concediu info:', e));
@@ -7008,9 +7153,9 @@
         }
 
         const statusLabels = {
-            'in_asteptare': '⏳ În așteptare',
-            'aprobat': '✅ Aprobat',
-            'respins': '❌ Respins'
+            'in_asteptare': 'În așteptare',
+            'aprobat': 'Aprobat',
+            'respins': 'Respins'
         };
 
         container.innerHTML = myRequests.slice(0, 10).map(c => {
@@ -7027,7 +7172,7 @@
             return `<div class="concediu-card ${c.decizie}">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                     <div>
-                        <div style="font-weight:900; font-size:13px; color:var(--black-night);">${escapeHtml(perioada)} <span style="font-weight:700; color:#7332e6;">(${c.zile} ${c.zile === 1 ? 'zi' : 'zile'})</span></div>
+                        <div style="font-weight:900; font-size:13px; color:var(--black-night);">${escapeHtml(perioada)} <span style="font-weight:700; color:var(--uv);">(${c.zile} ${c.zile === 1 ? 'zi' : 'zile'})</span></div>
                         <div style="font-size:11px; color:var(--gray-text); margin-top:2px;">${escapeHtml(c.tip)}</div>
                     </div>
                     <span class="concediu-status-pill ${c.decizie}">${statusLabels[c.decizie] || c.decizie}</span>
@@ -7064,9 +7209,9 @@
         }
 
         const statusLabels = {
-            'in_asteptare': '⏳ În așteptare',
-            'aprobat': '✅ Aprobat',
-            'respins': '❌ Respins'
+            'in_asteptare': 'În așteptare',
+            'aprobat': 'Aprobat',
+            'respins': 'Respins'
         };
 
         container.innerHTML = filtered.map(c => {
@@ -7083,8 +7228,8 @@
                 actionsHtml = `
                     <input type="text" id="concediu-note-${c.id}" placeholder="Notă / mesaj opțional (ex: OK, trecut în program)" style="margin:8px 0 8px 0; padding:8px 10px; font-size:12px; border-radius:8px;">
                     <div style="display:flex; gap:8px;">
-                        <button type="button" onclick="decizieCerereConcediu('${c.id}', 'aprobat')" style="flex:1; margin:0; padding:9px; font-size:12px; background:#16a34a; color:white; border-radius:9px;">✅ Aprobă</button>
-                        <button type="button" onclick="decizieCerereConcediu('${c.id}', 'respins')" style="flex:1; margin:0; padding:9px; font-size:12px; background:#ef4444; color:white; border-radius:9px;">❌ Respinge</button>
+                        <button type="button" onclick="decizieCerereConcediu('${c.id}', 'aprobat')" style="flex:1; margin:0; padding:9px; font-size:12px; background:#16a34a; color:white; border-radius:9px;"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Aprobă</button>
+                        <button type="button" onclick="decizieCerereConcediu('${c.id}', 'respins')" style="flex:1; margin:0; padding:9px; font-size:12px; background:#ef4444; color:white; border-radius:9px;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> Respinge</button>
                     </div>
                 `;
             } else {
@@ -7110,9 +7255,9 @@
                 </div>
 
                 <div style="background:#f8fafc; border-radius:9px; padding:8px 10px; margin-bottom:6px;">
-                    <div style="font-weight:900; font-size:13px; color:var(--black-night);">📅 ${escapeHtml(perioada)} <span style="color:#7332e6;">(${c.zile} ${c.zile === 1 ? 'zi' : 'zile'})</span></div>
+                    <div style="font-weight:900; font-size:13px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> ${escapeHtml(perioada)} <span style="color:var(--uv);">(${c.zile} ${c.zile === 1 ? 'zi' : 'zile'})</span></div>
                     <div style="font-size:11px; color:#475569; margin-top:2px;">${escapeHtml(c.tip)}</div>
-                    ${c.motiv ? `<div style="font-size:12px; color:var(--black-night); margin-top:5px; padding-top:5px; border-top:1px dashed #e2e8f0;">💬 ${escapeHtml(c.motiv)}</div>` : ''}
+                    ${c.motiv ? `<div style="font-size:12px; color:var(--black-night); margin-top:5px; padding-top:5px; border-top:1px dashed #e2e8f0;"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg> ${escapeHtml(c.motiv)}</div>` : ''}
                 </div>
 
                 ${actionsHtml}
@@ -7245,6 +7390,7 @@
         const targetSec = document.getElementById('admin-sec-' + sectionId);
         if (targetSec) targetSec.classList.remove('hidden');
         
+        if (sectionId === 'produse') renderAdminProducts(); // lista apare direct, fără să cauți ceva întâi
         if (sectionId === 'program') initAdminProgram();
         if (sectionId === 'salarizare') initAdminSalarizare();
         if (sectionId === 'proceduri') initAdminProceduri();
@@ -7481,7 +7627,7 @@
         if (summaryEntries.length > 0) {
             html += `<div class="excel-summary-card">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <strong style="font-size:13px; color:var(--black-night);">📊 Sumar ${numeLuna} ${year}</strong>
+                    <strong style="font-size:13px; color:var(--black-night);"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg> Sumar ${numeLuna} ${year}</strong>
                     <span style="font-size:10px; color:var(--gray-text);">cu plafon 8h Alexandru & Tudor</span>
                 </div>
                 <div class="excel-summary-grid">`;
@@ -7540,7 +7686,7 @@
         weeks.forEach((week, weekIdx) => {
             // Week Header
             const weekDiv = document.createElement('div');
-            weekDiv.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:#eee; padding:8px 12px; margin: 15px 0 10px 0; border-radius:10px; font-weight:bold; font-size:13px; border-left:4px solid #7332e6;';
+            weekDiv.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:#eee; padding:8px 12px; margin: 15px 0 10px 0; border-radius:10px; font-weight:bold; font-size:13px; border-left:4px solid var(--uv);';
             weekDiv.innerHTML = `
                 <span>Săptămâna ${weekIdx + 1} (${week[0].day} - ${week[week.length - 1].day} ${numeLuna})</span>
                 <div style="display:flex; gap:8px; align-items:center;">
@@ -7802,7 +7948,7 @@
         if (existingEl && leavesToday.length > 0) {
             const leaveNames = [...new Set(leavesToday.map(l => l.autor))].join(', ');
             existingEl.innerHTML += `<div style="margin-top:6px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; border-radius:9px; padding:7px 10px; font-size:11.5px; font-weight:800;">
-                🏖️ Concediu aprobat azi: ${escapeHtml(leaveNames)}
+                <svg class="ic" aria-hidden="true"><use href="#i-tree-palm"/></svg> Concediu aprobat azi: ${escapeHtml(leaveNames)}
             </div>`;
         }
 
@@ -7814,7 +7960,7 @@
                 const st = getBaristaColor(a.nume);
                 const isOnLeave = leaveNamesSet.has(a.nume.toLowerCase());
                 return `<button type="button" class="quick-barista-btn" style="background:${st.bg}; color:${st.text}; ${isOnLeave ? 'opacity:0.55; border:1.5px dashed #f59e0b;' : ''}" onclick="asigneazaRapidCelula('${a.id}')">
-                    <span class="prog-legend-dot" style="background:${st.dot};"></span>${escapeHtml(a.nume)}${isOnLeave ? ' 🏖️' : ''}
+                    <span class="prog-legend-dot" style="background:${st.dot};"></span>${escapeHtml(a.nume)}${isOnLeave ? ' · concediu' : ''}
                 </button>`;
             }).join('');
         }
@@ -7975,7 +8121,7 @@
         document.getElementById('modal-autogen-program').style.display = 'block';
 
         const noteEl = document.getElementById('autogen-history-note');
-        if (noteEl) noteEl.textContent = '⏳ Se analizează ultimele 28 de zile de program pentru continuitate...';
+        if (noteEl) noteEl.textContent = 'Se analizează ultimele 28 de zile de program pentru continuitate...';
 
         // Citim ultimele 28 de zile înainte de startDate (pentru a detecta perechile + faza exactă de rotație)
         const histStartObj = new Date(startDate + 'T00:00:00');
@@ -8048,10 +8194,10 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
                     <strong style="font-size:13px; color:var(--black-night);">${locObj.fullLabel}</strong>
                     <select id="autogen-pat-${locObj.code}" onchange="onAutogenPatternChange('${locObj.code}')" style="width:auto; margin:0; padding:5px 8px; font-size:11.5px; font-weight:800; border-radius:8px;">
-                        <option value="1122" ${cfg.pat === '1122' ? 'selected' : ''}>🔄 1-1-2-2 (alternativ)</option>
-                        <option value="52" ${cfg.pat === '52' ? 'selected' : ''}>📅 5+2 (L–V + Weekend)</option>
-                        <option value="22" ${cfg.pat === '22' ? 'selected' : ''}>🔁 2 cu 2 continuu</option>
-                        <option value="skip">⏭️ Sari locația</option>
+                        <option value="1122" ${cfg.pat === '1122' ? 'selected' : ''}>1-1-2-2 (alternativ)</option>
+                        <option value="52" ${cfg.pat === '52' ? 'selected' : ''}>5+2 (L–V + Weekend)</option>
+                        <option value="22" ${cfg.pat === '22' ? 'selected' : ''}>2 cu 2 continuu</option>
+                        <option value="skip">Sari locația</option>
                     </select>
                 </div>
                 <div id="autogen-fields-${locObj.code}" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
@@ -8085,7 +8231,7 @@
         if (noteEl) {
             noteEl.textContent = autogenHistoryData.length > 0
                 ? `✓ Am analizat ${autogenHistoryData.length} ture din ultimele 28 zile (${formatShortDateRo(histStartIso)} – ${formatShortDateRo(histEndIso)}). Continuitatea weekendurilor și concediile aprobate sunt aplicate automat!`
-                : `ℹ️ Niciun istoric găsit imediat înainte de ${formatShortDateRo(startDate)} — poți ajusta persoanele mai jos și da Previzualizează.`;
+                : `Niciun istoric găsit imediat înainte de ${formatShortDateRo(startDate)} — poți ajusta persoanele mai jos și da Previzualizează.`;
         }
     }
 
@@ -8277,13 +8423,13 @@
 
                 if (!chosen) {
                     const reason = isOnLeave(primary, dateStr) ? 'concediu aprobat' : 'conflict/indisponibil';
-                    notices.push(`⚠️ ${formatShortDateRo(dateStr)} (${cfg.loc}): lăsat liber (${reason})`);
+                    notices.push(`${formatShortDateRo(dateStr)} (${cfg.loc}): lăsat liber (${reason})`);
                     return;
                 }
 
                 if (chosen !== primary && primary && empById[primary]) {
-                    const reason = isOnLeave(primary, dateStr) ? 'concediu 🏖️' : 'ocupat în altă locație';
-                    notices.push(`🔄 ${formatShortDateRo(dateStr)} (${cfg.loc}): ${empById[chosen].nume} în locul lui ${empById[primary].nume} (${reason})`);
+                    const reason = isOnLeave(primary, dateStr) ? 'concediu' : 'ocupat în altă locație';
+                    notices.push(`${formatShortDateRo(dateStr)} (${cfg.loc}): ${empById[chosen].nume} în locul lui ${empById[primary].nume} (${reason})`);
                 }
 
                 if (!busyByDate[dateStr]) busyByDate[dateStr] = new Set();
@@ -8323,7 +8469,7 @@
 
         let html = `<div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:11px; padding:10px; margin-bottom:10px;">
             <div style="font-weight:900; font-size:13px; color:#166534;">
-                ✅ Pregătit: ${generatedRows.length} ture noi de salvat (${formatShortDateRo(startDate)} – ${formatShortDateRo(endDate)})
+                <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Pregătit: ${generatedRows.length} ture noi de salvat (${formatShortDateRo(startDate)} – ${formatShortDateRo(endDate)})
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;">
                 ${Object.entries(stats).sort((a, b) => b[1].hours - a[1].hours).map(([nm, st]) => {
@@ -8336,7 +8482,7 @@
 
         if (notices.length > 0) {
             html += `<details style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:8px 10px; margin-bottom:10px; font-size:11px; color:#92400e;">
-                <summary style="cursor:pointer; font-weight:800;">⚡ ${notices.length} ajustări automate (concedii / evitări conflicte)</summary>
+                <summary style="cursor:pointer; font-weight:800;"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> ${notices.length} ajustări automate (concedii / evitări conflicte)</summary>
                 <div style="margin-top:6px; line-height:1.5;">${notices.slice(0, 20).map(n => `<div>${escapeHtml(n)}</div>`).join('')}${notices.length > 20 ? `<div>... +${notices.length - 20} altele</div>` : ''}</div>
             </details>`;
         }
@@ -8432,7 +8578,7 @@
 
             inchideAutoGeneratorProgram();
             await loadAdminProgramGrid();
-            alert(`✅ Gata! S-au adăugat ${dbRows.length} ture în program. Poți da click pe orice celulă ca să ajustezi punctual!`);
+            alert(`Gata! S-au adăugat ${dbRows.length} ture în program. Poți da click pe orice celulă ca să ajustezi punctual!`);
         } catch (err) {
             let detalii = 'Programul vechi a rămas neschimbat.';
             if (tureSterse && tureVechi.length > 0) {
@@ -8446,7 +8592,7 @@
             }
             alert('Turele noi așteaptă o nouă încercare: ' + (err.message || err) + '\n\n' + detalii);
         } finally {
-            if (btnApply) { btnApply.disabled = false; btnApply.textContent = '✅ Aplică în Program'; }
+            if (btnApply) { btnApply.disabled = false; btnApply.textContent = 'Aplică în Program'; }
         }
     }
 
@@ -8513,7 +8659,7 @@
                     <div>
                         <strong>${p.nume || 'Perioadă'}</strong><br>
                         <span style="font-size:12px; color:var(--gray-text);">${p.data_start} — ${p.data_sfarsit}</span><br>
-                        <span style="font-size:11px; color:#7332e6; font-weight:bold;"> ${paymentInfo}</span>
+                        <span style="font-size:11px; color:var(--uv); font-weight:bold;"> ${paymentInfo}</span>
                     </div>
                     <span style="font-size:12px; font-weight:bold; color: ${p.status === 'activa' ? 'var(--success)' : 'var(--gray-text)'}">${p.status.toUpperCase()}</span>
                 `;
@@ -9013,7 +9159,7 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:8px;">
                         <span class="progress-badge" id="badge-count-${chk.id}" style="font-size:12px; font-weight:bold;">${completedCount}/${totalItems}</span>
-                        <span style="transition: transform 0.2s;" class="arrow">▼</span>
+                        <svg class="ic chev"><use href="#i-chevron-down"/></svg>
                     </div>
                 </div>
                 <div class="ghid-accordion-content">
@@ -9152,7 +9298,7 @@
             div.innerHTML = `
                 <div class="ghid-accordion-header" onclick="toggleAccordion(this)">
                     <span>${cat}</span>
-                    <span style="transition: transform 0.2s;" class="arrow">▼</span>
+                    <svg class="ic chev"><use href="#i-chevron-down"/></svg>
                 </div>
                 <div class="ghid-accordion-content">
                     ${listHtml}
@@ -9254,7 +9400,7 @@
                 const locChecklists = adminChecklists.filter(c => c.activ && c.locatii.includes(loc));
                 
                 let locHtml = `<div class="admin-product" style="margin-bottom:15px; border-left: 4px solid var(--black-night);">
-                    <h4 style="margin-bottom:10px; text-transform: uppercase;">📍 Locație: ${loc}</h4>
+                    <h4 style="margin-bottom:10px; text-transform: uppercase;"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg> Locație: ${loc}</h4>
                 `;
 
                 if (locChecklists.length === 0) {
@@ -9584,15 +9730,15 @@
     // ==========================================
 
     const CASH_TYPE_LABELS = {
-        'numarare':         '🧮 Numărare',
-        'incasare_numerar': '🧾 Încasare Z',
-        'mutare_casa_seif': '➡️ Casă → Seif',
-        'mutare_seif_casa': '💵 Rest din seif',
-        'plata':            '🧾 Plată',
-        'plata_din_casa':   '🧾 Plată',
-        'ridicare_seif':    '🤝 Predare bani',
-        'fond_casa':        '💵 Fond casă',
-        'corectie':         '🛠️ Corecție admin'
+        'numarare':         'Numărare',
+        'incasare_numerar': 'Încasare Z',
+        'mutare_casa_seif': 'Casă → Seif',
+        'mutare_seif_casa': 'Rest din seif',
+        'plata':            'Plată',
+        'plata_din_casa':   'Plată',
+        'ridicare_seif':    'Predare bani',
+        'fond_casa':        'Fond casă',
+        'corectie':         'Corecție admin'
     };
 
     const CASH_EXPENSE_CATEGORIES = ['Lapte', 'Fructe', 'Gheață / Apă', 'Consumabile', 'Curățenie', 'Altele'];
@@ -9671,7 +9817,7 @@
         const el = document.getElementById(targetId);
         if (!el) return;
         el.className = `cash-toast-banner ${isError ? 'err' : 'ok'}`;
-        el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" onclick="this.parentElement.classList.add('hidden')" style="width:auto; margin:0; padding:2px 7px; background:transparent; color:inherit; font-size:14px; box-shadow:none;">✕</button>`;
+        el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" onclick="this.parentElement.classList.add('hidden')" style="width:auto; margin:0; padding:2px 7px; background:transparent; color:inherit; font-size:14px; box-shadow:none;"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>`;
         el.classList.remove('hidden');
         if (cashToastTimers[targetId]) clearTimeout(cashToastTimers[targetId]);
         if (!isError) {
@@ -9805,6 +9951,7 @@
         localStorage.setItem('rewind_location', currentLocation);
         const hdrSel = document.getElementById('select-locatie');
         if (hdrSel) hdrSel.value = currentLocation;
+        updateHeadUser();
         loadBaristaCashScreen();
     }
 
@@ -9818,7 +9965,7 @@
         return pendingList.map(p => {
             const who = empNameMap[p.created_by] || 'Angajat';
             const isAdminInitiated = !p.counterparty_id || p.counterparty_id === p.created_by;
-            const title = isAdminInitiated ? '🤝 Confirmă banii ridicați din SEIF' : '🤝 Confirmă banii primiți';
+            const title = isAdminInitiated ? 'Confirmă banii ridicați din SEIF' : 'Confirmă banii primiți';
             const locText = showLocation ? ` · <b>${escapeHtml(getLocatieLabel(p.location_id))}</b>` : '';
             const desc = isAdminInitiated
                 ? `<b>${escapeHtml(who)}</b> a luat <b>${fmtLeiCash(p.amount)} lei</b> din SEIF${locText} · ${fmtCashTime(p.created_at)}`
@@ -9827,9 +9974,9 @@
                 <div style="margin-bottom:8px;">
                     <div style="font-weight:900; font-size:13.5px; color:#78350f;">${title}</div>
                     <div style="font-size:12.5px; color:#92400e; margin-top:2px;">${desc}</div>
-                    ${p.note ? `<div style="font-size:11.5px; color:#78350f; margin-top:3px;">💬 ${escapeHtml(p.note)}</div>` : ''}
+                    ${p.note ? `<div style="font-size:11.5px; color:#78350f; margin-top:3px;"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg> ${escapeHtml(p.note)}</div>` : ''}
                 </div>
-                <button type="button" onclick="confirmCashPickupUI('${p.id}', this)" style="margin:0; padding:11px; font-size:13.5px; background:#16a34a; color:white; border-radius:10px;">✅ Confirm (${fmtLeiCash(p.amount)} lei)</button>
+                <button type="button" onclick="confirmCashPickupUI('${p.id}', this)" style="margin:0; padding:11px; font-size:13.5px; background:#16a34a; color:white; border-radius:10px;"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Confirm (${fmtLeiCash(p.amount)} lei)</button>
             </div>`;
         }).join('');
     }
@@ -9860,7 +10007,7 @@
 
         if (resSeif.error || resCasa.error) {
             if (histEl) histEl.innerHTML = `<div style="background:#fff5f5; border:1px solid #fecaca; color:#991b1b; padding:14px; border-radius:12px; font-size:12.5px; text-align:center;">
-                ⚠️ Eroare la încărcare numerar: ${escapeHtml((resSeif.error || resCasa.error).message)}
+                <svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Eroare la încărcare numerar: ${escapeHtml((resSeif.error || resCasa.error).message)}
             </div>`;
             return;
         }
@@ -9903,7 +10050,7 @@
             pendingEl.innerHTML = renderPendingHandoversHTML(pendingPickups, empNameMap, false);
         }
 
-        // 4. Starea butonului 3 ("Închid ziua" vs "✅ Zi închisă la HH:MM de Nume")
+        // 4. Starea butonului 3 ("Închid ziua" vs "Zi închisă la HH:MM de Nume")
         const todayIso = toLocalIsoDate(new Date());
         const grouped = groupCashMovementsForDisplay(moves);
         cashTodayClosingGroup = grouped.find(g => g.isClosingGroup && !g.voided_at && g.closing_date === todayIso) || null;
@@ -9915,7 +10062,7 @@
                 const hhmm = fmtCashHHMM(cashTodayClosingGroup.created_at);
                 closeSlot.innerHTML = `<div class="cash-big-btn closed-done" style="justify-content:space-between; cursor:default;">
                     <div style="display:flex; align-items:center; gap:12px;">
-                        <span class="cash-big-ico">✅</span>
+                        <span class="cash-big-ico"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
                         <div>
                             <div class="cash-big-title" style="font-size:15px;">Zi închisă la ${hhmm} de ${escapeHtml(whoClosed)}</div>
                             <div class="cash-big-sub">Z ${fmtLeiCash(cashTodayClosingGroup.zCash)} · seif +${fmtLeiCash(cashTodayClosingGroup.toSafe)} · casă ${fmtLeiCash(cashTodayClosingGroup.leftInTill)} lei</div>
@@ -9925,7 +10072,7 @@
                 </div>`;
             } else {
                 closeSlot.innerHTML = `<button type="button" class="cash-big-btn close-day" onclick="openCashCloseModal()">
-                    <span class="cash-big-ico">🌙</span>
+                    <span class="cash-big-ico"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span>
                     <div>
                         <div class="cash-big-title">Închid ziua</div>
                         <div class="cash-big-sub">o dată, seara, după raportul Z</div>
@@ -10032,14 +10179,14 @@
             const d = Number(item.diff || 0);
             const diffBadge = d === 0
                 ? `<span class="cash-diff-badge ok" style="margin-top:4px;">✓ exact</span>`
-                : `<span class="cash-diff-badge bad" style="margin-top:4px;">⚠️ dif ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei</span>`;
+                : `<span class="cash-diff-badge bad" style="margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg> dif ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei</span>`;
             let safeBadge = '';
             if (item.safeCounted !== null) {
                 const sd = Number(item.safeDiff || 0);
-                safeBadge = ` <span class="cash-diff-badge ${sd !== 0 ? 'bad' : 'ok'}" style="margin-top:4px;">🔐 Seif numărat: ${fmtLeiCash(item.safeCounted)} lei${sd !== 0 ? ` (${sd > 0 ? '+' : ''}${fmtLeiCash(sd)})` : ''}</span>`;
+                safeBadge = ` <span class="cash-diff-badge ${sd !== 0 ? 'bad' : 'ok'}" style="margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg> Seif numărat: ${fmtLeiCash(item.safeCounted)} lei${sd !== 0 ? ` (${sd > 0 ? '+' : ''}${fmtLeiCash(sd)})` : ''}</span>`;
             }
             const voidHtml = isVoided
-                ? `<div style="font-size:11px; color:#64748b; font-weight:800; margin-top:4px;">🚫 Anulat de ${escapeHtml(empNameMap[item.voided_by] || 'Angajat')}, ${fmtCashHHMM(item.voided_at)}${item.void_reason ? ` (${escapeHtml(item.void_reason)})` : ''}</div>`
+                ? `<div style="font-size:11px; color:#64748b; font-weight:800; margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg> Anulat de ${escapeHtml(empNameMap[item.voided_by] || 'Angajat')}, ${fmtCashHHMM(item.voided_at)}${item.void_reason ? ` (${escapeHtml(item.void_reason)})` : ''}</div>`
                 : '';
             const canVoid = canUserVoidMovement({
                 created_by: item.created_by,
@@ -10053,14 +10200,14 @@
 
             return `<div class="cash-timeline-item count ${isVoided ? 'voided' : ''}">
                 <div class="cash-row-main" style="font-weight:900; font-size:13px; color:var(--black-night); line-height:1.35;">
-                    🌙 Închidere${item.closing_date ? ` (${item.closing_date.split('-').reverse().slice(0,2).join('.')})` : ''}:
+                    <svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> Închidere${item.closing_date ? ` (${item.closing_date.split('-').reverse().slice(0,2).join('.')})` : ''}:
                     Z ${fmtLeiCash(item.zCash)} · în seif ${fmtLeiCash(item.toSafe)} · rămas în casă ${fmtLeiCash(item.leftInTill)}
                     ${showLocation ? `<span style="background:#f1f5f9; color:#334155; padding:2px 6px; border-radius:6px; font-size:10px; font-weight:800; margin-left:4px;">${escapeHtml(getLocatieLabel(item.location_id))}</span>` : ''}
                 </div>
                 <div style="font-size:11px; color:#64748b; margin-top:2px;">
                     <b>${escapeHtml(who)}</b> · ${fmtCashTime(item.created_at)}
                 </div>
-                ${item.note ? `<div style="font-size:12px; color:#334155; margin-top:4px;">💬 ${escapeHtml(item.note)}</div>` : ''}
+                ${item.note ? `<div style="font-size:12px; color:#334155; margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg> ${escapeHtml(item.note)}</div>` : ''}
                 <div>${isVoided ? '' : (diffBadge + safeBadge)}${voidBtn}</div>
                 ${voidHtml}
             </div>`;
@@ -10081,7 +10228,7 @@
                 ? `<button type="button" onclick="openCashVoidModal('${item.representativeId}')" style="width:auto; margin:4px 0 0 0; padding:3px 8px; font-size:10.5px; background:transparent; color:#b91c1c; text-decoration:underline; box-shadow:none; display:inline-block;">Anulează</button>`
                 : '';
             const voidHtml = isVoided
-                ? `<div style="font-size:11px; color:#64748b; font-weight:800; margin-top:4px;">🚫 Anulat de ${escapeHtml(empNameMap[item.voided_by] || 'Angajat')}, ${fmtCashHHMM(item.voided_at)}${item.void_reason ? ` (${escapeHtml(item.void_reason)})` : ''}</div>`
+                ? `<div style="font-size:11px; color:#64748b; font-weight:800; margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg> Anulat de ${escapeHtml(empNameMap[item.voided_by] || 'Angajat')}, ${fmtCashHHMM(item.voided_at)}${item.void_reason ? ` (${escapeHtml(item.void_reason)})` : ''}</div>`
                 : '';
 
             return `<div class="cash-timeline-item count ${isVoided ? 'voided' : ''}">
@@ -10094,7 +10241,7 @@
                         </div>
                         <div style="font-size:11px; color:#64748b; margin-top:2px;"><b>${escapeHtml(who)}</b> · ${fmtCashTime(item.created_at)}</div>
                     </div>
-                    <div class="cash-row-main" style="font-weight:900; font-size:15px; color:#5b21b6; white-space:nowrap;">${fmtLeiCash(item.amount)} lei</div>
+                    <div class="cash-row-main" style="font-weight:900; font-size:15px; color:var(--uv-dark); white-space:nowrap;">${fmtLeiCash(item.amount)} lei</div>
                 </div>
                 <div>${voidBtn}</div>
                 ${voidHtml}
@@ -10112,13 +10259,13 @@
         const isVoided = !!m.voided_at;
 
         const pocketTag = m.pocket === 'seif'
-            ? `<span style="background:#f3e8ff; color:#6b21a8; padding:2px 6px; border-radius:6px; font-size:10px; font-weight:900;">SEIF</span>`
+            ? `<span style="background:#f3e8ff; color:var(--uv-dark); padding:2px 6px; border-radius:6px; font-size:10px; font-weight:900;">SEIF</span>`
             : `<span style="background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:6px; font-size:10px; font-weight:900;">CASĂ</span>`;
 
         const signed = Number(m.signed_amount || 0);
         let cls = 'count';
         let amountText = `${fmtLeiCash(m.amount)} lei`;
-        let amountColor = '#7332e6';
+        let amountColor = 'var(--uv)';
         if (isVoided) {
             cls = 'voided';
             amountColor = '#64748b';
@@ -10137,27 +10284,27 @@
         if (!isVoided && m.type === 'numarare' && m.diff !== null && m.diff !== undefined) {
             const d = Number(m.diff);
             extraBadges += d !== 0
-                ? `<span class="cash-diff-badge bad" style="margin-top:4px;">⚠️ Diferență: ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei</span>`
+                ? `<span class="cash-diff-badge bad" style="margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Diferență: ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei</span>`
                 : `<span class="cash-diff-badge ok" style="margin-top:4px;">✓ Exact (0 lei dif.)</span>`;
         }
         if (!isVoided && m.type === 'ridicare_seif') {
             if (m.confirmed_at) {
-                extraBadges += `<span class="cash-diff-badge ok" style="margin-top:4px;">✅ Confirmat de ${escapeHtml(confWho)} · ${fmtCashHHMM(m.confirmed_at)}</span>`;
+                extraBadges += `<span class="cash-diff-badge ok" style="margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Confirmat de ${escapeHtml(confWho)} · ${fmtCashHHMM(m.confirmed_at)}</span>`;
             } else {
                 const waitWho = (m.counterparty_id && m.counterparty_id !== m.created_by && recWho) ? `de ${escapeHtml(recWho)}` : 'de baristă';
-                extraBadges += `<span style="display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:900; background:#fef3c7; color:#92400e; border:1px solid #f59e0b;">⏳ Așteaptă confirmare ${waitWho}</span>`;
+                extraBadges += `<span style="display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:900; background:#fef3c7; color:#92400e; border:1px solid #f59e0b;"><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg> Așteaptă confirmare ${waitWho}</span>`;
             }
         }
         if (m.photo_path) {
             const safePhotoPath = String(m.photo_path).replace(/'/g, "\\'");
-            extraBadges += ` <button type="button" onclick="openCashPhotoLightbox('${safePhotoPath}')" style="width:auto; margin:4px 0 0 4px; padding:3px 8px; font-size:10.5px; background:#e0f2fe; color:#0369a1; border-radius:7px; box-shadow:none; display:inline-block;">📷 Vezi bon</button>`;
+            extraBadges += ` <button type="button" onclick="openCashPhotoLightbox('${safePhotoPath}')" style="width:auto; margin:4px 0 0 4px; padding:3px 8px; font-size:10.5px; background:#e0f2fe; color:#0369a1; border-radius:7px; box-shadow:none; display:inline-block;"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Vezi bon</button>`;
         }
         if (canUserVoidMovement(m)) {
             extraBadges += ` <button type="button" onclick="openCashVoidModal('${m.id}')" style="width:auto; margin:4px 0 0 6px; padding:3px 8px; font-size:10.5px; background:transparent; color:#b91c1c; text-decoration:underline; box-shadow:none; display:inline-block;">Anulează</button>`;
         }
 
         const voidHtml = isVoided
-            ? `<div style="font-size:11px; color:#64748b; font-weight:800; margin-top:4px;">🚫 Anulat de ${escapeHtml(empNameMap[m.voided_by] || 'Angajat')}, ${fmtCashHHMM(m.voided_at)}${m.void_reason ? ` (${escapeHtml(m.void_reason)})` : ''}</div>`
+            ? `<div style="font-size:11px; color:#64748b; font-weight:800; margin-top:4px;"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg> Anulat de ${escapeHtml(empNameMap[m.voided_by] || 'Angajat')}, ${fmtCashHHMM(m.voided_at)}${m.void_reason ? ` (${escapeHtml(m.void_reason)})` : ''}</div>`
             : '';
 
         return `<div class="cash-timeline-item ${cls}">
@@ -10173,7 +10320,7 @@
                 </div>
                 <div class="cash-row-main" style="font-weight:900; font-size:15px; color:${amountColor}; white-space:nowrap;">${amountText}</div>
             </div>
-            ${m.note ? `<div style="font-size:12px; color:#334155; margin-top:5px;">💬 ${escapeHtml(m.note)}</div>` : ''}
+            ${m.note ? `<div style="font-size:12px; color:#334155; margin-top:5px;"><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg> ${escapeHtml(m.note)}</div>` : ''}
             <div>${extraBadges}</div>
             ${voidHtml}
         </div>`;
@@ -10302,11 +10449,11 @@
         if (docType === 'factura') {
             furnWrap.classList.remove('hidden');
             photoWrap.classList.remove('hidden');
-            photoLbl.textContent = '📷 Poză factură (obligatorie) *';
+            photoLbl.textContent = 'Poză factură (obligatorie) *';
         } else if (docType === 'bon') {
             furnWrap.classList.add('hidden');
             photoWrap.classList.remove('hidden');
-            photoLbl.textContent = '📷 Poză bon (recomandat)';
+            photoLbl.textContent = 'Poză bon (recomandat)';
         } else {
             furnWrap.classList.add('hidden');
             photoWrap.classList.add('hidden');
@@ -10345,7 +10492,7 @@
         if (cashPayState.pocket === 'seif' && amount > curSeif && !forceSafeOverdraft) {
             const warnBox = document.getElementById('cash-pay-safe-warn');
             const warnTxt = document.getElementById('cash-pay-safe-warn-text');
-            if (warnTxt) warnTxt.textContent = `⚠️ În seif apar doar ${fmtLeiCash(curSeif)} lei. Sigur ai plătit ${fmtLeiCash(amount)} lei din SEIF?`;
+            if (warnTxt) warnTxt.textContent = `În seif apar doar ${fmtLeiCash(curSeif)} lei. Sigur ai plătit ${fmtLeiCash(amount)} lei din SEIF?`;
             if (warnBox) warnBox.classList.remove('hidden');
             return;
         }
@@ -10403,11 +10550,11 @@
             if (res && res.duplicate && primaSuma !== undefined && primaSuma !== amount) {
                 showCashToast(`Plata era deja salvată cu ${fmtLeiCash(primaSuma)} lei. Pentru altă sumă, anuleaz-o din listă și trece-o din nou.`, true);
             } else if (shouldReturnToClose && cashCloseDraft) {
-                showCashToast(`✅ Plată salvată (${fmtLeiCash(amount)} lei din ${cashPayState.pocket.toUpperCase()}). Poți verifica din nou închiderea.`);
+                showCashToast(`Plată salvată (${fmtLeiCash(amount)} lei din ${cashPayState.pocket.toUpperCase()}). Poți verifica din nou închiderea.`);
                 openCashCloseModal({ restoreDraft: true });
             } else {
                 const facTxt = furnizor ? ' Factura a fost adăugată și în tab-ul Facturi.' : '';
-                showCashToast(`✅ Plată salvată: ${fmtLeiCash(amount)} lei din ${cashPayState.pocket.toUpperCase()} (${cashPayState.category}).${facTxt}`);
+                showCashToast(`Plată salvată: ${fmtLeiCash(amount)} lei din ${cashPayState.pocket.toUpperCase()} (${cashPayState.category}).${facTxt}`);
             }
         } catch (err) {
             console.error('cash_pay error:', err);
@@ -10434,10 +10581,10 @@
         const subEl = document.getElementById('cash-close-sub');
         if (businessDate) {
             const dShort = businessDate.split('-').reverse().join('.');
-            if (titleEl) titleEl.textContent = `🌙 Închid ziua de ieri (${dShort})`;
+            if (titleEl) titleEl.textContent = `Închid ziua de ieri (${dShort})`;
             if (subEl) subEl.textContent = `Trece cele 3 sume pentru data de ${dShort}.`;
         } else {
-            if (titleEl) titleEl.textContent = '🌙 Închid ziua';
+            if (titleEl) titleEl.textContent = 'Închid ziua';
             if (subEl) subEl.textContent = 'Trece cele 3 sume de la finalul turei.';
         }
 
@@ -10516,19 +10663,19 @@
                 const warnActs = document.getElementById('cash-close-diff-actions');
 
                 if (d < -th) {
-                    warnTxt.textContent = `⚠️ Lipsesc ${fmtLeiCash(Math.abs(d))} lei din casă. Ai plătit ceva azi și ai uitat să treci?`;
+                    warnTxt.textContent = `Lipsesc ${fmtLeiCash(Math.abs(d))} lei din casă. Ai plătit ceva azi și ai uitat să treci?`;
                     warnActs.innerHTML = `
-                        <button type="button" onclick="openPayFromCloseDiff()" style="margin:0; padding:11px; font-size:13.5px; background:#7332e6; color:white; border-radius:10px;">🧾 Trec plata acum</button>
+                        <button type="button" onclick="openPayFromCloseDiff()" style="margin:0; padding:11px; font-size:13.5px; background:var(--uv); color:white; border-radius:10px;"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Trec plata acum</button>
                         <button type="button" onclick="submitCashCloseDay(true)" style="margin:0; padding:10px; font-size:12.5px; background:white; color:#92400e; border:1.5px solid #f59e0b; border-radius:10px; box-shadow:none;">Am renumărat, închide așa</button>
                     `;
                 } else if (d > th) {
-                    warnTxt.textContent = `⚠️ Sunt ${fmtLeiCash(d)} lei în plus în casă. Verifică suma din Z și banii puși în seif.`;
+                    warnTxt.textContent = `Sunt ${fmtLeiCash(d)} lei în plus în casă. Verifică suma din Z și banii puși în seif.`;
                     warnActs.innerHTML = `
                         <button type="button" onclick="hideCashCloseDiffWarn(); document.getElementById('cash-close-z')?.focus();" style="margin:0; padding:11px; font-size:13.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:10px;">Corectez sumele</button>
                         <button type="button" onclick="submitCashCloseDay(true)" style="margin:0; padding:10px; font-size:12.5px; background:white; color:#92400e; border:1.5px solid #f59e0b; border-radius:10px; box-shadow:none;">Am renumărat, închide așa</button>
                     `;
                 } else {
-                    warnTxt.textContent = `⚠️ La seif apare o diferență de ${sd > 0 ? '+' : ''}${fmtLeiCash(sd)} lei față de soldul așteptat.`;
+                    warnTxt.textContent = `La seif apare o diferență de ${sd > 0 ? '+' : ''}${fmtLeiCash(sd)} lei față de soldul așteptat.`;
                     warnActs.innerHTML = `
                         <button type="button" onclick="hideCashCloseDiffWarn(); document.getElementById('cash-close-safe-counted')?.focus();" style="margin:0; padding:11px; font-size:13.5px; background:var(--black-night); color:var(--yellow-coffee); border-radius:10px;">Corectez</button>
                         <button type="button" onclick="submitCashCloseDay(true)" style="margin:0; padding:10px; font-size:12.5px; background:white; color:#92400e; border:1.5px solid #f59e0b; border-radius:10px; box-shadow:none;">Am renumărat, închide așa</button>
@@ -10553,7 +10700,7 @@
                 supabaseClient.functions.invoke('send-notification', {
                     body: {
                         targetRole: 'admin',
-                        title: `🚨 Diferență închidere — ${getLocatieLabel(loc)}`,
+                        title: `Diferență închidere — ${getLocatieLabel(loc)}`,
                         body: `${currentUser.nume} a închis ziua la ${getLocatieLabel(loc)} cu diferență ${d > 0 ? '+' : ''}${fmtLeiCash(d)} lei (prag ${finalRes.diff_threshold} lei).`
                     }
                 }).catch(() => {});
@@ -10562,7 +10709,7 @@
                 supabaseClient.functions.invoke('send-notification', {
                     body: {
                         targetRole: 'admin',
-                        title: `💰 Seif de ridicat — ${getLocatieLabel(loc)}`,
+                        title: `Seif de ridicat — ${getLocatieLabel(loc)}`,
                         body: `Soldul din SEIF la ${getLocatieLabel(loc)} a ajuns la ${fmtLeiCash(finalRes.seif_balance)} lei (prag ${finalRes.pickup_threshold} lei).`
                     }
                 }).catch(() => {});
@@ -10573,7 +10720,7 @@
             await refreshCashSummaryAndBadges();
             await loadBaristaCashScreen();
 
-            showCashToast(`✅ Gata! În seif: ${fmtLeiCash(finalRes.seif_balance)} lei. În casă: ${fmtLeiCash(finalRes.left_in_till)} lei. Seară frumoasă!`);
+            showCashToast(`Gata! În seif: ${fmtLeiCash(finalRes.seif_balance)} lei. În casă: ${fmtLeiCash(finalRes.left_in_till)} lei. Seară frumoasă!`);
         } catch (err) {
             console.error('cash_close_day error:', err);
             showCashInlineError('cash-close-err', err.message || String(err));
@@ -10640,7 +10787,7 @@
             recEl.innerHTML = '<div style="font-size:12px; color:#64748b;">Nu există alți administratori activi.</div>';
         } else {
             recEl.innerHTML = admins.map(a =>
-                `<button type="button" class="cash-chip-btn" data-rec="${a.id}" onclick="selectCashHandoverRecipient('${a.id}')" style="width:100%; padding:13px 14px; border-radius:12px; font-size:15px; text-align:left;">👤 ${escapeHtml(a.nume)}</button>`
+                `<button type="button" class="cash-chip-btn" data-rec="${a.id}" onclick="selectCashHandoverRecipient('${a.id}')" style="width:100%; padding:13px 14px; border-radius:12px; font-size:15px; text-align:left;"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> ${escapeHtml(a.nume)}</button>`
             ).join('');
         }
 
@@ -10688,7 +10835,7 @@
                 supabaseClient.functions.invoke('send-notification', {
                     body: {
                         targetUserId: cashHandoverState.recipientId,
-                        title: `🤝 ${currentUser.nume} ți-a predat bani`,
+                        title: `${currentUser.nume} ți-a predat bani`,
                         body: `${currentUser.nume} a înregistrat o predare de ${fmtLeiCash(amount)} lei din SEIF la ${getLocatieLabel(loc)}. Intră în Numerar pentru confirmare.`
                     }
                 }).catch(() => {});
@@ -10701,9 +10848,9 @@
             if (admNum && !admNum.classList.contains('hidden')) await loadAdminCashDashboard();
 
             if (res && res.matched) {
-                showCashToast('✅ Predarea era deja trecută, am confirmat-o.');
+                showCashToast('Predarea era deja trecută, am confirmat-o.');
             } else {
-                showCashToast(`✅ Predare salvată: ${fmtLeiCash(amount)} lei către ${res?.recipient || 'admin'}.`);
+                showCashToast(`Predare salvată: ${fmtLeiCash(amount)} lei către ${res?.recipient || 'admin'}.`);
             }
         } catch (err) {
             console.error('cash_handover error:', err);
@@ -10752,7 +10899,7 @@
             closeAllCashModals();
             await refreshCashSummaryAndBadges();
             await loadBaristaCashScreen();
-            showCashToast(`✅ Rest mutat din SEIF în CASĂ: ${fmtLeiCash(amount)} lei.`);
+            showCashToast(`Rest mutat din SEIF în CASĂ: ${fmtLeiCash(amount)} lei.`);
         } catch (err) {
             showCashInlineError('cash-change-err', err.message || String(err));
         } finally {
@@ -10774,10 +10921,10 @@
         const requiresReason = isAdm && m.created_by !== currentUser.id;
         cashVoidState = { movementId, requiresReason };
 
-        const lbl = m.closing_id ? '🌙 Închidere de zi (toate rândurile)' : (CASH_TYPE_LABELS[m.type] || m.type);
+        const lbl = m.closing_id ? 'Închidere de zi (toate rândurile)' : (CASH_TYPE_LABELS[m.type] || m.type);
         const sumEl = document.getElementById('cash-void-summary');
         if (sumEl) {
-            sumEl.innerHTML = `<strong>${escapeHtml(lbl)}</strong> · ${fmtLeiCash(m.amount)} lei · ${fmtCashTime(m.created_at)}${m.note ? `<br>💬 ${escapeHtml(m.note)}` : ''}`;
+            sumEl.innerHTML = `<strong>${escapeHtml(lbl)}</strong> · ${fmtLeiCash(m.amount)} lei · ${fmtCashTime(m.created_at)}${m.note ? `<br><svg class="ic" aria-hidden="true"><use href="#i-message-square"/></svg> ${escapeHtml(m.note)}` : ''}`;
         }
         const rLbl = document.getElementById('cash-void-reason-label');
         if (rLbl) rLbl.textContent = requiresReason ? 'Motiv anulare (obligatoriu) *' : 'Motiv anulare (opțional)';
@@ -10814,12 +10961,12 @@
             const scrNum = document.getElementById('screen-numerar');
             if (scrNum && scrNum.classList.contains('active')) {
                 await loadBaristaCashScreen();
-                showCashToast('✅ Înregistrarea a fost anulată.');
+                showCashToast('Înregistrarea a fost anulată.');
             }
             const admNum = document.getElementById('admin-sec-numerar-admin');
             if (admNum && !admNum.classList.contains('hidden')) {
                 await loadAdminCashDashboard();
-                showCashToast('✅ Înregistrarea a fost anulată.', false, 'admin-cash-toast');
+                showCashToast('Înregistrarea a fost anulată.', false, 'admin-cash-toast');
             }
         } catch (err) {
             showCashInlineError('cash-void-err', err.message || String(err));
@@ -10841,7 +10988,7 @@
             p_movement_id: movementId
         });
         if (error) {
-            if (btnEl) { btnEl.disabled = false; btnEl.textContent = '✅ Confirm'; }
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Confirm'; }
             const admNum = document.getElementById('admin-sec-numerar-admin');
             const toastTarget = (admNum && !admNum.classList.contains('hidden')) ? 'admin-cash-toast' : 'cash-toast-banner';
             return showCashToast(error.message || 'Eroare la confirmare.', true, toastTarget);
@@ -10850,12 +10997,12 @@
         const scrNum = document.getElementById('screen-numerar');
         if (scrNum && scrNum.classList.contains('active')) {
             await loadBaristaCashScreen();
-            showCashToast('✅ Predare confirmată!');
+            showCashToast('Predare confirmată!');
         }
         const admNum = document.getElementById('admin-sec-numerar-admin');
         if (admNum && !admNum.classList.contains('hidden')) {
             await loadAdminCashDashboard();
-            showCashToast('✅ Predare confirmată!', false, 'admin-cash-toast');
+            showCashToast('Predare confirmată!', false, 'admin-cash-toast');
         }
     }
 
@@ -10905,23 +11052,23 @@
         noteInput.placeholder = 'Detalii opționale...';
 
         if (type === 'numarare') {
-            titleEl.textContent = '🧮 Am numărat (Admin)';
+            titleEl.textContent = 'Am numărat (Admin)';
             descEl.textContent = 'Setează soldul numărat fizic (pornire sau verificare).';
             pocketWrap.classList.remove('hidden');
             setCashModalPocket(defaultPocket);
         } else if (type === 'fond_casa') {
-            titleEl.textContent = '💵 + Fond de casă (Admin)';
+            titleEl.textContent = '+ Fond de casă (Admin)';
             descEl.textContent = 'Adaugă fond de rest în sertarul de CASĂ (+ casă).';
             cashModalState.pocket = 'casa';
         } else if (type === 'ridicare_seif') {
-            titleEl.textContent = '🤝 Ridicare din Seif (Admin)';
+            titleEl.textContent = 'Ridicare din Seif (Admin)';
             descEl.textContent = 'Scade suma din SEIF. Dacă barista a trecut deja predarea, o confirmă automat fără dublare.';
             cashModalState.pocket = 'seif';
             catWrap.classList.remove('hidden');
             catLabel.textContent = 'Scop ridicare *';
             catSel.innerHTML = CASH_PICKUP_SCOPES.map(c => `<option value="${c}">${c}</option>`).join('');
         } else if (type === 'corectie') {
-            titleEl.textContent = '🛠️ Corecție Admin';
+            titleEl.textContent = 'Corecție Admin';
             descEl.textContent = 'Ajustare manuală (append-only) cu motiv obligatoriu.';
             pocketWrap.classList.remove('hidden');
             signWrap.classList.remove('hidden');
@@ -11014,7 +11161,7 @@
         if (btn) { btn.disabled = true; btn.textContent = 'Se salvează...'; }
 
         try {
-            let toastMsg = '✅ Salvat cu succes!';
+            let toastMsg = 'Salvat cu succes!';
 
             if (type === 'ridicare_seif') {
                 // §4: Ridicarea adminului folosește cash_handover cu p_recipient_id = el însuși
@@ -11031,14 +11178,14 @@
                 if (rpcErr) throw rpcErr;
 
                 if (res && res.matched) {
-                    toastMsg = '✅ Predarea era deja trecută, am confirmat-o.';
+                    toastMsg = 'Predarea era deja trecută, am confirmat-o.';
                 } else {
-                    toastMsg = `✅ Ridicare salvată: ${fmtLeiCash(amount)} lei din SEIF (${getLocatieLabel(loc)}).`;
+                    toastMsg = `Ridicare salvată: ${fmtLeiCash(amount)} lei din SEIF (${getLocatieLabel(loc)}).`;
                     supabaseClient.functions.invoke('send-notification', {
                         body: {
                             targetRole: 'staff',
                             targetLocation: loc,
-                            title: `🤝 Confirmă ridicarea din SEIF`,
+                            title: `Confirmă ridicarea din SEIF`,
                             body: `${currentUser.nume} a ridicat ${fmtLeiCash(amount)} lei din SEIF (${category}). Intră în Numerar și confirmă suma.`
                         }
                     }).catch(() => {});
@@ -11059,9 +11206,9 @@
                 if (rpcErr) throw rpcErr;
 
                 if (type === 'numarare' && res && Number(res.diff || 0) !== 0) {
-                    toastMsg = `✅ Numărare salvată (${getLocatieLabel(loc)}). Diferență: ${Number(res.diff) > 0 ? '+' : ''}${fmtLeiCash(res.diff)} lei.`;
+                    toastMsg = `Numărare salvată (${getLocatieLabel(loc)}). Diferență: ${Number(res.diff) > 0 ? '+' : ''}${fmtLeiCash(res.diff)} lei.`;
                 } else {
-                    toastMsg = `✅ ${CASH_TYPE_LABELS[type] || 'Operațiune'} salvată (${fmtLeiCash(amount)} lei · ${getLocatieLabel(loc)}).`;
+                    toastMsg = `${CASH_TYPE_LABELS[type] || 'Operațiune'} salvată (${fmtLeiCash(amount)} lei · ${getLocatieLabel(loc)}).`;
                 }
             }
 
@@ -11110,7 +11257,7 @@
         const totCasa = data.reduce((s, r) => s + Number(r.casa_balance || 0), 0);
         const unconf = data.reduce((s, r) => s + (r.unconfirmed_pickups || 0), 0);
         totalEl.textContent = `${fmtLeiCash(totSeif + totCasa)} lei`;
-        subEl.textContent = `Seif: ${fmtLeiCash(totSeif)} lei · Casă: ${fmtLeiCash(totCasa)} lei${unconf > 0 ? ` · ⚠️ ${unconf} neconfirmate` : ''}`;
+        subEl.textContent = `Seif: ${fmtLeiCash(totSeif)} lei · Casă: ${fmtLeiCash(totCasa)} lei${unconf > 0 ? ` · ${unconf} neconfirmate` : ''}`;
     }
 
     async function loadAdminCashDashboard() {
@@ -11135,7 +11282,7 @@
         if (loader) loader.classList.add('hidden');
 
         if (resSum.error) {
-            if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:18px; color:#b91c1c;">⚠️ Eroare: ${escapeHtml(resSum.error.message)}</td></tr>`;
+            if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:18px; color:#b91c1c;"><svg class="ic" aria-hidden="true"><use href="#i-triangle-alert"/></svg> Eroare: ${escapeHtml(resSum.error.message)}</td></tr>`;
             return;
         }
 
@@ -11173,32 +11320,32 @@
 
                 const badges = [];
                 if (isClosedToday) {
-                    badges.push(`<span class="cash-diff-badge ok" style="margin:0;">🌙 Zi închisă</span>`);
+                    badges.push(`<span class="cash-diff-badge ok" style="margin:0;">Zi închisă</span>`);
                 } else if (missedCloseToday) {
-                    badges.push(`<span class="cash-diff-badge bad" style="margin:0;">⏰ Neînchisă</span>`);
+                    badges.push(`<span class="cash-diff-badge bad" style="margin:0;">Neînchisă</span>`);
                 } else {
-                    badges.push(`<span style="background:#f1f5f9; color:#475569; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:800;">⏰ Neînchisă</span>`);
+                    badges.push(`<span style="background:#f1f5f9; color:#475569; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:800;">Neînchisă</span>`);
                 }
 
                 const sd = Number(r.seif_last_diff || 0);
                 const cd = Number(r.casa_last_diff || 0);
                 if (sd !== 0) badges.push(`<span class="cash-diff-badge bad" style="margin:0;">Seif ${sd > 0 ? '+' : ''}${fmtLeiCash(sd)}</span>`);
                 if (cd !== 0) badges.push(`<span class="cash-diff-badge bad" style="margin:0;">Casă ${cd > 0 ? '+' : ''}${fmtLeiCash(cd)}</span>`);
-                if ((r.unconfirmed_pickups || 0) > 0) badges.push(`<span style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:900;">⏳ ${r.unconfirmed_pickups} predare neconf.</span>`);
-                if (Number(r.seif_balance || 0) >= Number(r.safe_pickup_threshold || 1000)) badges.push(`<span style="background:#fff7ed; color:#c2410c; border:1px solid #fb923c; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:900;">💰 Seif > ${fmtLeiCash(r.safe_pickup_threshold)}</span>`);
+                if ((r.unconfirmed_pickups || 0) > 0) badges.push(`<span style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:900;">${r.unconfirmed_pickups} predare neconf.</span>`);
+                if (Number(r.seif_balance || 0) >= Number(r.safe_pickup_threshold || 1000)) badges.push(`<span style="background:#fff7ed; color:#c2410c; border:1px solid #fb923c; padding:2px 6px; border-radius:7px; font-size:10px; font-weight:900;">Seif > ${fmtLeiCash(r.safe_pickup_threshold)}</span>`);
 
                 const platiAzi = r.plati_azi !== undefined ? Number(r.plati_azi || 0) : Number(r.iesiri_azi || 0);
                 const predatAzi = r.predat_azi !== undefined ? Number(r.predat_azi || 0) : 0;
 
                 return `<tr>
                     <td><strong>${escapeHtml(r.label)}</strong></td>
-                    <td style="font-weight:900; color:#5b21b6;">${fmtLeiCash(r.seif_balance)} lei</td>
+                    <td style="font-weight:900; color:var(--uv-dark);">${fmtLeiCash(r.seif_balance)} lei</td>
                     <td style="font-weight:900; color:#92400e;">${fmtLeiCash(r.casa_balance)} lei</td>
                     <td style="font-weight:900; color:var(--black-night);">${fmtLeiCash(r.total_balance)} lei</td>
                     <td style="font-size:11px; color:#475569;">${lastCountAt ? `${fmtCashTime(lastCountAt)}<br><b>${escapeHtml(lastCountBy || '?')}</b>` : '—'}</td>
                     <td style="color:#15803d; font-weight:800;">+${fmtLeiCash(r.incasat_azi)}</td>
                     <td style="color:#b91c1c; font-weight:800;">${platiAzi > 0 ? `-${fmtLeiCash(platiAzi)}` : '0'}</td>
-                    <td style="color:#6b21a8; font-weight:800;">${predatAzi > 0 ? `-${fmtLeiCash(predatAzi)}` : '0'}</td>
+                    <td style="color:var(--uv-dark); font-weight:800;">${predatAzi > 0 ? `-${fmtLeiCash(predatAzi)}` : '0'}</td>
                     <td style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">${badges.join('')}</td>
                 </tr>`;
             }).join('');
@@ -11351,7 +11498,7 @@
                 if (!localStorage.getItem(key)) {
                     localStorage.setItem(key, '1');
                     if (navigator.serviceWorker) navigator.serviceWorker.ready
-                        .then(reg => reg.showNotification('🔔 Numerar REWIND', { body: `Închide ziua la ${myRow.label} înainte să pleci!`, icon: './icon-192.png' }))
+                        .then(reg => reg.showNotification('Numerar REWIND', { body: `Închide ziua la ${myRow.label} înainte să pleci!`, icon: './icon-192.png' }))
                         .catch(() => {});
                 }
             }
@@ -11369,7 +11516,7 @@
                         supabaseClient.functions.invoke('send-notification', {
                             body: {
                                 targetRole: 'admin',
-                                title: `⏰ Lipsă închidere numerar — ${r.label}`,
+                                title: `Lipsă închidere numerar — ${r.label}`,
                                 body: `Nu s-a închis ziua la ${r.label} (ora închiderii + 30 min a trecut).`
                             }
                         }).catch(() => {});
