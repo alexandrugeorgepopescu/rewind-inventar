@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Rewind Inventar</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
     
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Syne:wght@800;900&display=swap');
@@ -1128,10 +1128,10 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=8.19')
+          navigator.serviceWorker.register('sw.js?v=8.20')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
-                reg.update();
+                reg.update().catch(() => {});
                 
                 reg.onupdatefound = () => {
                     const installingWorker = reg.installing;
@@ -1140,8 +1140,13 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v8.19 detectată. Se reîncarcă pagina...');
-                                    window.location.reload();
+                                    console.log('Noua versiune v8.20 detectată. Se reîncarcă pagina...');
+                                    const reincarca = () => {
+                                        const fundal = document.getElementById('modal-cash-overlay');
+                                        if (fundal && fundal.style.display === 'block') setTimeout(reincarca, 3000); // lăsăm formularul de numerar să se termine
+                                        else window.location.reload();
+                                    };
+                                    reincarca();
                                 }
                             }
                         };
@@ -1215,6 +1220,7 @@
             <input type="text" id="search-inventar" placeholder="Caută produs (ex: Portocale)...">
             
             <div class="progress-text" id="progress-text">0/0 produse completate</div>
+            <div id="stoc-save-status" aria-live="polite" style="font-size:12px; font-weight:700; text-align:center; margin-top:4px; min-height:16px;"></div>
             <div class="progress-bar-container">
                 <div class="progress-bar" id="progress-bar"></div>
             </div>
@@ -1285,7 +1291,7 @@
                 <option value="Alții">Alții</option>
             </select>
             <select id="factura-locatie" style="margin-bottom: 10px;">
-                <option value="Miroslava">Kaufland Miroslava</option>
+                <option value="Miroslava">Miroslava</option>
                 <option value="Pacurari">Kaufland Păcurari</option>
                 <option value="Alexandru">Kaufland Alexandru</option>
                 <option value="Tudor">Kaufland Tudor</option>
@@ -1620,8 +1626,8 @@
                     </label>
                     <button onclick="adaugaBonusManual()" style="margin-top: 15px; padding: 10px; background: var(--black-night); color: var(--yellow-coffee);">Adaugă Bonus</button>
                     
-                    <button id="btn-export-csv" class="btn-secondary" style="margin-top: 20px;" onclick="exportSalarizareCSV()">Export CSV</button>
-                    <button id="btn-inchide-perioada" style="margin-top: 10px; background: var(--error); color: white;" onclick="inchidePerioada()">Închide Perioada (Read-only)</button>
+                    <button id="btn-export-csv-salarizare" class="btn-secondary" style="margin-top: 20px;" onclick="exportSalarizareCSV()">Export CSV</button>
+                    <button id="btn-inchide-perioada-jos" style="margin-top: 10px; background: var(--error); color: white;" onclick="inchidePerioada()">Închide Perioada (Read-only)</button>
                 </div>
             </div>
             
@@ -1901,7 +1907,7 @@
                                 <select id="puls-chart-prod-select" onchange="renderPulsChartConsum()" style="margin: 0; font-size: 11px; padding: 3px 8px; border-radius: 6px; border: 1px solid #cbd5e1; outline: none; font-weight: bold;">
                                 </select>
                             </div>
-                            <div id="puls-chart-consum-container" style="min-height: 150px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; padding-top: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
+                            <div id="puls-chart-consum-container" style="height: 170px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; padding-top: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
                                 <div class="loader">Se generează graficul...</div>
                             </div>
                         </div>
@@ -2558,8 +2564,7 @@
     let currentSesiune = null;
     let currentSesiuneLinii = [];
     let stateInventar = {}; // { produs_id: { stoc, necesar } }
-    let modificariSesiune = new Set(); // { produs_id }
-    let saveTimeout = null;
+    let modificariSesiune = new Set(); // produsele atinse azi la locația curentă (vezi getModificariLocatie)
     let currentLocation = localStorage.getItem('rewind_location') || '';
     let operatorName = localStorage.getItem('rewind_operator') || '';
     
@@ -2577,19 +2582,39 @@
             .replace(/'/g, '&#039;');
     }
 
+    // --- AJUTOARE COMUNE ---
+    function todayLocalIso() { return toLocalIsoDate(new Date()); }
+
+    function addDaysIso(iso, days) {
+        const [y, m, d] = String(iso).split('-').map(Number);
+        return toLocalIsoDate(new Date(y, m - 1, d + days));
+    }
+
+    // Supabase întoarce maximum 1000 de rânduri pe cerere; citim pagină cu pagină până la capăt.
+    // buildQuery trebuie să întoarcă de fiecare dată o interogare nouă, cu ordonare stabilă.
+    async function fetchAllRows(buildQuery, pageSize = 1000) {
+        const all = [];
+        for (let from = 0; ; from += pageSize) {
+            const { data, error } = await buildQuery().range(from, from + pageSize - 1);
+            if (error) return { data: null, error };
+            all.push(...(data || []));
+            if (!data || data.length < pageSize) return { data: all, error: null };
+        }
+    }
+
+    let catalogReady = Promise.resolve();
+    const LOGIN_ERR_TEXT = 'PIN incorect sau utilizator inexistent!';
+
     // Inițializare
     document.addEventListener('DOMContentLoaded', async () => {
-        // Load angajati for login and global use
-        const { data: angData } = await supabaseClient.from('angajati').select('*').order('nume', { ascending: true });
-        if (angData) allAngajati = angData;
-
-        checkAuth();
+        setupLogin();
 
         if (currentLocation) {
             document.getElementById('select-locatie').value = currentLocation;
         }
 
         document.getElementById('select-locatie').addEventListener('change', async (e) => {
+            flushStocQueue();
             currentLocation = e.target.value;
             localStorage.setItem('rewind_location', currentLocation);
             await loadInventarData();
@@ -2601,30 +2626,51 @@
         });
 
         document.getElementById('search-inventar').addEventListener('input', renderInventarUI);
-        
-        // Incarcam catalogul complet o singura data la startup
-        
-        await fetchCanale();
-        await fetchCatalog();
 
-        if (currentLocation && currentUser) {
-            await loadInventarData();
-        } else {
+        // Catalogul, canalele și angajații se descarcă în paralel
+        catalogReady = Promise.all([fetchCanale(), fetchCatalog()]);
+        await loadAngajatiSiPorneste();
+    });
+
+    async function loadAngajatiSiPorneste() {
+        const btnLogin = document.getElementById('btn-login');
+        const errDiv = document.getElementById('login-error');
+        const arataReteaSlaba = () => {
+            errDiv.dataset.net = '1';
+            errDiv.textContent = 'Conexiune slabă. Aplicația reîncearcă singură în câteva secunde.';
+            errDiv.style.display = 'block';
+            btnLogin.disabled = true;
+        };
+        const asteptare = setTimeout(arataReteaSlaba, 2500);
+        let rasp;
+        try {
+            rasp = await supabaseClient.from('angajati').select('*').order('nume', { ascending: true });
+        } catch (err) {
+            rasp = { data: null, error: err };
+        }
+        clearTimeout(asteptare);
+        if (rasp.error || !rasp.data) {
+            // Fără internet: păstrăm sesiunea și reîncercăm, în loc să delogăm
+            console.warn('Lista de angajați se reîncearcă:', rasp.error);
+            arataReteaSlaba();
+            setTimeout(loadAngajatiSiPorneste, 4000);
+            return;
+        }
+        if (errDiv.dataset.net) {
+            delete errDiv.dataset.net;
+            errDiv.style.display = 'none';
+            errDiv.textContent = LOGIN_ERR_TEXT;
+        }
+        btnLogin.disabled = false;
+        allAngajati = rasp.data;
+        checkAuth();
+        if (catalogProduse.length === 0) {
+            catalogReady = catalogReady.then(() => catalogProduse.length === 0 ? Promise.all([fetchCanale(), fetchCatalog()]) : null);
+        }
+        if (!(currentLocation && currentUser)) {
             document.getElementById('inventar-loader').style.display = 'none';
         }
-
-        // Setup Centralizator Chips
-        document.querySelectorAll('.chip').forEach(chip => {
-            chip.addEventListener('click', (e) => {
-                document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-                e.target.classList.add('active');
-                renderRaportUI(e.target.dataset.canal);
-            });
-        });
-
-        // Setup Login
-        setupLogin();
-    });
+    }
 
     function checkAuth() {
         const savedId = localStorage.getItem('rewind_user_id');
@@ -2736,10 +2782,11 @@
             loadInventarData();
         }
         
-        loadFluturasi();
+        // Fluturașii se încarcă la deschiderea ecranului „Cont”
         loadConcediiAll();
         checkPushSubscription();
         initCashModule();
+        flushStocQueue();
     }
 
     // --- PUSH NOTIFICATIONS ---
@@ -2902,7 +2949,7 @@
         try {
             const { data, error } = await supabaseClient.functions.invoke('send-notification', {
                 body: {
-                    isTest: true,
+                    targetUserId: currentUser ? currentUser.id : undefined,
                     title: '🔔 Test Notificare REWIND',
                     body: 'Notificările push funcționează perfect pe acest dispozitiv!'
                 }
@@ -2931,8 +2978,8 @@
         try {
             const { data, error } = await supabaseClient.functions.invoke('send-notification', {
                 body: { 
-                    isTest: true,
-                    title: ' Test Notificare REWIND',
+                    targetUserId: currentUser ? currentUser.id : undefined,
+                    title: 'Test Notificare REWIND',
                     body: 'Dacă vezi asta din consolă, notificările push funcționează perfect!'
                 }
             });
@@ -3320,6 +3367,12 @@
             }
         }
         
+        if (screenId === 'inventar' && currentLocation && inventarLoadedLoc && inventarLoadedLoc !== currentLocation) {
+            // Locația a fost schimbată din alt ecran (Numerar)
+            document.getElementById('select-locatie').value = currentLocation;
+            loadInventarData();
+        }
+
         if (screenId === 'numerar') {
             const locSelect = document.getElementById('cash-select-locatie');
             const targetLoc = currentLocation || localStorage.getItem('rewind_location') || (currentUser && currentUser.locatie_implicita) || '';
@@ -3471,27 +3524,45 @@
 
     async function loadInventarData() {
         if (!currentLocation) return;
-        document.getElementById('inventar-loader').style.display = 'block';
+        const loc = currentLocation;
+        const loaderEl = document.getElementById('inventar-loader');
+        loaderEl.style.display = 'block';
         document.getElementById('inventar-container').innerHTML = '';
         document.getElementById('btn-finalizare').classList.add('hidden');
 
-        const { data, error } = await supabaseClient
-            .from('inventar')
-            .select('produs_id, stoc, necesar')
-            .eq('locatie', currentLocation);
+        const [{ data, error }] = await Promise.all([
+            supabaseClient.from('inventar').select('produs_id, stoc, necesar').eq('locatie', loc),
+            catalogReady
+        ]);
+
+        // Locația s-a schimbat între timp: încărcarea nouă e cea valabilă
+        if (loc !== currentLocation) return;
 
         if (error) {
             console.error("Error fetching inventar", error);
-            alert("Eroare la citirea inventarului.");
-        } else {
-            stateInventar = {};
-            modificariSesiune.clear();
-            data.forEach(item => {
-                stateInventar[item.produs_id] = { stoc: item.stoc || '', necesar: item.necesar || '' };
-            });
-            renderInventarUI();
+            loaderEl.innerHTML = 'Stocul se încarcă imediat ce revine internetul.<br><button type="button" style="width:auto; margin-top:12px; padding:10px 18px;" onclick="retryLoadInventar()">Reîncarcă</button>';
+            return;
         }
-        document.getElementById('inventar-loader').style.display = 'none';
+
+        stateInventar = {};
+        data.forEach(item => {
+            stateInventar[item.produs_id] = { stoc: item.stoc ?? '', necesar: item.necesar ?? '' };
+        });
+        // Valorile tastate care își așteaptă încă salvarea rămân pe ecran
+        Object.values(stocQueue).forEach(q => {
+            if (q.locatie === loc) stateInventar[q.produs_id] = { stoc: q.stoc, necesar: q.necesar };
+        });
+        inventarLoadedLoc = loc;
+        modificariSesiune = getModificariLocatie(loc);
+        renderInventarUI();
+        updateStocSaveStatus();
+        loaderEl.style.display = 'none';
+    }
+
+    function retryLoadInventar() {
+        document.getElementById('inventar-loader').textContent = 'Se încarcă produsele...';
+        if (catalogProduse.length === 0) catalogReady = Promise.all([fetchCanale(), fetchCatalog()]);
+        loadInventarData();
     }
 
     function renderInventarUI() {
@@ -3538,8 +3609,8 @@
             };
 
             produseCat.forEach(p => {
-                const valStoc = stateInventar[p.id]?.stoc || '';
-                const valNecesar = stateInventar[p.id]?.necesar || '';
+                const valStoc = String(stateInventar[p.id]?.stoc ?? '');
+                const valNecesar = String(stateInventar[p.id]?.necesar ?? '');
                 if (valStoc.trim() !== '') completedItems++;
 
                 const row = document.createElement('div');
@@ -3569,61 +3640,185 @@
         }
     }
 
+    // --- SALVARE STOC ---
+    // Fiecare valoare tastată intră întâi într-o coadă ținută pe telefon (cu locația și operatorul
+    // din acel moment) și iese din coadă doar după ce baza de date confirmă salvarea.
+    const STOC_QUEUE_KEY = 'rewind_stoc_queue_v1';
+    const STOC_MODIF_KEY = 'rewind_stoc_modificari_v1';
+    let inventarLoadedLoc = ''; // locația ale cărei produse sunt acum pe ecran; doar aici se salvează
+    let stocQueue = readJsonStorage(STOC_QUEUE_KEY, {});
+    let stocFlushTimer = null;
+    let stocFlushPromise = null;
+    let stocLastSavedAt = null;
+    let stocLastError = null;
+
+    function readJsonStorage(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+    }
+    function writeJsonStorage(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) { console.warn('Spațiu local plin:', err); }
+    }
+
+    // Produsele completate azi, pe locații (rămân și după reîncărcarea aplicației, până la Finalizare)
+    function getModificariLocatie(loc) {
+        const saved = readJsonStorage(STOC_MODIF_KEY, {});
+        return new Set(saved.data === todayLocalIso() && saved.locatii && saved.locatii[loc] ? saved.locatii[loc] : []);
+    }
+    function saveModificariLocatie(loc, setModif) {
+        const azi = todayLocalIso();
+        let saved = readJsonStorage(STOC_MODIF_KEY, {});
+        if (saved.data !== azi) saved = { data: azi, locatii: {} };
+        saved.locatii[loc] = Array.from(setModif);
+        writeJsonStorage(STOC_MODIF_KEY, saved);
+    }
+
     function queueSave(produsId, field, value) {
+        if (!inventarLoadedLoc) return;
         if (!stateInventar[produsId]) stateInventar[produsId] = { stoc: '', necesar: '' };
         stateInventar[produsId][field] = value;
         modificariSesiune.add(produsId);
-        
-        // Debounce salvare in Supabase
-        clearTimeout(saveTimeout);
-        saveTimeout = setTimeout(() => {
-            saveToSupabase(produsId);
-            updateProgress(); // update local UI quickly
+        saveModificariLocatie(inventarLoadedLoc, modificariSesiune);
+
+        const acum = new Date();
+        stocQueue[`${inventarLoadedLoc}|${produsId}`] = {
+            produs_id: produsId,
+            locatie: inventarLoadedLoc,
+            stoc: stateInventar[produsId].stoc,
+            necesar: stateInventar[produsId].necesar,
+            operator: operatorName,
+            data: toLocalIsoDate(acum),
+            ts: acum.toISOString(),
+            rev: `${acum.getTime()}-${Math.random()}`
+        };
+        writeJsonStorage(STOC_QUEUE_KEY, stocQueue);
+        updateStocSaveStatus();
+
+        clearTimeout(stocFlushTimer);
+        stocFlushTimer = setTimeout(() => {
+            flushStocQueue();
+            updateProgress();
         }, 800);
     }
 
-    async function saveToSupabase(produsId) {
-        if (!currentLocation || !operatorName) {
-            if (!operatorName) {
-                alert("Te rugăm să completezi Numele Operatorului sus!");
-                document.getElementById('input-operator').focus();
-            }
-            return;
-        }
+    // Trimite tot ce așteaptă. Întoarce true dacă la final coada e goală.
+    async function flushStocQueue() {
+        clearTimeout(stocFlushTimer);
+        if (stocFlushPromise) await stocFlushPromise;
+        if (Object.keys(stocQueue).length === 0) { updateStocSaveStatus(); return true; }
 
         const indicator = document.getElementById('saving-indicator');
         indicator.classList.add('show');
-        
-        const data = stateInventar[produsId] || { stoc: '', necesar: '' };
-        
-        const { error } = await supabaseClient.from('inventar').upsert({
-            produs_id: produsId,
-            locatie: currentLocation,
-            stoc: data.stoc,
-            necesar: data.necesar,
-            actualizat_de: operatorName,
-            actualizat_la: new Date().toISOString()
-        }, { onConflict: 'produs_id, locatie' });
+        stocFlushPromise = sendStocQueue().catch(err => err || new Error('Eroare de rețea'));
+        stocLastError = await stocFlushPromise;
+        stocFlushPromise = null;
+        indicator.classList.remove('show');
 
-        if (error) console.error("Save error", error);
-        
-        if (data.stoc !== null && data.stoc !== undefined && String(data.stoc).trim() !== '') {
-            const todayIso = new Date().toISOString().split('T')[0];
-            const valNum = parseFloat(String(data.stoc).replace(',', '.'));
-            if (!isNaN(valNum)) {
-                await supabaseClient.from('inventar_log').upsert({
-                    produs_id: produsId,
-                    locatie: currentLocation,
-                    stoc: valNum,
-                    operator: operatorName,
-                    data: todayIso,
-                    created_at: new Date().toISOString()
-                }, { onConflict: 'produs_id, locatie, data' });
+        if (stocLastError) {
+            console.warn('Stocul așteaptă reîncercarea:', stocLastError.message || stocLastError);
+            clearTimeout(stocFlushTimer);
+            stocFlushTimer = setTimeout(flushStocQueue, 15000);
+        } else {
+            stocLastSavedAt = new Date();
+        }
+        updateStocSaveStatus();
+        return Object.keys(stocQueue).length === 0;
+    }
+
+    async function writeStocRows(rows) {
+        const { error } = await supabaseClient.from('inventar').upsert(rows.map(q => ({
+            produs_id: q.produs_id,
+            locatie: q.locatie,
+            stoc: q.stoc,
+            necesar: q.necesar,
+            actualizat_de: q.operator || operatorName,
+            actualizat_la: q.ts
+        })), { onConflict: 'produs_id, locatie' });
+        if (error) return error;
+
+        const logRows = [];
+        rows.forEach(q => {
+            const valNum = parseFloat(String(q.stoc ?? '').replace(',', '.'));
+            if (isNaN(valNum)) return;
+            logRows.push({
+                produs_id: q.produs_id,
+                locatie: q.locatie,
+                stoc: valNum,
+                operator: q.operator || operatorName,
+                data: q.data,
+                created_at: q.ts
+            });
+        });
+        if (logRows.length === 0) return null;
+        const { error: errLog } = await supabaseClient.from('inventar_log').upsert(logRows, { onConflict: 'produs_id, locatie, data' });
+        return errLog || null;
+    }
+
+    async function sendStocQueue() {
+        const entries = Object.entries(stocQueue).slice(0, 400);
+        let deScris = entries.map(([, q]) => q);
+
+        // Valorile rămase mai demult pe telefon lasă prioritate unei numărări mai noi făcute de altcineva
+        const vechi = deScris.filter(q => Date.now() - new Date(q.ts).getTime() > 10 * 60 * 1000);
+        if (vechi.length > 0) {
+            const { data: curente, error: errCurente } = await supabaseClient.from('inventar')
+                .select('produs_id, locatie, actualizat_la')
+                .in('produs_id', Array.from(new Set(vechi.map(q => q.produs_id))));
+            if (errCurente) return errCurente;
+            const ultimaScriere = {};
+            (curente || []).forEach(r => { ultimaScriere[`${r.locatie}|${r.produs_id}`] = r.actualizat_la; });
+            deScris = deScris.filter(q => {
+                const u = ultimaScriere[`${q.locatie}|${q.produs_id}`];
+                return !(u && new Date(u) > new Date(q.ts));
+            });
+        }
+
+        if (deScris.length > 0) {
+            const err = await writeStocRows(deScris);
+            if (err && err.code === '23503') {
+                // Un produs a fost șters definitiv din catalog: salvăm restul unul câte unul
+                for (const q of deScris) {
+                    const errOne = await writeStocRows([q]);
+                    if (errOne && errOne.code !== '23503') return errOne;
+                }
+            } else if (err) {
+                return err;
             }
         }
-        
-        setTimeout(() => indicator.classList.remove('show'), 1000);
+
+        // Scoatem din coadă doar ce s-a confirmat; dacă s-a tastat altceva între timp, varianta nouă rămâne la rând
+        entries.forEach(([key, q]) => {
+            if (stocQueue[key] && stocQueue[key].rev === q.rev) delete stocQueue[key];
+        });
+        writeJsonStorage(STOC_QUEUE_KEY, stocQueue);
+        if (Object.keys(stocQueue).length > 0) {
+            clearTimeout(stocFlushTimer);
+            stocFlushTimer = setTimeout(flushStocQueue, 800);
+        }
+        return null;
     }
+
+    function updateStocSaveStatus() {
+        const el = document.getElementById('stoc-save-status');
+        if (!el) return;
+        const n = Object.keys(stocQueue).length;
+        if (n > 0 && stocLastError) {
+            el.textContent = `⏳ ${n} ${n === 1 ? 'produs așteaptă' : 'produse așteaptă'} internetul. Sunt păstrate pe telefon și se trimit singure.`;
+            el.style.color = '#b45309';
+        } else if (n > 0) {
+            el.textContent = 'Se salvează...';
+            el.style.color = 'var(--gray-text)';
+        } else if (stocLastSavedAt) {
+            el.textContent = `✓ Salvat la ${stocLastSavedAt.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' })}`;
+            el.style.color = '#15803d';
+        } else {
+            el.textContent = '';
+        }
+    }
+
+    window.addEventListener('online', () => flushStocQueue());
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && Object.keys(stocQueue).length > 0) flushStocQueue();
+    });
 
     function updateProgress() {
         const searchTerm = document.getElementById('search-inventar').value.toLowerCase();
@@ -3645,22 +3840,31 @@
         btn.textContent = 'Se salvează și se verifică...';
         btn.disabled = true;
         let notificareTrimisa = false;
+        let notificareEsuata = false;
 
         try {
-            // Forțăm salvarea imediată a oricărei modificări din coada de debounce
-            clearTimeout(saveTimeout);
-            if (modificariSesiune.size > 0) {
-                const listModif = Array.from(modificariSesiune);
-                for (const prodId of listModif) {
-                    await saveToSupabase(prodId);
-                }
+            // Trimitem tot ce așteaptă și mergem mai departe doar cu salvarea confirmată
+            const locFinal = inventarLoadedLoc;
+            const totSalvat = await flushStocQueue() || await flushStocQueue();
+            if (!totSalvat) {
+                btn.disabled = false;
+                btn.textContent = '⏳ Așteaptă internetul — apasă din nou';
+                btn.style.background = '#b45309';
+                btn.style.color = 'white';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 4000);
+                return;
             }
 
             // Verificare stoc vs prag pe datele proaspăt salvate în baza de date
-            const { data: invData } = await supabaseClient
+            const { data: invData, error: errInv } = await supabaseClient
                 .from('inventar')
                 .select('produs_id, stoc, necesar')
-                .eq('locatie', currentLocation);
+                .eq('locatie', locFinal);
+            if (errInv) throw errInv;
             
             if (invData && catalogProduse && invData.length > 0) {
                 const idMonor = 'ce7ec325-980f-4ddd-937b-be6a0d9fe124';
@@ -3673,10 +3877,14 @@
                 if (itemMonor && itemMonor.stoc !== null && itemMonor.stoc !== undefined) {
                     const stocM = parseFloat(itemMonor.stoc);
                     if (!isNaN(stocM)) {
-                        if (stocM < 20) {
-                            monorAlertStr = `🔴 Lapte Monor Critic: ${stocM} L (prag 20)`;
-                        } else if (stocM < 35) {
-                            monorAlertStr = `🟡 Lapte Monor Atenție: ${stocM} L (prag 35)`;
+                        // Aceleași praguri ca în semaforul Monor: cele din catalog, altfel 20 / 35
+                        const prodMonor = catalogProduse.find(p => p.id === idMonor);
+                        const pRosuM = prodMonor && prodMonor.prag_minim != null ? parseFloat(prodMonor.prag_minim) : 20;
+                        const pGalbenM = prodMonor && prodMonor.prag_galben != null ? parseFloat(prodMonor.prag_galben) : 35;
+                        if (stocM < pRosuM) {
+                            monorAlertStr = `🔴 Lapte Monor Critic: ${stocM} L (prag ${pRosuM})`;
+                        } else if (stocM < pGalbenM) {
+                            monorAlertStr = `🟡 Lapte Monor Atenție: ${stocM} L (prag ${pGalbenM})`;
                         }
                     }
                 }
@@ -3703,8 +3911,8 @@
                     // Verificare Prag Minim (Roșu — suportă prag_minim_locatii per locație!) și Galben
                     if (item.stoc !== null && item.stoc !== undefined && item.produs_id !== idMonor) {
                         const stoc = parseFloat(item.stoc);
-                        const pragRosu = getProductMinThreshold(prod, currentLocation);
-                        const pragGalben = prod.prag_galben !== null ? parseFloat(prod.prag_galben) : null;
+                        const pragRosu = getProductMinThreshold(prod, locFinal);
+                        const pragGalben = prod.prag_galben != null ? parseFloat(prod.prag_galben) : null;
                         const isEsp = prod.categorie && prod.categorie.toLowerCase().includes('espressor');
 
                         if (pragRosu !== null && (isEsp ? stoc <= pragRosu : stoc < pragRosu)) {
@@ -3737,42 +3945,45 @@
 
                 if (bodyParts.length > 0) {
                     // Titlu dinamic
-                    let title = ` Inventar: ${currentLocation}`;
-                    if (areLapteModificat && !areAlteleModificate) title = ` Inventar Lapte: ${currentLocation}`;
-                    else title = ` Inventar: ${currentLocation} (${operatorName || 'Anonim'})`;
+                    const title = (areLapteModificat && !areAlteleModificate)
+                        ? `Inventar Lapte: ${locFinal}`
+                        : `Inventar: ${locFinal} (${operatorName || 'Anonim'})`;
 
                     const finalBody = bodyParts.join('\n\n');
 
-                    const { error: errPush } = await supabaseClient.functions.invoke('send-notification', {
+                    const { data: rezPush, error: errPush } = await supabaseClient.functions.invoke('send-notification', {
                         body: { 
-                            isTest: true, // Bypass la logica veche din edge function, trimitem direct titlu+body
+                            targetRole: 'admin',
                             title: title,
                             body: finalBody 
                         }
                     });
                     
-                    if (errPush) {
-                        console.error("Push esuat:", errPush);
+                    if (errPush || (rezPush && rezPush.sentCount === 0)) {
+                        console.warn("Push netrimis:", errPush || rezPush);
+                        notificareEsuata = true;
                     } else {
                         notificareTrimisa = true;
                     }
                 }
                 
-                // DACA A AJUNS AICI FARA EROARE -> GOLIM COSUL
-                modificariSesiune.clear();
+                // Finalizare reușită -> pornim o listă nouă de modificări pentru această locație
+                saveModificariLocatie(locFinal, new Set());
+                if (locFinal === inventarLoadedLoc) modificariSesiune.clear();
             }
         } catch (e) {
             console.warn("Notificare esuata (inventarul s-a salvat):", e);
-            notificareTrimisa = false; // nu afisam verde daca a picat
+            notificareTrimisa = false;
+            notificareEsuata = true;
         }
 
         btn.disabled = false;
         if (notificareTrimisa) {
-            btn.textContent = " Trimis — Alina a fost anunțată";
+            btn.textContent = "✓ Trimis — Alina a fost anunțată";
             btn.style.background = "var(--success)";
             btn.style.color = "white";
         } else {
-            btn.textContent = " Inventar salvat și sincronizat";
+            btn.textContent = notificareEsuata ? "✓ Inventar salvat. Anunț-o tu pe Alina, notificarea a rămas pe drum" : "✓ Inventar salvat și sincronizat";
         }
         
         setTimeout(() => {
@@ -3983,8 +4194,7 @@
 
         const dataInput = document.getElementById('consum-data');
         if (!dataInput.value) {
-            const yesterday = new Date();
-            dataInput.value = yesterday.toISOString().split('T')[0];
+            dataInput.value = todayLocalIso();
         }
 
         populateConsumCategories();
@@ -4011,7 +4221,9 @@
         categories.forEach(cat => {
             html += `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`;
         });
+        const ales = catSelect.value;
         catSelect.innerHTML = html;
+        if (ales && categories.includes(ales)) catSelect.value = ales; // filtrul ales rămâne la schimbarea datei
     }
 
     function toggleConsumPeriodControls() {
@@ -4029,12 +4241,10 @@
             const startEl = document.getElementById('consum-data-start');
             const endEl = document.getElementById('consum-data-end');
             if (startEl && !startEl.value) {
-                const d7 = new Date();
-                d7.setDate(d7.getDate() - 7);
-                startEl.value = d7.toISOString().split('T')[0];
+                startEl.value = addDaysIso(todayLocalIso(), -7);
             }
             if (endEl && !endEl.value) {
-                endEl.value = new Date().toISOString().split('T')[0];
+                endEl.value = todayLocalIso();
             }
         }
         incarcaRaportConsum();
@@ -4048,8 +4258,10 @@
     document.getElementById('consum-search').addEventListener('input', renderTabelConsum);
 
     let dateConsumCache = [];
+    let consumCerere = 0; // doar ultima cerere ajunge pe ecran când filtrele se schimbă repede
 
     async function incarcaRaportConsum() {
+        const cerere = ++consumCerere;
         populateConsumCategories();
 
         const loc = document.getElementById('consum-locatie').value;
@@ -4068,28 +4280,23 @@
         if (mode === 'zi') {
             const dataInput = document.getElementById('consum-data');
             if (!dataInput.value) {
-                const yesterday = new Date();
-                dataInput.value = yesterday.toISOString().split('T')[0];
+                dataInput.value = todayLocalIso();
             }
             const selectedDateStr = dataInput.value;
 
-            const selDateObj = new Date(selectedDateStr);
-            const prevDateObj = new Date(selDateObj);
-            prevDateObj.setDate(prevDateObj.getDate() - 1);
-            const prevDateStr = prevDateObj.toISOString().split('T')[0];
+            const prevDateStr = addDaysIso(selectedDateStr, -1);
 
-            let querySel = supabaseClient.from('inventar_log').select('*').eq('data', selectedDateStr);
-            let queryPrev = supabaseClient.from('inventar_log').select('*').eq('data', prevDateStr);
-
-            if (loc !== 'Toate') {
-                querySel = querySel.eq('locatie', loc);
-                queryPrev = queryPrev.eq('locatie', loc);
-            }
+            const citesteZi = (zi) => fetchAllRows(() => {
+                const q = supabaseClient.from('inventar_log').select('produs_id, locatie, stoc').eq('data', zi)
+                    .order('produs_id').order('locatie');
+                return loc !== 'Toate' ? q.eq('locatie', loc) : q;
+            });
 
             const [{ data: logsSel, error: errSel }, { data: logsPrev, error: errPrev }] = await Promise.all([
-                querySel,
-                queryPrev
+                citesteZi(selectedDateStr),
+                citesteZi(prevDateStr)
             ]);
+            if (cerere !== consumCerere) return;
 
             if (errSel || errPrev) {
                 loader.classList.add('hidden');
@@ -4155,32 +4362,26 @@
             const endInput = document.getElementById('consum-data-end');
 
             if (!startInput.value) {
-                const d7 = new Date();
-                d7.setDate(d7.getDate() - 7);
-                startInput.value = d7.toISOString().split('T')[0];
+                startInput.value = addDaysIso(todayLocalIso(), -7);
             }
             if (!endInput.value) {
-                endInput.value = new Date().toISOString().split('T')[0];
+                endInput.value = todayLocalIso();
             }
 
             const startDateStr = startInput.value;
             const endDateStr = endInput.value;
 
-            const prevStartDateObj = new Date(startDateStr);
-            prevStartDateObj.setDate(prevStartDateObj.getDate() - 1);
-            const prevStartDateStr = prevStartDateObj.toISOString().split('T')[0];
+            const prevStartDateStr = addDaysIso(startDateStr, -1);
 
-            let query = supabaseClient.from('inventar_log')
-                .select('*')
-                .gte('data', prevStartDateStr)
-                .lte('data', endDateStr)
-                .order('data', { ascending: true });
-
-            if (loc !== 'Toate') {
-                query = query.eq('locatie', loc);
-            }
-
-            const { data: periodLogs, error: errPeriod } = await query;
+            const { data: periodLogs, error: errPeriod } = await fetchAllRows(() => {
+                const q = supabaseClient.from('inventar_log')
+                    .select('produs_id, locatie, stoc, data')
+                    .gte('data', prevStartDateStr)
+                    .lte('data', endDateStr)
+                    .order('data', { ascending: true }).order('produs_id').order('locatie');
+                return loc !== 'Toate' ? q.eq('locatie', loc) : q;
+            });
+            if (cerere !== consumCerere) return;
 
             if (errPeriod) {
                 loader.classList.add('hidden');
@@ -4672,12 +4873,55 @@
 
     let puls7DaysLogs = [];
 
+    // Date comune pentru Puls: catalogul, ultimul stoc salvat pe fiecare locație (tabelul `inventar`) și notițele active.
+    // Se descarcă o singură dată pentru toate cardurile.
+    let pulsBase = null;
+    function getPulsBase(refresh = false) {
+        if (!pulsBase || refresh || Date.now() - pulsBase.at > 60000) {
+            pulsBase = { at: Date.now(), promise: loadPulsBase() };
+        }
+        return pulsBase.promise;
+    }
+    async function loadPulsBase() {
+        const [resProduse, resStoc, resNotite] = await Promise.all([
+            supabaseClient.from('produse').select('id, nume, categorie, unitate, prag_minim, prag_galben, prag_minim_locatii, locatii').eq('activ', true),
+            fetchAllRows(() => supabaseClient.from('inventar').select('produs_id, locatie, stoc, actualizat_la').order('produs_id').order('locatie')),
+            supabaseClient.from('notite_tura').select('*').eq('status', 'activa').neq('locatie', 'CONCEDIU')
+        ]);
+        const stocMap = {};
+        const stocData = {};
+        (resStoc.data || []).forEach(r => {
+            const val = parseFloat(String(r.stoc ?? '').replace(',', '.'));
+            if (isNaN(val)) return; // produs necompletat
+            const key = `${r.produs_id}_${normalizeLocatieCode(r.locatie)}`;
+            const la = r.actualizat_la ? new Date(r.actualizat_la).getTime() : 0;
+            if (key in stocMap && (stocData[key] || 0) > la) return;
+            stocMap[key] = val;
+            stocData[key] = la;
+        });
+        return { produse: resProduse.data || [], notite: resNotite.data || [], stocMap, stocData };
+    }
+
+    // Ora de închidere (minute de la miezul nopții): din tabelul `locations`, cu programul cunoscut ca rezervă
+    function getCloseMinutes(locCode, date = new Date()) {
+        const row = (cashSummaryCache || []).find(r => r.location_id === locCode);
+        const isSun = date.getDay() === 0;
+        const str = row ? (isSun ? row.close_hour_sun : row.close_hour_mon_sat) : null;
+        if (str) {
+            const [h, m] = String(str).split(':').map(Number);
+            return h * 60 + (m || 0);
+        }
+        if (locCode === 'Miroslava') return 21 * 60;
+        return isSun ? 17 * 60 : 16 * 60 + 30;
+    }
+
     async function loadOwnerDashboard() {
         const now = new Date();
         const timeStr = now.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' });
         const tsEl = document.getElementById('puls-timestamp');
         if (tsEl) tsEl.textContent = 'actualizat la ' + timeStr;
 
+        getPulsBase(true);
         await Promise.allSettled([
             loadPulsHero(),
             loadPulsKpi(),
@@ -4687,9 +4931,8 @@
     }
 
     async function loadPulsCharts() {
-        const d7 = new Date();
-        d7.setDate(d7.getDate() - 7);
-        const d7Str = d7.toISOString().split('T')[0];
+        const d7Str = addDaysIso(todayLocalIso(), -7);
+        await catalogReady;
 
         const sel = document.getElementById('puls-chart-prod-select');
         if (sel && sel.options.length === 0) {
@@ -4710,11 +4953,14 @@
             sel.innerHTML = selHtml;
         }
 
-        const { data: logs } = await supabaseClient
+        // Doar produsele din selector, citite complet pe toate cele 7 zile
+        const ids = sel ? Array.from(sel.options).map(o => o.value) : [];
+        const { data: logs } = ids.length === 0 ? { data: [] } : await fetchAllRows(() => supabaseClient
             .from('inventar_log')
-            .select('*')
+            .select('produs_id, locatie, stoc, data')
+            .in('produs_id', ids)
             .gte('data', d7Str)
-            .order('data', { ascending: true });
+            .order('data', { ascending: true }).order('produs_id').order('locatie'));
 
         puls7DaysLogs = logs || [];
 
@@ -4738,25 +4984,23 @@
 
         const dates = [];
         for (let i = 6; i >= 0; i--) {
-            const d = new Date();
-            d.setDate(d.getDate() - i);
-            dates.push(d.toISOString().split('T')[0]);
+            dates.push(addDaysIso(todayLocalIso(), -i));
         }
 
-        const logsMapByDate = {};
-        puls7DaysLogs.filter(l => l.produs_id === prodId).forEach(l => {
-            if (!logsMapByDate[l.data]) logsMapByDate[l.data] = [];
-            logsMapByDate[l.data].push(parseFloat(String(l.stoc).replace(',', '.')) || 0);
+        // Consum real pe zi = scăderea stocului față de numărarea anterioară, adunată pe toate locațiile
+        const consumPeZi = {};
+        const ultimulPeLoc = {};
+        puls7DaysLogs.filter(l => l.produs_id === prodId).forEach(l => { // vin ordonate după dată
+            const stoc = parseFloat(String(l.stoc).replace(',', '.'));
+            if (isNaN(stoc)) return;
+            const loc = normalizeLocatieCode(l.locatie);
+            if (loc in ultimulPeLoc && ultimulPeLoc[loc] > stoc) {
+                consumPeZi[l.data] = (consumPeZi[l.data] || 0) + (ultimulPeLoc[loc] - stoc);
+            }
+            ultimulPeLoc[loc] = stoc;
         });
 
-        const dailyVals = dates.map(dStr => {
-            const vals = logsMapByDate[dStr];
-            if (vals && vals.length > 0) {
-                const sum = vals.reduce((a, b) => a + b, 0);
-                return Math.round(sum * 10) / 10;
-            }
-            return 0;
-        });
+        const dailyVals = dates.map(dStr => Math.round((consumPeZi[dStr] || 0) * 10) / 10);
 
         const maxVal = Math.max(...dailyVals, 1);
 
@@ -4802,23 +5046,7 @@
         const oreMap = {};
         if (program) {
             program.forEach(p => {
-                if (!p.ora_start || !p.ora_sfarsit) return;
-                const h1 = parseInt(p.ora_start.split(':')[0]);
-                const m1 = parseInt(p.ora_start.split(':')[1]);
-                const h2 = parseInt(p.ora_sfarsit.split(':')[0]);
-                const m2 = parseInt(p.ora_sfarsit.split(':')[1]);
-
-                let oreTura = ((h2 * 60 + m2) - (h1 * 60 + m1)) / 60;
-                if (oreTura < 0) oreTura += 24;
-
-                // Plafonare la 8 ore pentru Carina la Kaufland Alexandru (L-V 40h/sapt)
-                if (p.locatie === 'Alexandru' && p.data >= '2026-08-01' && empNameMap[p.angajat_id] === 'carina') {
-                    oreTura = Math.min(oreTura, 8);
-                }
-
-                const extra = Number(p.ore_suplimentare || 0);
-                const total = oreTura + extra;
-
+                const total = calcProgramEntryHours(p, true, empNameMap[p.angajat_id]);
                 oreMap[p.angajat_id] = (oreMap[p.angajat_id] || 0) + total;
             });
         }
@@ -4865,27 +5093,15 @@
         const angMap = {};
         angajatiList.forEach(a => angMap[a.id] = a.nume);
 
-        const todayStr = new Date().toISOString().split('T')[0];
-
-        const [resProduse, resProgram, resNotite, resLogs] = await Promise.all([
-            supabaseClient.from('produse').select('id, nume, categorie, unitate, prag_minim, prag_galben, prag_minim_locatii, locatii').eq('activ', true),
-            supabaseClient.from('program_zile').select('angajat_id, locatie, ora_start, ora_sfarsit').eq('data', todayStr),
-            supabaseClient.from('notite_tura').select('id, locatie, text, autor').eq('status', 'activa').neq('locatie', 'CONCEDIU'),
-            supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300)
+        const [base, resProgram] = await Promise.all([
+            getPulsBase(),
+            supabaseClient.from('program_zile').select('angajat_id, locatie, ora_start, ora_sfarsit').eq('data', todayLocalIso())
         ]);
 
-        const produse = resProduse.data || [];
+        const produse = base.produse;
         const programAzi = resProgram.data || [];
-        const notiteActive = resNotite.data || [];
-        const logs = resLogs.data || [];
-
-        const latestStocMap = {};
-        logs.forEach(l => {
-            const key = `${l.produs_id}_${normalizeLocatieCode(l.locatie)}`;
-            if (!(key in latestStocMap)) {
-                latestStocMap[key] = parseFloat(String(l.stoc).replace(',', '.')) || 0;
-            }
-        });
+        const notiteActive = base.notite;
+        const latestStocMap = base.stocMap;
 
         const locatiiList = [
             { code: 'Miroslava', label: 'Miroslava' },
@@ -4975,31 +5191,28 @@
         if (container) {
             container.classList.remove('hidden');
             container.scrollIntoView({ behavior: 'smooth' });
-            if (typeof incarcaConsumZilnic === 'function') incarcaConsumZilnic();
         }
     }
 
     async function loadPulsKpi() {
-        const todayStr = new Date().toISOString().split('T')[0];
-        const localDateStr = new Date().toLocaleDateString('sv');
+        const todayStr = todayLocalIso();
+        const yesterdayStr = addDaysIso(todayStr, -1);
 
         const consumEl = document.getElementById('puls-kpi-consum-list');
         const monorEl = document.getElementById('puls-kpi-monor-list');
         const procEl = document.getElementById('puls-kpi-proceduri-list');
 
-        const [resInvLogs, resMonor, resBifari, resChecklists, resItemi] = await Promise.all([
-            supabaseClient.from('inventar_log').select('*').order('created_at', { ascending: false }).limit(400),
-            supabaseClient.from('inventar_log').select('*').order('created_at', { ascending: false }).limit(50),
-            supabaseClient.from('proceduri_bifari').select('locatie, item_id').eq('data', localDateStr),
+        const [resInvLogs, base, resBifari, resChecklists, resItemi] = await Promise.all([
+            fetchAllRows(() => supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data')
+                .in('data', [yesterdayStr, todayStr]).order('data').order('produs_id').order('locatie')),
+            getPulsBase(),
+            supabaseClient.from('proceduri_bifari').select('locatie, item_id').eq('data', todayStr),
             supabaseClient.from('proceduri_checklists').select('id, locatii').eq('activ', true),
             supabaseClient.from('proceduri_itemi').select('id, checklist_id').eq('activ', true)
         ]);
 
         // KPI 1: Top 5 Consum Azi (Consum real = Stoc Ieri - Stoc Azi)
         const logs = resInvLogs.data || [];
-        const yesterdayObj = new Date();
-        yesterdayObj.setDate(yesterdayObj.getDate() - 1);
-        const yesterdayStr = yesterdayObj.toISOString().split('T')[0];
 
         const logsToday = logs.filter(l => l.data === todayStr);
         const logsYesterday = logs.filter(l => l.data === yesterdayStr);
@@ -5058,23 +5271,14 @@
         const pragRosuMonor = prodMonor && prodMonor.prag_minim !== null ? parseFloat(prodMonor.prag_minim) : 20;
         const pragGalbenMonor = prodMonor && prodMonor.prag_galben !== null ? parseFloat(prodMonor.prag_galben) : 35;
 
-        const monorLogs = (resMonor.data || []).filter(l => l.produs_id === idMonor);
-
-        const monorLocMap = { Miroslava: null, Pacurari: null, Alexandru: null, Tudor: null };
-        monorLogs.forEach(l => {
-            const locCode = normalizeLocatieCode(l.locatie);
-            if (monorLocMap[locCode] === null) {
-                monorLocMap[locCode] = parseFloat(String(l.stoc).replace(',', '.')) || 0;
-            }
-        });
-
         let monorHtml = '<div style="display:flex; flex-direction:column; gap:6px;">';
         const locLabels = { Miroslava: 'Miroslava', Pacurari: 'Păcurari', Alexandru: 'Alexandru', Tudor: 'Tudor' };
 
         Object.keys(locLabels).forEach(locCode => {
-            const val = monorLocMap[locCode];
-            let badge = '<span style="color:var(--gray-text);">fără date azi</span>';
-            if (val !== null) {
+            const keyMonor = `${idMonor}_${locCode}`;
+            const val = base.stocMap[keyMonor];
+            let badge = '<span style="color:var(--gray-text);">necompletat</span>';
+            if (val !== undefined) {
                 if (val < pragRosuMonor) {
                     badge = `<span style="background:#fee2e2; color:#b91c1c; font-weight:bold; padding:1px 6px; border-radius:8px;">🔴 ${val} L</span>`;
                 } else if (val < pragGalbenMonor) {
@@ -5084,9 +5288,13 @@
                 }
             }
 
+            const laMonor = base.stocData[keyMonor] ? new Date(base.stocData[keyMonor]) : null;
+            const dataMonor = laMonor && toLocalIsoDate(laMonor) !== todayStr
+                ? ` <span style="font-size:10px; color:var(--gray-text);">(numărat ${laMonor.toLocaleDateString('ro-RO', { day: '2-digit', month: '2-digit' })})</span>` : '';
+
             monorHtml += `
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span><b>${locLabels[locCode]}</b></span>
+                    <span><b>${locLabels[locCode]}</b>${dataMonor}</span>
                     ${badge}
                 </div>
             `;
@@ -5131,27 +5339,19 @@
         const locFilter = document.getElementById('puls-radar-loc-filter')?.value || 'Toate';
 
         const now = new Date();
-        const todayStr = now.toISOString().split('T')[0];
+        const todayStr = todayLocalIso();
 
-        const [resProduse, resLogs, resNotite, resProgram] = await Promise.all([
-            supabaseClient.from('produse').select('id, nume, categorie, unitate, prag_minim, prag_minim_locatii, locatii').eq('activ', true),
-            supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300),
-            supabaseClient.from('notite_tura').select('*').eq('status', 'activa').neq('locatie', 'CONCEDIU'),
-            supabaseClient.from('program_zile').select('locatie, data').gte('data', todayStr)
+        const [base, resLogs, resProgram] = await Promise.all([
+            getPulsBase(),
+            fetchAllRows(() => supabaseClient.from('inventar_log').select('produs_id, locatie').eq('data', todayStr).order('produs_id').order('locatie')),
+            supabaseClient.from('program_zile').select('locatie, data').gte('data', todayStr).lte('data', addDaysIso(todayStr, 7))
         ]);
 
-        const produse = resProduse.data || [];
-        const logs = resLogs.data || [];
-        const notite = resNotite.data || [];
+        const produse = base.produse;
+        const logsAzi = resLogs.data || [];
+        const notite = base.notite;
         const program = resProgram.data || [];
-
-        const latestStocMap = {};
-        logs.forEach(l => {
-            const key = `${l.produs_id}_${normalizeLocatieCode(l.locatie)}`;
-            if (!(key in latestStocMap)) {
-                latestStocMap[key] = parseFloat(String(l.stoc).replace(',', '.')) || 0;
-            }
-        });
+        const latestStocMap = base.stocMap;
 
         // 1. Grupăm Alerte de Stoc pe produs (cu suport prag_minim_locatii per locație)
         const groupedStockAlerts = {};
@@ -5190,7 +5390,7 @@
         for (let i = 1; i <= 7; i++) {
             const d = new Date();
             d.setDate(d.getDate() + i);
-            const dateStr = d.toISOString().split('T')[0];
+            const dateStr = toLocalIsoDate(d);
             const dateLabel = d.toLocaleDateString('ro-RO', { weekday: 'short', day: '2-digit', month: '2-digit' });
 
             locatiiList.forEach(locCode => {
@@ -5205,13 +5405,12 @@
         const curHour = now.getHours();
         const curMin = now.getMinutes();
         const curTimeMinutes = curHour * 60 + curMin;
-        const closingTimes = { Alexandru: 16 * 60 + 30, Tudor: 16 * 60 + 30, Pacurari: 16 * 60 + 30, Miroslava: 21 * 60 };
         const missingInventories = [];
 
         locatiiList.forEach(locCode => {
-            const closeMin = closingTimes[locCode];
+            const closeMin = getCloseMinutes(locCode, now);
             if (curTimeMinutes > closeMin) {
-                const hasInvToday = logs.some(l => l.data === todayStr && normalizeLocatieCode(l.locatie) === locCode);
+                const hasInvToday = logsAzi.some(l => normalizeLocatieCode(l.locatie) === locCode);
                 if (!hasInvToday) {
                     missingInventories.push(locCode);
                 }
@@ -5327,23 +5526,7 @@
         if (content) content.innerHTML = '<div class="loader">Se încarcă detaliile...</div>';
         modal.classList.remove('hidden');
 
-        const [resProduse, resLogs, resNotite] = await Promise.all([
-            supabaseClient.from('produse').select('id, nume, categorie, unitate, prag_minim, prag_galben, prag_minim_locatii, locatii').eq('activ', true),
-            supabaseClient.from('inventar_log').select('produs_id, locatie, stoc, data').order('created_at', { ascending: false }).limit(300),
-            supabaseClient.from('notite_tura').select('*').eq('status', 'activa').neq('locatie', 'CONCEDIU')
-        ]);
-
-        const produse = resProduse.data || [];
-        const logs = resLogs.data || [];
-        const notite = resNotite.data || [];
-
-        const latestStocMap = {};
-        logs.forEach(l => {
-            const key = `${l.produs_id}_${normalizeLocatieCode(l.locatie)}`;
-            if (!(key in latestStocMap)) {
-                latestStocMap[key] = parseFloat(String(l.stoc).replace(',', '.')) || 0;
-            }
-        });
+        const { produse, notite, stocMap: latestStocMap } = await getPulsBase();
 
         const locProduse = produse.filter(p => p.locatii && p.locatii.includes(locCode));
         const subPrag = [];
@@ -5417,10 +5600,13 @@
         document.getElementById('raport-content').classList.add('hidden');
         document.getElementById('centralizator-loader').classList.remove('hidden');
         
-        const { data: invData, error: invError } = await supabaseClient.from('inventar').select('produs_id, locatie, stoc, necesar, actualizat_la');
-        
+        await Promise.all([flushStocQueue(), catalogReady]);
+        const { data: invData, error: invError } = await fetchAllRows(() => supabaseClient
+            .from('inventar').select('produs_id, locatie, stoc, necesar').order('produs_id').order('locatie'));
+
         if (invError) {
-            alert("Eroare generare raport");
+            document.getElementById('centralizator-loader').classList.add('hidden');
+            alert("Raportul se generează imediat ce revine conexiunea. Apasă din nou peste câteva secunde.");
             return;
         }
 
@@ -5460,7 +5646,7 @@
             return a.nume.localeCompare(b.nume);
         });
 
-        document.getElementById('centralizator-loader').classList.remove('hidden');
+        document.getElementById('centralizator-loader').classList.add('hidden');
         document.getElementById('raport-content').classList.remove('hidden');
         
         renderCentralizatorChips('raport-chips', false);
@@ -5488,7 +5674,7 @@
                     <strong>${new Date(s.creata_la).toLocaleString('ro-RO')}</strong>
                     <span style="color:${s.status==='deschisa'?'var(--success)':'var(--gray-text)'}">${s.status.toUpperCase()}</span>
                 </div>
-                <div style="font-size:13px; color:var(--gray-text);">Autor: ${s.creata_de} ${s.nota ? ' | Nota: '+s.nota : ''}</div>
+                <div style="font-size:13px; color:var(--gray-text);">Autor: ${escapeHtml(s.creata_de)} ${s.nota ? ' | Nota: ' + escapeHtml(s.nota) : ''}</div>
             </div>
         `).join('');
     }
@@ -5497,11 +5683,20 @@
         document.getElementById('istoric-sesiuni').classList.add('hidden');
         document.getElementById('sesiune-view').classList.remove('hidden');
         
-        const { data: sesiune } = await supabaseClient.from('sesiuni_aprovizionare').select('*').eq('id', id).single();
-        const { data: linii } = await supabaseClient.from('sesiuni_linii').select('*').eq('sesiune_id', id);
-        
+        document.getElementById('sesiune-linii').innerHTML = '<div class="loader">Se deschide sesiunea...</div>';
+
+        const [{ data: sesiune, error: errSes }, { data: linii, error: errLinii }] = await Promise.all([
+            supabaseClient.from('sesiuni_aprovizionare').select('*').eq('id', id).single(),
+            supabaseClient.from('sesiuni_linii').select('*').eq('sesiune_id', id)
+        ]);
+        if (errSes || errLinii || !sesiune) {
+            alert('Sesiunea se deschide imediat ce revine conexiunea. Încearcă din nou.');
+            showIstoricSesiuni();
+            return;
+        }
+
         currentSesiune = sesiune;
-        currentSesiuneLinii = linii;
+        currentSesiuneLinii = linii || [];
         
         document.getElementById('sesiune-header').innerHTML = `Sesiune: ${new Date(sesiune.creata_la).toLocaleString('ro-RO')} <br><small>Status: ${sesiune.status}</small>`;
         
@@ -5567,21 +5762,29 @@
 
     async function updateSesiuneLinie(id, field, value) {
         const l = currentSesiuneLinii.find(x => x.id === id);
+        const anterior = l ? l[field] : null;
+        if (field === 'cumparat' && String(anterior || '') === String(value || '')) return;
         if(l) l[field] = value;
         if(field === 'bifat') renderSesiuneLinii(document.querySelector('#sesiune-chips .chip.active').dataset.canal); 
         
         const indicator = document.getElementById('saving-indicator');
         indicator.classList.add('show');
-        await supabaseClient.from('sesiuni_linii').update({ [field]: value }).eq('id', id);
-        setTimeout(() => indicator.classList.remove('show'), 500);
+        const { error } = await supabaseClient.from('sesiuni_linii').update({ [field]: value }).eq('id', id);
+        indicator.classList.remove('show');
+        if (error) {
+            if (l) l[field] = anterior;
+            renderSesiuneLinii(document.querySelector('#sesiune-chips .chip.active').dataset.canal);
+            alert(`Modificarea la „${l ? l.produs_nume : 'produs'}” așteaptă conexiunea. Încearcă din nou.`);
+        }
     }
 
     document.getElementById('btn-finalizare-sesiune').addEventListener('click', async () => {
         if(!confirm("Sigur finalizezi? Nu se vor mai putea face modificări.")) return;
         const indicator = document.getElementById('saving-indicator');
         indicator.classList.add('show');
-        await supabaseClient.from('sesiuni_aprovizionare').update({ status: 'finalizata' }).eq('id', currentSesiune.id);
+        const { error } = await supabaseClient.from('sesiuni_aprovizionare').update({ status: 'finalizata' }).eq('id', currentSesiune.id);
         indicator.classList.remove('show');
+        if (error) { alert('Sesiunea este încă deschisă: ' + error.message); return; }
         openSesiune(currentSesiune.id);
     });
 
@@ -5621,8 +5824,14 @@
             };
         });
 
-        await supabaseClient.from('sesiuni_linii').insert(linii);
+        const { error: liniiErr } = await supabaseClient.from('sesiuni_linii').insert(linii);
         indicator.classList.remove('show');
+        if (liniiErr) {
+            // Fără produse, sesiunea ar rămâne goală în istoric: o retragem și păstrăm raportul pe ecran
+            await supabaseClient.from('sesiuni_aprovizionare').delete().eq('id', sesiune.id);
+            alert('Salvarea s-a oprit la produse. Raportul e încă pe ecran, apasă din nou „Salvează”. (' + liniiErr.message + ')');
+            return;
+        }
         alert("Sesiune salvată!");
         showIstoricSesiuni();
     });
@@ -5643,7 +5852,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.setAttribute("href", url);
-        link.setAttribute("download", `Aprovizionare_${new Date().toISOString().split('T')[0]}.csv`);
+        link.setAttribute("download", `Aprovizionare_${todayLocalIso()}.csv`);
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -5719,14 +5928,15 @@
                 const furnizor = facturaFurnizorSelect.value;
                 const locatie = facturaLocatieSelect.value;
                 const timestamp = new Date().getTime();
-                const ext = file.name.split('.').pop() || 'jpg';
-                const fileName = `${furnizor}/${timestamp}.${ext}`;
+                const folder = furnizor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w .-]/g, '_');
+                const fileName = `${folder}/${timestamp}.jpg`;
 
                 const { data: uploadData, error: uploadError } = await supabaseClient
                     .storage
                     .from('facturi_imagini')
                     .upload(fileName, compressedBlob, {
                         cacheControl: '3600',
+                        contentType: 'image/jpeg',
                         upsert: false
                     });
 
@@ -5745,14 +5955,16 @@
 
                 if (dbError) throw dbError;
 
-                // Send push notification for new invoice
-                await supabaseClient.functions.invoke('send-notification', {
+                if (valInput) valInput.value = ''; // următoarea factură pornește cu valoarea ei
+
+                // Anunțul către admin pleacă în fundal
+                supabaseClient.functions.invoke('send-notification', {
                     body: {
-                        isTest: true, // override payload logic
-                        title: ` Factură nouă: ${furnizor}`,
+                        targetRole: 'admin',
+                        title: `Factură nouă: ${furnizor}`,
                         body: `${operatorName || 'Anonim'} a adăugat o factură nouă la ${locatie}.`
                     }
-                }).catch(e => console.error("Push factura error:", e));
+                }).catch(e => console.warn("Push factura:", e));
 
                 alert('Factura a fost salvată cu succes!');
                 await fetchAndRenderFacturi();
@@ -5761,7 +5973,7 @@
                 console.error(err);
                 alert('Eroare la încărcare: ' + err.message);
             } finally {
-                facturiLoader.classList.remove('hidden');
+                facturiLoader.classList.add('hidden');
                 btnAdaugaFactura.disabled = false;
                 facturaFile.value = ''; 
             }
@@ -5800,7 +6012,9 @@
         });
     }
 
+    let facturiCerere = 0;
     async function loadFacturi(furnizor, locatie = null) {
+        const cerere = ++facturiCerere;
         facturiLoader.classList.remove('hidden');
         facturiList.innerHTML = '';
         
@@ -5815,6 +6029,7 @@
             if (locatie) query = query.eq('locatie', locatie);
 
             const { data, error } = await query;
+            if (cerere !== facturiCerere) return;
 
             if (error) throw error;
 
@@ -5823,32 +6038,34 @@
                 return;
             }
 
-            for (const f of data) {
-                const { data: urlData, error: urlError } = await supabaseClient
-                    .storage
-                    .from('facturi_imagini')
-                    .createSignedUrl(f.poza_url, 3600);
+            // Toate linkurile pozelor se cer dintr-o singură dată
+            const poze = data.map(f => f.poza_url).filter(Boolean);
+            const { data: semnate } = poze.length === 0 ? { data: [] } : await supabaseClient
+                .storage.from('facturi_imagini').createSignedUrls(poze, 3600);
+            if (cerere !== facturiCerere) return;
+            const urlByPath = {};
+            (semnate || []).forEach(s => { if (s.signedUrl) urlByPath[s.path] = s.signedUrl; });
 
-                if (urlError) {
-                    console.error('Error generating signed URL:', urlError);
-                    continue;
-                }
+            for (const f of data) {
+                const urlPoza = urlByPath[f.poza_url];
 
                 const d = new Date(f.creat_la);
                 const dataStr = d.toLocaleDateString('ro-RO') + ' ' + d.toLocaleTimeString('ro-RO', {hour:'2-digit', minute:'2-digit'});
-                const locatieText = f.locatie ? `📍 ${f.locatie}` : '📍 (fără locație)';
+                const locatieText = f.locatie ? `📍 ${escapeHtml(f.locatie)}` : '📍 (fără locație)';
 
                 const div = document.createElement('div');
                 div.style.cssText = 'background: white; border-radius: 8px; padding: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);';
                 div.innerHTML = `
                     <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:var(--gray-text);">
                         <span>${dataStr}</span>
-                        <span>De: <strong>${f.adaugat_de || 'Anonim'}</strong></span>
+                        <span>De: <strong>${escapeHtml(f.adaugat_de || 'Anonim')}</strong></span>
                     </div>
                     <div style="font-size:13px; color:var(--black-night); margin-bottom:10px; font-weight:bold;">
-                        ${locatieText}
+                        ${locatieText}${Number(f.valoare) > 0 ? ` · ${Number(f.valoare).toLocaleString('ro-RO')} lei` : ''}
                     </div>
-                    <img src="${urlData.signedUrl}" style="width:100%; border-radius:4px; margin-bottom:10px;" alt="Factura">
+                    ${urlPoza
+                        ? `<img src="${escapeHtml(urlPoza)}" loading="lazy" style="width:100%; border-radius:4px; margin-bottom:10px;" alt="Factura">`
+                        : '<div style="font-size:12px; color:var(--gray-text); padding:10px; background:#f8fafc; border-radius:6px;">Poza se încarcă la următoarea deschidere.</div>'}
                 `;
                 facturiList.appendChild(div);
             }
@@ -5857,7 +6074,7 @@
             console.error(err);
             facturiList.innerHTML = '<p style="color:red; text-align:center;">Eroare la încărcarea istoricului.</p>';
         } finally {
-            facturiLoader.classList.remove('hidden');
+            if (cerere === facturiCerere) facturiLoader.classList.add('hidden');
         }
     }
 
@@ -5903,6 +6120,11 @@
             
             const pLocs = p.locatii || [];
 
+            // Canalele vin din baza de date (inclusiv cele adăugate ulterior, ex. IPC)
+            const canale = canaleList.filter(c => c.activ).map(c => c.nume);
+            if (p.canal && !canale.includes(p.canal)) canale.push(p.canal);
+            const canalOptions = canale.map(c => `<option value="${escapeHtml(c)}" ${p.canal === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+
             div.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
                     <div>
@@ -5930,10 +6152,7 @@
                     </div>
                     <div><small>Canal:</small> 
                         <select onchange="updateProductField('${p.id}', 'canal', this.value)" style="padding:4px; margin:0; width:100%; font-size:12px;">
-                            <option value="Metro" ${p.canal==='Metro'?'selected':''}>Metro</option>
-                            <option value="Online" ${p.canal==='Online'?'selected':''}>Online</option>
-                            <option value="Dropshot" ${p.canal==='Dropshot'?'selected':''}>Dropshot</option>
-                            <option value="Interuno" ${p.canal==='Interuno'?'selected':''}>Interuno</option>
+                            ${canalOptions}
                         </select>
                     </div>
                     <div><small>Roșu (min):</small> 
@@ -6702,6 +6921,7 @@
             : `${formatShortDateRo(dataStart)} – ${formatShortDateRo(dataEnd)}`;
         supabaseClient.functions.invoke('send-notification', {
             body: {
+                targetRole: 'admin',
                 title: `🏖️ Cerere concediu: ${currentUser.nume}`,
                 body: `${tip} (${perioadaStr} · ${zile} ${zile === 1 ? 'zi' : 'zile'})${motiv ? ' — ' + motiv : ''}`
             }
@@ -8172,8 +8392,21 @@
         const btnApply = document.getElementById('btn-autogen-apply');
         if (btnApply) { btnApply.disabled = true; btnApply.textContent = 'Se salvează...'; }
 
+        let tureVechi = [];
+        let tureSterse = false;
         try {
             if (autogenOverwriteRange) {
+                // Copie a turelor existente, ca programul să rămână întreg dacă salvarea se întrerupe
+                const { data: vechi, error: bkErr } = await fetchAllRows(() => supabaseClient
+                    .from('program_zile')
+                    .select('angajat_id, locatie, data, ora_start, ora_sfarsit, ore_suplimentare')
+                    .gte('data', autogenOverwriteRange.startDate)
+                    .lte('data', autogenOverwriteRange.endDate)
+                    .in('locatie', autogenOverwriteRange.locs)
+                    .order('data').order('id'));
+                if (bkErr) throw bkErr;
+                tureVechi = vechi;
+
                 const { error: delErr } = await supabaseClient
                     .from('program_zile')
                     .delete()
@@ -8181,6 +8414,7 @@
                     .lte('data', autogenOverwriteRange.endDate)
                     .in('locatie', autogenOverwriteRange.locs);
                 if (delErr) throw delErr;
+                tureSterse = true;
             }
 
             const dbRows = autogenPreviewPayload.map(r => ({
@@ -8194,12 +8428,23 @@
 
             const { error: insErr } = await supabaseClient.from('program_zile').insert(dbRows);
             if (insErr) throw insErr;
+            tureSterse = false;
 
             inchideAutoGeneratorProgram();
             await loadAdminProgramGrid();
             alert(`✅ Gata! S-au adăugat ${dbRows.length} ture în program. Poți da click pe orice celulă ca să ajustezi punctual!`);
         } catch (err) {
-            alert('Eroare la salvare program: ' + (err.message || err));
+            let detalii = 'Programul vechi a rămas neschimbat.';
+            if (tureSterse && tureVechi.length > 0) {
+                const { error: restErr } = await supabaseClient.from('program_zile').insert(tureVechi);
+                if (restErr) {
+                    writeJsonStorage('rewind_program_backup', { la: new Date().toISOString(), ture: tureVechi });
+                    detalii = `Cele ${tureVechi.length} ture vechi sunt păstrate pe acest dispozitiv (rewind_program_backup). Lasă aplicația deschisă și anunță-l pe Alexandru.`;
+                } else {
+                    detalii = `Cele ${tureVechi.length} ture vechi au fost puse la loc.`;
+                }
+            }
+            alert('Turele noi așteaptă o nouă încercare: ' + (err.message || err) + '\n\n' + detalii);
         } finally {
             if (btnApply) { btnApply.disabled = false; btnApply.textContent = '✅ Aplică în Program'; }
         }
@@ -8319,6 +8564,28 @@
         deschideRaportPerioada(newP);
     }
 
+    // Citește programul și bonusurile unei perioade; se oprește cu eroare clară dacă lipsește ceva
+    async function citesteDatePerioada(p) {
+        const [resProg, resBon] = await Promise.all([
+            fetchAllRows(() => supabaseClient.from('program_zile').select('*')
+                .gte('data', p.data_start).lte('data', p.data_sfarsit).order('data').order('id')),
+            supabaseClient.from('bonusuri').select('*').eq('perioada_id', p.id)
+        ]);
+        if (resProg.error) throw resProg.error;
+        if (resBon.error) throw resBon.error;
+        return { prog: resProg.data, bon: resBon.data || [] };
+    }
+
+    // Un singur calcul pentru raport și pentru fluturași
+    function calculeazaSalariu(a, prog, bon) {
+        const ore = prog.filter(x => x.angajat_id === a.id)
+            .reduce((acc, entry) => acc + calcProgramEntryHours(entry, true, a.nume), 0);
+        const bonus = bon.filter(x => x.angajat_id === a.id)
+            .reduce((acc, curr) => acc + (parseFloat(curr.suma) || 0), 0);
+        const baza = a.salariu_fix ? parseFloat(a.salariu_fix_suma || 0) : (ore * parseFloat(a.tarif_orar || 16.5));
+        return { ore, bonus, baza, total: baza + bonus };
+    }
+
     async function deschideRaportPerioada(p) {
         perioadaCurentaData = p;
         document.getElementById('admin-sal-detalii').classList.remove('hidden');
@@ -8326,26 +8593,25 @@
         
         const btnInchide = document.getElementById('btn-inchide-perioada');
         const btnRedeschide = document.getElementById('btn-redeschide-perioada');
-        if (p.status === 'activa') {
-            btnInchide.style.display = 'block';
-            btnRedeschide.style.display = 'none';
-        } else {
-            btnInchide.style.display = 'none';
-            btnRedeschide.style.display = 'block';
-        }
+        const btnInchideJos = document.getElementById('btn-inchide-perioada-jos');
+        const activa = p.status === 'activa';
+        btnInchide.style.display = activa ? 'block' : 'none';
+        btnInchideJos.style.display = activa ? 'block' : 'none';
+        btnRedeschide.style.display = activa ? 'none' : 'block';
         
         const rapEl = document.getElementById('admin-sal-raport');
         rapEl.innerHTML = '<div class="loader">Se calculează orele...</div>';
         
-        const { data: prog } = await supabaseClient.from('program_zile')
-            .select('*')
-            .gte('data', p.data_start)
-            .lte('data', p.data_sfarsit);
-            
-        const { data: bon } = await supabaseClient.from('bonusuri')
-            .select('*')
-            .eq('perioada_id', p.id);
-            
+        let prog, bon;
+        try {
+            ({ prog, bon } = await citesteDatePerioada(p));
+        } catch (err) {
+            delete rapEl.dataset.csvHtml;
+            rapEl.innerHTML = `<p style="color:var(--danger); text-align:center;">Raportul se calculează imediat ce revine conexiunea. Redeschide perioada. (${escapeHtml(err.message || '')})</p>`;
+            return;
+        }
+        if (perioadaCurentaData !== p) return;
+
         let html = `
         <table style="width:100%; border-collapse: collapse; font-size: 14px; margin-top: 10px;">
             <tr style="background:var(--cloud-dancer); border-bottom:2px solid var(--black-night);">
@@ -8372,44 +8638,15 @@
         angajatiList.forEach(a => {
             if (!a.inclus_salarizare) return;
             
-            let aProg = prog ? prog.filter(x => x.angajat_id === a.id) : [];
-            let aBon = bon ? bon.filter(x => x.angajat_id === a.id) : [];
-            
-            let oreLucrate = 0;
-            aProg.forEach(entry => {
-                const h1 = parseInt(entry.ora_start.split(':')[0]);
-                const m1 = parseInt(entry.ora_start.split(':')[1]);
-                const h2 = parseInt(entry.ora_sfarsit.split(':')[0]);
-                const m2 = parseInt(entry.ora_sfarsit.split(':')[1]);
-                let diff = (h2 + m2/60) - (h1 + m1/60);
-                if (diff < 0) diff += 24;
-                
-                // Plafonare la 8 ore pentru Carina la Kaufland Alexandru (L-V 40h/sapt)
-                if (entry.locatie === 'Alexandru' && entry.data >= '2026-08-01' && a.nume.toLowerCase() === 'carina') {
-                    diff = Math.min(diff, 8);
-                }
-                
-                oreLucrate += diff;
-                oreLucrate += parseFloat(entry.ore_suplimentare || 0);
-            });
-            
-            let sumBonus = aBon.reduce((acc, curr) => acc + parseFloat(curr.suma), 0);
-            
-            let salariuBaza = 0;
+            const { ore: oreLucrate, bonus: sumBonus, baza: salariuBaza, total } = calculeazaSalariu(a, prog, bon);
+
             let displayOre = oreLucrate.toFixed(1).replace('.0', '').replace('.', ',');
-            let displaySalariu = '';
-            
+            let displaySalariu = salariuBaza.toFixed(2).replace(/\.00$/, '');
             if (a.salariu_fix) {
-                salariuBaza = parseFloat(a.salariu_fix_suma || 0);
                 displayOre = `(${displayOre}h)`;
                 displaySalariu = 'fix';
-            } else {
-                salariuBaza = oreLucrate * parseFloat(a.tarif_orar || 16.5);
-                displaySalariu = salariuBaza.toFixed(2).replace(/\.00$/, '');
             }
-            
-            let total = salariuBaza + sumBonus;
-            
+
             if (total > 0 || oreLucrate > 0 || a.salariu_fix) {
                 const rowHtml = `
                 <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
@@ -8511,67 +8748,57 @@
         
         document.getElementById('admin-sal-raport').innerHTML = '<div class="loader">Se generează fluturașii...</div>';
         
-        // 1. Calculam fluturasii pentru toti angajatii inclusi
-        const { data: prog } = await supabaseClient.from('program_zile')
-            .select('*')
-            .gte('data', perioadaCurentaData.data_start)
-            .lte('data', perioadaCurentaData.data_sfarsit);
-            
-        const { data: bon } = await supabaseClient.from('bonusuri')
-            .select('*')
-            .eq('perioada_id', perioadaCurentaData.id);
+        const per = perioadaCurentaData;
 
+        // 1. Citim programul și bonusurile; fără ele complete, perioada rămâne deschisă
+        let prog, bon;
+        try {
+            await fetchAngajati();
+            if (angajatiList.length === 0) throw new Error('lista de angajați este goală');
+            ({ prog, bon } = await citesteDatePerioada(per));
+        } catch (err) {
+            alert('Perioada a rămas deschisă, neschimbată: programul sau bonusurile așteaptă conexiunea. (' + (err.message || err) + ')');
+            deschideRaportPerioada(per);
+            return;
+        }
+        if (prog.length === 0 && !confirm('Programul acestei perioade este gol, deci fluturașii vor avea 0 ore. Continui?')) {
+            deschideRaportPerioada(per);
+            return;
+        }
+
+        // 2. Calculăm fluturașii pentru toți angajații incluși
         const fluturasiInserts = [];
-        
         angajatiList.forEach(a => {
             if (!a.inclus_salarizare) return;
-            
-            let aProg = prog ? prog.filter(x => x.angajat_id === a.id) : [];
-            let aBon = bon ? bon.filter(x => x.angajat_id === a.id) : [];
-            
-            let oreLucrate = 0;
-            aProg.forEach(entry => {
-                const h1 = parseInt(entry.ora_start.split(':')[0]);
-                const m1 = parseInt(entry.ora_start.split(':')[1]);
-                const h2 = parseInt(entry.ora_sfarsit.split(':')[0]);
-                const m2 = parseInt(entry.ora_sfarsit.split(':')[1]);
-                let diff = (h2 + m2/60) - (h1 + m1/60);
-                if (diff < 0) diff += 24;
-                
-                // Plafonare la 8 ore pentru Carina la Kaufland Alexandru (L-V 40h/sapt)
-                if (entry.locatie === 'Alexandru' && entry.data >= '2026-08-01' && a.nume.toLowerCase() === 'carina') {
-                    diff = Math.min(diff, 8);
-                }
-                
-                oreLucrate += diff;
-                oreLucrate += parseFloat(entry.ore_suplimentare || 0);
-            });
-            
-            let sumBonus = aBon.reduce((acc, curr) => acc + parseFloat(curr.suma), 0);
-            let salariuBaza = a.salariu_fix ? parseFloat(a.salariu_fix_suma || 0) : (oreLucrate * parseFloat(a.tarif_orar || 16.5));
-            let totalNet = salariuBaza + sumBonus;
-            
-            if (totalNet > 0 || oreLucrate > 0 || a.salariu_fix) {
+            const { ore, bonus, total } = calculeazaSalariu(a, prog, bon);
+            if (total > 0 || ore > 0 || a.salariu_fix) {
                 fluturasiInserts.push({
                     angajat_id: a.id,
-                    perioada_id: perioadaCurentaData.id,
-                    nume_perioada: perioadaCurentaData.nume,
-                    data_platii: perioadaCurentaData.data_platii || null,
-                    ore_lucrate: oreLucrate,
-                    salariu_net: totalNet,
-                    bonusuri_total: sumBonus,
+                    perioada_id: per.id,
+                    nume_perioada: per.nume,
+                    data_platii: per.data_platii || null,
+                    ore_lucrate: ore,
+                    salariu_net: total,
+                    bonusuri_total: bonus,
                     salariu_fix_aplicat: a.salariu_fix || false
                 });
             }
         });
 
-        // 2. Stergem fluturasii vechi (in caz de redeschidere) -> UPSERT nu suporta delete by query, deci facem delete explicit
-        await supabaseClient.from('fluturasi').delete().eq('perioada_id', perioadaCurentaData.id);
-        
-        // 3. Inseram fluturasii calculati
+        // 3. Înlocuim fluturașii vechi doar după ce îi avem păstrați; la orice eroare îi punem la loc
+        const { data: fluturasiVechi, error: errVechi } = await supabaseClient.from('fluturasi').select('*').eq('perioada_id', per.id);
+        if (errVechi) { alert('Perioada a rămas deschisă: ' + errVechi.message); deschideRaportPerioada(per); return; }
+        const { error: errDel } = await supabaseClient.from('fluturasi').delete().eq('perioada_id', per.id);
+        if (errDel) { alert('Perioada a rămas deschisă: ' + errDel.message); deschideRaportPerioada(per); return; }
+
         if (fluturasiInserts.length > 0) {
             const { error: errFluturasi } = await supabaseClient.from('fluturasi').insert(fluturasiInserts);
-            if (errFluturasi) return alert("Eroare generare fluturasi: " + errFluturasi.message);
+            if (errFluturasi) {
+                if (fluturasiVechi.length > 0) await supabaseClient.from('fluturasi').insert(fluturasiVechi);
+                alert("Perioada a rămas deschisă. Eroare la generarea fluturașilor: " + errFluturasi.message);
+                deschideRaportPerioada(per);
+                return;
+            }
         }
 
         // 4. Marcam perioada ca inchisa
@@ -8699,53 +8926,28 @@
         reteteLoader.style.display = 'block';
         
         try {
-            // 1. Preluare checklist-uri active
-            const { data: checklists, error: errChk } = await supabaseClient
-                .from('proceduri_checklists')
-                .select('*')
-                .eq('activ', true)
-                .order('ordine', { ascending: true })
-                .order('nume', { ascending: true });
-            
-            if (errChk) throw errChk;
-            cachedChecklists = checklists;
-
-            // 2. Preluare itemi activi
-            const { data: itemi, error: errIt } = await supabaseClient
-                .from('proceduri_itemi')
-                .select('*')
-                .eq('activ', true)
-                .order('ordine', { ascending: true })
-                .order('text', { ascending: true });
-                
-            if (errIt) throw errIt;
-            cachedItemi = itemi;
-
-            // 3. Preluare bifări pentru azi (pe fusul orar local)
-            const localDate = new Date().toLocaleDateString('sv'); // format YYYY-MM-DD local
-            const { data: bifari, error: errBif } = await supabaseClient
-                .from('proceduri_bifari')
-                .select('*')
-                .eq('locatie', currentLocation)
-                .eq('data', localDate);
-                
-            if (errBif) throw errBif;
-            cachedBifariAzi = bifari;
+            const loc = currentLocation || (currentUser && currentUser.locatie_implicita) || '';
+            const [resChk, resIt, resBif, resRet] = await Promise.all([
+                supabaseClient.from('proceduri_checklists').select('*').eq('activ', true)
+                    .order('ordine', { ascending: true }).order('nume', { ascending: true }),
+                supabaseClient.from('proceduri_itemi').select('*').eq('activ', true)
+                    .order('ordine', { ascending: true }).order('text', { ascending: true }),
+                loc
+                    ? supabaseClient.from('proceduri_bifari').select('*').eq('locatie', loc).eq('data', todayLocalIso())
+                    : Promise.resolve({ data: [] }),
+                supabaseClient.from('retete').select('*').eq('activ', true)
+                    .order('ordine', { ascending: true }).order('titlu', { ascending: true })
+            ]);
+            const errGhid = resChk.error || resIt.error || resBif.error || resRet.error;
+            if (errGhid) throw errGhid;
+            cachedChecklists = resChk.data;
+            cachedItemi = resIt.data;
+            cachedBifariAzi = resBif.data;
+            cachedRetete = resRet.data;
 
             // Render Itemi/Checklists
             renderChecklistsUI();
             procLoader.style.display = 'none';
-
-            // 4. Preluare rețete
-            const { data: retete, error: errRet } = await supabaseClient
-                .from('retete')
-                .select('*')
-                .eq('activ', true)
-                .order('ordine', { ascending: true })
-                .order('titlu', { ascending: true });
-                
-            if (errRet) throw errRet;
-            cachedRetete = retete;
 
             // Render Rețetar
             renderRetetarUI();
@@ -9410,6 +9612,7 @@
     let cashChangeState = { clientRef: null };
     let cashVoidState = { movementId: null, requiresReason: false };
     let cashRealtimeChannel = null;
+    let cashRealtimeTimer = null;
     let cashReminderTimer = null;
     let cashToastTimers = {};
 
@@ -9425,7 +9628,10 @@
 
     function parseDecimalRo(raw) {
         if (raw === null || raw === undefined) return NaN;
-        const cleaned = String(raw).trim().replace(/\s+/g, '').replace(',', '.');
+        // "36,5" = 36.5 · "1.200" = 1200 · "1.200,50" = 1200.5
+        let cleaned = String(raw).replace(/\s|lei/gi, '');
+        if (cleaned.includes(',')) cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+        else if (/^\d{1,3}(\.\d{3})+$/.test(cleaned)) cleaned = cleaned.replace(/\./g, '');
         if (cleaned === '') return NaN;
         if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
         const num = Number(cleaned);
@@ -9480,8 +9686,11 @@
             el.textContent = '';
             el.classList.add('hidden');
         } else {
-            el.textContent = msg;
+            el.textContent = /failed to fetch|networkerror|load failed/i.test(msg)
+                ? 'Internetul e slab. Apasă din nou, suma se salvează o singură dată.'
+                : msg;
             el.classList.remove('hidden');
+            el.scrollIntoView({ block: 'nearest' });
         }
     }
 
@@ -9525,19 +9734,16 @@
             cashRealtimeChannel = supabaseClient
                 .channel('rewind-cash-movements-live')
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'cash_movements' }, () => {
-                    refreshCashSummaryAndBadges();
-                    const scrNum = document.getElementById('screen-numerar');
-                    if (scrNum && scrNum.classList.contains('active')) {
-                        loadBaristaCashScreen();
-                    }
-                    const admNum = document.getElementById('admin-sec-numerar-admin');
-                    if (admNum && !admNum.classList.contains('hidden')) {
-                        loadAdminCashDashboard();
-                    }
-                    const admPuls = document.getElementById('admin-sec-dashboard-owner');
-                    if (admPuls && !admPuls.classList.contains('hidden')) {
-                        loadPulsCashMiniCard();
-                    }
+                    // O închidere scrie mai multe rânduri deodată: reîncărcăm o singură dată, doar ce e pe ecran
+                    clearTimeout(cashRealtimeTimer);
+                    cashRealtimeTimer = setTimeout(() => {
+                        refreshCashSummaryAndBadges();
+                        if (document.getElementById('screen-numerar').classList.contains('active')) loadBaristaCashScreen();
+                        if (!document.getElementById('screen-admin').classList.contains('active')) return;
+                        const vizibil = id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); };
+                        if (vizibil('admin-sec-numerar-admin')) loadAdminCashDashboard();
+                        if (vizibil('admin-sec-dashboard-owner')) loadPulsCashMiniCard();
+                    }, 500);
                 })
                 .subscribe();
         } catch (err) {
@@ -9594,6 +9800,7 @@
     }
 
     function onCashLocationChange(newLoc) {
+        flushStocQueue();
         currentLocation = normalizeLocatieCode(newLoc);
         localStorage.setItem('rewind_location', currentLocation);
         const hdrSel = document.getElementById('select-locatie');
@@ -9649,6 +9856,7 @@
         ]);
 
         if (loader) loader.classList.add('hidden');
+        if (loc !== getActiveCashLocation()) return; // s-a ales altă locație între timp
 
         if (resSeif.error || resCasa.error) {
             if (histEl) histEl.innerHTML = `<div style="background:#fff5f5; border:1px solid #fecaca; color:#991b1b; padding:14px; border-radius:12px; font-size:12.5px; text-align:center;">
@@ -9675,7 +9883,8 @@
         // 2. Banner: Închiderea de ieri lipsește
         const yestBanner = document.getElementById('cash-yesterday-banner');
         if (yestBanner) {
-            const showYest = !!(sumRow && sumRow.last_closing_date && sumRow.closed_yesterday === false);
+            const showYest = !!(sumRow && sumRow.last_closing_date && sumRow.closed_yesterday === false
+                && !sumRow.closed_today && sumRow.last_closing_date < getYesterdayIsoDate());
             yestBanner.classList.toggle('hidden', !showYest);
             yestBanner.style.display = showYest ? 'flex' : 'none';
         }
@@ -10146,7 +10355,9 @@
 
         try {
             let photoPath = null;
-            if (cashPayState.docType !== 'fara' && file) {
+            if (cashPayState.docType !== 'fara' && file && cashPayState.photoFile === file) {
+                photoPath = cashPayState.photoPath; // poza a ajuns deja la prima încercare
+            } else if (cashPayState.docType !== 'fara' && file) {
                 const blob = typeof compressImage === 'function' ? await compressImage(file, 1400, 0.78) : file;
                 const fileName = `bonuri_casa/${loc}/${Date.now()}.jpg`;
                 const { data: upData, error: upErr } = await supabaseClient.storage
@@ -10154,8 +10365,12 @@
                     .upload(fileName, blob, { cacheControl: '3600', upsert: false });
                 if (upErr) throw upErr;
                 photoPath = upData.path;
+                cashPayState.photoFile = file;
+                cashPayState.photoPath = photoPath;
             }
 
+            const primaSuma = cashPayState.sentAmount;
+            if (primaSuma === undefined) cashPayState.sentAmount = amount;
             const { data: res, error: rpcErr } = await supabaseClient.rpc('cash_pay', {
                 p_user_id: currentUser.id,
                 p_pin: currentUser.pin,
@@ -10175,7 +10390,19 @@
             await refreshCashSummaryAndBadges();
             await loadBaristaCashScreen();
 
-            if (shouldReturnToClose && cashCloseDraft) {
+            if (furnizor && !(res && res.duplicate)) {
+                supabaseClient.functions.invoke('send-notification', {
+                    body: {
+                        targetRole: 'admin',
+                        title: `Factură nouă: ${furnizor}`,
+                        body: `${currentUser.nume} a plătit ${fmtLeiCash(amount)} lei din ${cashPayState.pocket === 'seif' ? 'SEIF' : 'CASĂ'} la ${getLocatieLabel(loc)}.`
+                    }
+                }).catch(() => {});
+            }
+
+            if (res && res.duplicate && primaSuma !== undefined && primaSuma !== amount) {
+                showCashToast(`Plata era deja salvată cu ${fmtLeiCash(primaSuma)} lei. Pentru altă sumă, anuleaz-o din listă și trece-o din nou.`, true);
+            } else if (shouldReturnToClose && cashCloseDraft) {
                 showCashToast(`✅ Plată salvată (${fmtLeiCash(amount)} lei din ${cashPayState.pocket.toUpperCase()}). Poți verifica din nou închiderea.`);
                 openCashCloseModal({ restoreDraft: true });
             } else {
@@ -10933,14 +11160,11 @@
         document.getElementById('admin-cash-casa-total').textContent = `${fmtLeiCash(totCasa)} lei`;
 
         const now = new Date();
-        const isSun = now.getDay() === 0;
         const curMin = now.getHours() * 60 + now.getMinutes();
 
         if (tbody) {
             tbody.innerHTML = rows.map(r => {
-                const closeStr = isSun ? (r.close_hour_sun || '17:00:00') : (r.close_hour_mon_sat || '16:30:00');
-                const [ch, cm] = closeStr.split(':').map(Number);
-                const closePlus30 = ch * 60 + cm + 30;
+                const closePlus30 = getCloseMinutes(r.location_id, now) + 30;
                 const isClosedToday = r.closed_today !== undefined ? !!r.closed_today : !!r.counted_today;
                 const missedCloseToday = !isClosedToday && curMin > closePlus30;
 
@@ -11110,7 +11334,6 @@
         if (!currentUser || !cashSummaryCache || cashSummaryCache.length === 0) return;
         const now = new Date();
         const todayIso = toLocalIsoDate(now);
-        const isSun = now.getDay() === 0;
         const curMin = now.getHours() * 60 + now.getMinutes();
 
         // 1. Memento baristă cu 30 min înainte de închidere (folosește closed_today!)
@@ -11118,9 +11341,7 @@
         const myRow = cashSummaryCache.find(r => r.location_id === myLoc);
         const banner = document.getElementById('cash-closing-reminder');
         if (myRow && banner) {
-            const closeStr = isSun ? (myRow.close_hour_sun || '17:00:00') : (myRow.close_hour_mon_sat || '16:30:00');
-            const [ch, cm] = closeStr.split(':').map(Number);
-            const closeMin = ch * 60 + cm;
+            const closeMin = getCloseMinutes(myLoc, now);
             const isClosed = myRow.closed_today !== undefined ? !!myRow.closed_today : !!myRow.counted_today;
             const shouldRemind = !isClosed && curMin >= (closeMin - 30);
             banner.classList.toggle('hidden', !shouldRemind);
@@ -11129,7 +11350,9 @@
                 const key = `rewind_cash_rem_${todayIso}_${myLoc}`;
                 if (!localStorage.getItem(key)) {
                     localStorage.setItem(key, '1');
-                    try { new Notification('🔔 Numerar REWIND', { body: `Închide ziua la ${myRow.label} înainte să pleci!` }); } catch {}
+                    if (navigator.serviceWorker) navigator.serviceWorker.ready
+                        .then(reg => reg.showNotification('🔔 Numerar REWIND', { body: `Închide ziua la ${myRow.label} înainte să pleci!`, icon: './icon-192.png' }))
+                        .catch(() => {});
                 }
             }
         }
@@ -11137,9 +11360,7 @@
         // 2. Alertă push către admini dacă o locație nu a închis până la închidere + 30 min (folosește closed_today!)
         if (hasAdminAccess(currentUser)) {
             cashSummaryCache.forEach(r => {
-                const closeStr = isSun ? (r.close_hour_sun || '17:00:00') : (r.close_hour_mon_sat || '16:30:00');
-                const [ch, cm] = closeStr.split(':').map(Number);
-                const closePlus30 = ch * 60 + cm + 30;
+                const closePlus30 = getCloseMinutes(r.location_id, now) + 30;
                 const isClosed = r.closed_today !== undefined ? !!r.closed_today : !!r.counted_today;
                 if (!isClosed && curMin > closePlus30) {
                     const alertKey = `rewind_cash_miss_push_${todayIso}_${r.location_id}`;

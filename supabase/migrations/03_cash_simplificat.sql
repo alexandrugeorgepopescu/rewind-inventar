@@ -20,6 +20,10 @@ ALTER TABLE public.cash_movements
 ALTER TABLE public.facturi
     ADD COLUMN IF NOT EXISTS cash_movement_id UUID REFERENCES public.cash_movements(id);
 
+-- Miroslava închide la 21:00 (se corectează doar dacă a rămas ora veche, 19:30)
+UPDATE public.locations SET close_hour_mon_sat = '21:00' WHERE id = 'Miroslava' AND close_hour_mon_sat = '19:30';
+UPDATE public.locations SET close_hour_sun     = '21:00' WHERE id = 'Miroslava' AND close_hour_sun     = '19:30';
+
 -- 2. TIPURI: + 'plata' (din SEIF sau CASĂ), + 'mutare_seif_casa' (rest) ------
 ALTER TABLE public.cash_movements DROP CONSTRAINT IF EXISTS cash_movements_type_check;
 ALTER TABLE public.cash_movements ADD CONSTRAINT cash_movements_type_check CHECK (type IN (
