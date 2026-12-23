@@ -855,6 +855,16 @@ GRANT EXECUTE ON FUNCTION public.comanda_trimite(UUID, TEXT, TEXT, JSONB, TEXT, 
     public.inchide_ziua(UUID, TEXT, TEXT, NUMERIC, NUMERIC, NUMERIC, NUMERIC, NUMERIC, DATE, TEXT, BOOLEAN),
     public.incasare_seteaza(UUID, TEXT, TEXT, DATE, NUMERIC, NUMERIC) TO anon;
 
+-- Fix RLS pe inventar_log: upsert-ul pe (produs_id, locatie, data) are nevoie de politică UPDATE
+GRANT SELECT, INSERT, UPDATE ON public.inventar_log TO anon, authenticated;
+DROP POLICY IF EXISTS "inventar_log_update_anon" ON public.inventar_log;
+CREATE POLICY "inventar_log_update_anon"
+    ON public.inventar_log
+    FOR UPDATE
+    TO anon, authenticated
+    USING (true)
+    WITH CHECK (true);
+
 COMMIT;
 NOTIFY pgrst, 'reload schema';
 SELECT 'Baza de date este pregătită pentru v10.' AS rezultat;

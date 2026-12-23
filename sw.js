@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rewind-stoc-v10.0';
+const CACHE_NAME = 'rewind-stoc-v10.1';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2';
 const urlsToCache = [
   './',

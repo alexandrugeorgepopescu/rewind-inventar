@@ -1356,7 +1356,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=10.0')
+          navigator.serviceWorker.register('sw.js?v=10.1')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update().catch(() => {});
@@ -1368,7 +1368,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v10.0 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v10.1 detectată. Se reîncarcă pagina...');
                                     const reincarca = () => {
                                         const fundal = document.getElementById('modal-cash-overlay');
                                         if ((fundal && fundal.style.display === 'block') || document.querySelector('.foaie.deschisa')) setTimeout(reincarca, 3000); // lăsăm formularul de numerar să se termine
@@ -4216,8 +4216,10 @@
         if (!el) return;
         const n = Object.keys(stocQueue).length;
         if (n > 0 && stocLastError) {
-            el.textContent = `${n} ${n === 1 ? 'produs așteaptă' : 'produse așteaptă'} internetul. Sunt păstrate pe telefon și se trimit singure.`;
-            el.style.color = '#b45309';
+            const esteRetea = /failed to fetch|networkerror|load failed|rețea/i.test(stocLastError.message || String(stocLastError));
+            el.textContent = esteRetea ? `${n} ${n === 1 ? 'produs așteaptă' : 'produse așteaptă'} internetul. Sunt păstrate pe telefon și se trimit singure.` : `Eroare la salvare: ${stocLastError.message || stocLastError}`;
+            el.style.color = esteRetea ? '#b45309' : '#b91c1c';
+
         } else if (n > 0) {
             el.textContent = 'Se salvează...';
             el.style.color = 'var(--gray-text)';
@@ -4275,8 +4277,10 @@
             const totSalvat = await flushStocQueue() || await flushStocQueue();
             if (!totSalvat) {
                 btn.disabled = false;
-                btn.textContent = 'Așteaptă internetul — apasă din nou';
-                btn.style.background = '#b45309';
+                const esteRetea = !stocLastError || /failed to fetch|networkerror|load failed|rețea/i.test(stocLastError.message || String(stocLastError));
+                btn.textContent = esteRetea ? 'Așteaptă internetul — apasă din nou' : 'Eroare la salvare — verifică mesajul de sus';
+                btn.style.background = esteRetea ? '#b45309' : '#b91c1c';
+
                 btn.style.color = 'white';
                 setTimeout(() => {
                     btn.textContent = originalText;
