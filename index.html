@@ -1356,7 +1356,7 @@
     <script>
       if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=10.1')
+          navigator.serviceWorker.register('sw.js?v=10.2')
             .then(reg => {
                 // Forțăm browserul să caute imediat actualizări
                 reg.update().catch(() => {});
@@ -1368,7 +1368,7 @@
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
                                     // Dacă există deja o versiune activă, înseamnă că s-a instalat o actualizare
-                                    console.log('Noua versiune v10.1 detectată. Se reîncarcă pagina...');
+                                    console.log('Noua versiune v10.2 detectată. Se reîncarcă pagina...');
                                     const reincarca = () => {
                                         const fundal = document.getElementById('modal-cash-overlay');
                                         if ((fundal && fundal.style.display === 'block') || document.querySelector('.foaie.deschisa')) setTimeout(reincarca, 3000); // lăsăm formularul de numerar să se termine
@@ -3704,7 +3704,7 @@
         if (screenId === 'azi') renderAzi();
         if (screenId === 'comenzi' && !faraIncarcare) loadComenzi();
         if (screenId === 'mai') renderMaiMult();
-        if (screenId === 'inventar' && currentLocation && Object.keys(stocQueue).length === 0) loadInventarData(); // recepțiile și colegele pot schimba stocul între timp
+        if (screenId === 'inventar' && currentLocation && (inventarLoadedLoc !== currentLocation || Object.keys(stocQueue).length === 0)) loadInventarData(); // recepțiile și colegele pot schimba stocul între timp
         
         if (screenId === 'facturi') {
             const savedLoc = localStorage.getItem('rewind_location');
@@ -6016,7 +6016,13 @@
             html += '</div>';
         }
 
-        if (content) content.innerHTML = html;
+        if (content) content.innerHTML = `<button type="button" onclick="deschideStocLocatie('${locCode}')" style="margin:0 0 14px; background:var(--uv); color:#fff; font-weight:800; padding:12px 16px; border-radius:12px;">Fă stocul la ${escapeHtml(getLocatieLabel(locCode))}</button>` + html;
+    }
+
+    function deschideStocLocatie(locCode) {
+        closePulsDetailModal();
+        schimbaLocatia(locCode);
+        mergiLa('inventar');
     }
 
     function closePulsDetailModal() {
@@ -12237,7 +12243,11 @@
         return {
             sub: de.length ? `${pl(de.length, 'lucru', 'lucruri')} de rezolvat` : 'Totul e la zi',
             corp: `${de.join('') || '<div class="gol-text">Totul e rezolvat. Bravo echipei!</div>'}
-                <div class="azi-h">Locații</div><div class="loc-grid">${locuri}</div>`,
+                <div class="azi-h">Locații</div><div class="loc-grid">${locuri}</div>
+                <div class="azi-h">La îndemână</div>
+                <button type="button" class="card-r" onclick="mergiLa('inventar')"><div class="ico">${ic('package')}</div><div class="tx"><b>Fă stocul</b><span>numără sau verifică orice locație</span></div>${ic('chevron-right')}</button>
+                <button type="button" class="card-r" onclick="deschideMarfa()"><div class="ico">${ic('truck')}</div><div class="tx"><b>A venit marfă</b><span>primește o livrare și crește stocul</span></div>${ic('chevron-right')}</button>
+                <button type="button" class="card-r" onclick="mergiLa('numerar')"><div class="ico">${ic('banknote')}</div><div class="tx"><b>Numerar pe locație</b><span>plăți, predări, închidere zi</span></div>${ic('chevron-right')}</button>`,
             badge: de.length
         };
     }
